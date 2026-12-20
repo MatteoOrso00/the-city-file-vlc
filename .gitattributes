@@ -1,0 +1,22 @@
+# Normalizza i fine riga per tutti i file di testo
+* text=auto eol=lf
+
+# Codice e documentazione
+*.html text diff=html
+*.css  text diff=css
+*.js   text
+*.md   text diff=markdown
+*.json text
+*.svg  text
+
+# File binari (nessuna conversione né diff)
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.avif binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.pdf  binary

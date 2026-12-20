@@ -1,0 +1,27 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dipendenze / build
+node_modules/
+dist/
+.cache/
+
+# Log e file temporanei
+*.log
+npm-debug.log*
+.tmp/
+
+# Variabili d'ambiente / segreti
+.env
+.env.*
+
+# Configurazione locale di Claude Code
+.claude/settings.local.json
