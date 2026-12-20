@@ -1,0 +1,76 @@
+/* ==========================================================================
+   The City FILE.VLC — Design tokens
+   Fuente: PEC 1 (Investigación, versión visual) — paleta y tipografías.
+   Todo color, tipografía, espaciado y radio del proyecto sale de aquí.
+   ========================================================================== */
+
+:root {
+  /* --- Paleta PEC 1 --- */
+  --naranja: #ff6b00;          /* identidad y acciones destacadas */
+  --naranja-hover: #ff8a33;
+  --naranja-texto: #b84a00;    /* naranja oscurecido: texto pequeño sobre claro (AA ≥ 4.5:1) */
+  --amarillo: #ffd54f;         /* acentos e indicadores */
+  --blanco: #ffffff;           /* tarjetas y superficies */
+  --negro: #171717;            /* textos y títulos */
+  --crema: #fff7ed;            /* fondos secundarios */
+
+  /* Derivados (mezclas de la paleta, no colores nuevos) */
+  --crema-oscura: #fbe9d3;
+  --texto-suave: #5c5149;      /* texto secundario sobre crema/blanco (AA) */
+  --linea: rgba(23, 23, 23, 0.12);
+  --sombra-color: 23 23 23;
+
+  /* --- Tipografía PEC 1 --- */
+  --fuente-titulos: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --fuente-texto: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  /* Solo para las notas personales del libro: imitan la letra a mano */
+  --fuente-mano: "Caveat", "Bradley Hand", cursive;
+
+  /* Escala fluida: móvil → escritorio */
+  --t-xs: 0.75rem;
+  --t-s: 0.875rem;
+  --t-m: 1rem;
+  --t-l: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --t-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --t-xxl: clamp(2.25rem, 1.6rem + 3.2vw, 4.25rem);
+  --t-gigante: clamp(2.75rem, 1.8rem + 5vw, 6rem);
+
+  /* --- Espaciado (múltiplos de 4 px) --- */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+  --seccion: clamp(4rem, 3rem + 5vw, 8rem);   /* aire vertical entre secciones */
+
+  /* --- Formas --- */
+  --r-s: 8px;
+  --r-m: 16px;
+  --r-l: 28px;
+  --r-pastilla: 999px;
+
+  --sombra-1: 0 1px 2px rgb(var(--sombra-color) / 0.06), 0 4px 12px rgb(var(--sombra-color) / 0.06);
+  --sombra-2: 0 2px 4px rgb(var(--sombra-color) / 0.06), 0 16px 40px rgb(var(--sombra-color) / 0.12);
+
+  /* --- Layout --- */
+  --ancho-max: 1200px;
+  --margen: clamp(1.25rem, 0.8rem + 2.5vw, 3rem);
+  --alto-pildora: 56px;
+  --alto-header: 80px;   /* píldora + margen superior: espacio que reserva el contenido */
+
+  /* --- Movimiento --- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rapido: 180ms;
+  --medio: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rapido: 0ms;
+    --medio: 0ms;
+  }
+}

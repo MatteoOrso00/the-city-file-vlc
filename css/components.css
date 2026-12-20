@@ -1,0 +1,1724 @@
+/* ==========================================================================
+   Componentes (BEM)
+   logo · boton · etiqueta · eyebrow · mosaico/portada · archivo · pasos ·
+   tarjeta-ruta · libro · bloque · cinta · recorrido · comparacion ·
+   historia · cta-final · barra-fija · aparecer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Logo — «● The City FILE.VLC»
+   -------------------------------------------------------------------------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--fuente-titulos);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo__punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 0 0 4px rgb(255 107 0 / 0.2);
+}
+
+.logo strong {
+  font-weight: 900;
+}
+
+.logo__ext {
+  font-weight: 900;
+  color: var(--naranja);
+}
+
+.logo--claro {
+  color: var(--blanco);
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   Texto negro sobre naranja: contraste 6.9:1 (blanco sobre naranja no llega a AA).
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 48px;               /* objetivo táctil cómodo */
+  padding: 0 var(--e-5);
+  border: 2px solid transparent;
+  border-radius: var(--r-pastilla);
+  font-family: var(--fuente-texto);
+  font-size: var(--t-m);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--rapido) var(--ease), background-color var(--rapido), box-shadow var(--rapido);
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+}
+
+.boton:active {
+  transform: translateY(0);
+}
+
+.boton--principal {
+  background: var(--naranja);
+  color: var(--negro);
+  box-shadow: 0 6px 0 -2px var(--negro);
+}
+
+.boton--principal:hover {
+  background: var(--naranja-hover);
+  box-shadow: 0 8px 0 -2px var(--negro);
+}
+
+.boton--secundario {
+  border-color: currentColor;
+  background: transparent;
+}
+
+.boton--secundario:hover {
+  background: rgb(23 23 23 / 0.06);
+}
+
+.boton--compacto {
+  min-height: 40px;
+  padding: 0 var(--e-4);
+  font-size: var(--t-s);
+}
+
+.boton__flecha {
+  transition: transform var(--rapido) var(--ease);
+}
+
+.boton:hover .boton__flecha {
+  transform: translateX(3px);
+}
+
+/* Botón de icono (menú, cerrar) */
+.boton-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.boton-icono:hover {
+  background: rgb(23 23 23 / 0.06);
+}
+
+.boton-icono svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Navegación de escritorio
+   -------------------------------------------------------------------------- */
+.nav__lista {
+  display: flex;
+  gap: var(--e-6);
+}
+
+.nav__lista a {
+  position: relative;
+  font-size: var(--t-s);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav__lista a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  background: var(--naranja);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--rapido) var(--ease);
+}
+
+.nav__lista a:hover::after,
+.nav__lista a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Etiqueta (amarilla, como en el Figma de la PEC 3)
+   -------------------------------------------------------------------------- */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  padding: 0.3em 0.75em;
+  border-radius: var(--r-pastilla);
+  background: var(--amarillo);
+  color: var(--negro);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.etiqueta--clara {
+  background: var(--blanco);
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+/* Antetítulo de sección */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-bottom: var(--e-4);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--naranja);
+}
+
+.seccion__cabecera {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 44rem;
+  margin-bottom: var(--e-7);
+}
+
+.seccion__titulo {
+  font-size: var(--t-xxl);
+}
+
+.seccion__intro {
+  font-size: var(--t-l);
+  color: var(--texto-suave);
+}
+
+/* --------------------------------------------------------------------------
+   Portada: mosaico tipo puzle de fotos de Valencia
+   Fotos a color de distintos tamaños; al pasar el cursor se elevan y se amplían.
+   Móvil: puzle arriba (3 × 4, 5 fotos) y texto debajo sobre negro, para que se lea bien.
+   Desde 768 px: puzle a pantalla completa (6 × 4, 12 fotos) con el texto encima.
+   -------------------------------------------------------------------------- */
+.portada {
+  --alto-mosaico: 58svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  /* el header flotante deja ver el puzle por detrás */
+  overflow: hidden;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.mosaico {
+  position: relative;
+  flex: none;
+  height: var(--alto-mosaico);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+  padding: 6px;
+}
+
+.mosaico__foto {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-m);
+  background: var(--crema-oscura);
+}
+
+.mosaico__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+
+/* Piezas del puzle en móvil (fila / columna / fila final / columna final) */
+.mosaico__foto--1 { grid-area: 1 / 1 / 3 / 3; }   /* Palau de les Arts */
+.mosaico__foto--2 { grid-area: 1 / 3 / 3 / 4; }   /* Mercado Central */
+.mosaico__foto--3 { grid-area: 3 / 1 / 4 / 3; }   /* Naranjos */
+.mosaico__foto--4 { grid-area: 3 / 3 / 5 / 4; }   /* Torres de Serranos */
+.mosaico__foto--9 { grid-area: 4 / 1 / 5 / 3; }   /* Ciutat Vella */
+
+.mosaico__foto--5,
+.mosaico__foto--6,
+.mosaico__foto--7,
+.mosaico__foto--8,
+.mosaico__foto--10,
+.mosaico__foto--11,
+.mosaico__foto--12 {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .portada {
+    display: grid;
+    align-items: end;
+  }
+
+  .mosaico {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .mosaico__foto--5,
+  .mosaico__foto--6,
+  .mosaico__foto--7,
+  .mosaico__foto--8,
+  .mosaico__foto--10,
+  .mosaico__foto--11,
+  .mosaico__foto--12 {
+    display: block;
+  }
+
+  .mosaico__foto--1  { grid-area: 1 / 1 / 3 / 3; }
+  .mosaico__foto--2  { grid-area: 1 / 3 / 3 / 4; }
+  .mosaico__foto--3  { grid-area: 1 / 4 / 2 / 6; }
+  .mosaico__foto--4  { grid-area: 1 / 6 / 3 / 7; }
+  .mosaico__foto--5  { grid-area: 2 / 4 / 3 / 5; }   /* Farola */
+  .mosaico__foto--6  { grid-area: 2 / 5 / 3 / 6; }   /* Mercado de Colón */
+  .mosaico__foto--7  { grid-area: 3 / 1 / 5 / 2; }   /* Fallas */
+  .mosaico__foto--8  { grid-area: 3 / 2 / 5 / 4; }   /* Plaza del Ayuntamiento */
+  .mosaico__foto--9  { grid-area: 3 / 4 / 4 / 6; }
+  .mosaico__foto--10 { grid-area: 3 / 6 / 4 / 7; }   /* Paseo marítimo */
+  .mosaico__foto--11 { grid-area: 4 / 4 / 5 / 6; }   /* Falla */
+  .mosaico__foto--12 { grid-area: 4 / 6 / 5 / 7; }   /* Palmeras */
+}
+
+/* Hover: el marco de la pieza no se mueve (si crece, tapa a las vecinas y
+   parpadea en los bordes); solo la foto se amplía dentro de su hueco */
+@media (hover: hover) {
+  .mosaico__foto:hover img {
+    transform: scale(1.08);
+  }
+}
+
+/* En móvil, las fotos «respiran» con un zoom lento y desfasado (sin cursor) */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .mosaico__foto img {
+    animation: respirar 14s ease-in-out infinite alternate;
+  }
+
+  .mosaico__foto:nth-child(2n) img { animation-delay: -4s; }
+  .mosaico__foto:nth-child(3n) img { animation-delay: -9s; }
+}
+
+@keyframes respirar {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.portada__contenido {
+  position: relative;
+  z-index: 3;
+  padding-block: var(--e-5) var(--e-7);
+  pointer-events: none;
+}
+
+.portada__contenido a,
+.portada__contenido button {
+  pointer-events: auto;
+}
+
+/* En móvil el texto va debajo del puzle; desde 768 px, en una tarjeta blanca sobre las fotos */
+@media (min-width: 768px) {
+  .portada {
+    align-items: center;
+  }
+
+  .portada__contenido {
+    padding-block: var(--e-6);
+  }
+
+  .portada__tarjeta {
+    max-width: 30rem;
+    padding: var(--e-6);
+    border-radius: var(--r-l);
+    background: var(--blanco);
+    box-shadow: 0 24px 60px rgb(var(--sombra-color) / 0.25);
+  }
+
+  .portada__tarjeta .portada__titulo {
+    font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4rem);
+  }
+
+  .portada__tarjeta .portada__texto {
+    font-size: var(--t-m);
+  }
+
+}
+
+.portada__titulo {
+  max-width: 12ch;
+  margin-block: var(--e-4) var(--e-5);
+  font-size: var(--t-gigante);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.portada__titulo em {
+  font-style: normal;
+  color: var(--naranja);
+}
+
+.portada__texto {
+  max-width: 34rem;
+  margin-bottom: var(--e-6);
+  font-size: var(--t-l);
+  color: var(--texto-suave);
+}
+
+.portada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+
+
+/* --------------------------------------------------------------------------
+   «Qué es»: el archivo personal de la ciudad
+   -------------------------------------------------------------------------- */
+.archivo {
+  display: grid;
+  gap: var(--e-7);
+  align-items: center;
+}
+
+.archivo__titulo {
+  font-size: var(--t-xxl);
+}
+
+.archivo__titulo .archivo__ext {
+  color: var(--naranja);
+}
+
+.archivo__texto {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+  font-size: var(--t-l);
+  color: var(--texto-suave);
+}
+
+.archivo__texto strong {
+  color: var(--negro);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Animación «del caos al archivo»
+   Cada foto tiene dos posiciones: desordenada (--x, --y, --r) y ordenada
+   (--ox, --oy). La clase .esta-ordenado (la pone main.js) cambia de una a otra
+   con un retraso escalonado (--i). Todo en cqi: escala con el ancho.
+   -------------------------------------------------------------------------- */
+.caos-bloque {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-5);
+}
+
+.caos {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 1 / 1.02;
+}
+
+/* Carpeta / archivo de destino: aparece al ordenar */
+.caos__archivo {
+  position: absolute;
+  inset: 8cqi 4cqi 2cqi;
+  padding: 4cqi 5cqi;
+  border-radius: 4cqi 12cqi 4cqi 4cqi;
+  background: var(--blanco);
+  box-shadow: 0 4cqi 8cqi rgb(var(--sombra-color) / 0.16);
+  opacity: 0;
+  scale: 0.9;
+  transition: opacity 0.5s var(--ease), scale 0.6s var(--ease);
+}
+
+.caos__archivo-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 6.4cqi;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.caos__archivo-nombre span {
+  color: var(--naranja);
+}
+
+.caos__archivo-estado {
+  margin-top: 1cqi;
+  font-size: 3cqi;
+  font-weight: 600;
+  color: var(--naranja-texto);
+}
+
+/* Pegatinas del estado desordenado */
+.caos__contador,
+.caos__duda {
+  position: absolute;
+  z-index: 3;
+  padding: 1.4cqi 3cqi;
+  border-radius: var(--r-pastilla);
+  font-size: 3.4cqi;
+  font-weight: 600;
+  transition: opacity 0.4s var(--ease), scale 0.4s var(--ease);
+}
+
+.caos__contador {
+  top: 0;
+  right: 2cqi;
+  background: var(--negro);
+  color: var(--blanco);
+  rotate: 6deg;
+}
+
+.caos__duda {
+  bottom: 6cqi;
+  right: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: var(--fuente-mano);
+  font-size: 5cqi;
+  rotate: -5deg;
+  box-shadow: var(--sombra-1);
+}
+
+/* Fotos */
+.caos__foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 26cqi;
+  margin: 0;
+  padding: 1.2cqi 1.2cqi 0;
+  border-radius: 1.6cqi;
+  background: var(--blanco);
+  box-shadow: 0 1.6cqi 3.2cqi rgb(var(--sombra-color) / 0.22);
+  translate: var(--x) var(--y);
+  rotate: var(--r);
+  transition:
+    translate 0.8s cubic-bezier(0.65, 0, 0.25, 1) calc(var(--i) * 90ms),
+    rotate 0.8s cubic-bezier(0.65, 0, 0.25, 1) calc(var(--i) * 90ms);
+}
+
+.caos__foto img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1cqi;
+}
+
+.caos__foto figcaption {
+  display: grid;
+  height: 6cqi;
+  align-items: center;
+  font-size: 2.3cqi;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.caos__foto figcaption span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.3s var(--ease) calc(var(--i) * 90ms + 0.5s);
+}
+
+.caos__nombre-feo {
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--texto-suave);
+}
+
+.caos__nombre-bueno {
+  opacity: 0;
+}
+
+/* Número de parada: aparece al ordenar */
+.caos__foto::after {
+  content: attr(data-n);
+  position: absolute;
+  top: -1.6cqi;
+  left: -1.6cqi;
+  display: grid;
+  place-items: center;
+  width: 6cqi;
+  height: 6cqi;
+  border-radius: 50%;
+  background: var(--naranja);
+  font-size: 2.4cqi;
+  font-weight: 700;
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 0.3s var(--ease), scale 0.4s var(--ease);
+  transition-delay: calc(var(--i) * 90ms + 0.7s);
+}
+
+.caos.esta-ordenado .caos__foto::after {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Posiciones: desordenadas (x, y, r) y ordenadas en una rejilla 3 × 2 (ox, oy) */
+.caos__foto--1 { --i: 0; --x: 2cqi;  --y: 10cqi; --r: -14deg; --ox: 9cqi;  --oy: 29cqi; }
+.caos__foto--2 { --i: 1; --x: 46cqi; --y: 4cqi;  --r: 11deg;  --ox: 37cqi; --oy: 29cqi; }
+.caos__foto--3 { --i: 2; --x: 26cqi; --y: 30cqi; --r: -5deg;  --ox: 65cqi; --oy: 29cqi; }
+.caos__foto--4 { --i: 3; --x: 66cqi; --y: 32cqi; --r: 17deg;  --ox: 9cqi;  --oy: 63cqi; }
+.caos__foto--5 { --i: 4; --x: 0cqi;  --y: 56cqi; --r: 8deg;   --ox: 37cqi; --oy: 63cqi; }
+.caos__foto--6 { --i: 5; --x: 38cqi; --y: 62cqi; --r: -15deg; --ox: 65cqi; --oy: 63cqi; }
+
+/* Mientras está desordenado, las fotos «tiemblan» un poco */
+@media (prefers-reduced-motion: no-preference) {
+  .caos:not(.esta-ordenado) .caos__foto img {
+    animation: temblar 2.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.4s);
+  }
+}
+
+@keyframes temblar {
+  to {
+    translate: 0 -1.2cqi;
+    rotate: 2deg;
+  }
+}
+
+/* Estado ordenado */
+.caos.esta-ordenado .caos__archivo {
+  opacity: 1;
+  scale: 1;
+}
+
+.caos.esta-ordenado .caos__contador,
+.caos.esta-ordenado .caos__duda {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.caos.esta-ordenado .caos__foto {
+  translate: var(--ox) var(--oy);
+  rotate: 0deg;
+}
+
+.caos.esta-ordenado .caos__nombre-feo { opacity: 0; }
+.caos.esta-ordenado .caos__nombre-bueno { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .caos *,
+  .caos__foto figcaption span {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .archivo {
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--e-9);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tarjeta de ruta (carpeta de archivo con pestaña)
+   Móvil: carrusel horizontal con scroll-snap · Escritorio: rejilla
+   -------------------------------------------------------------------------- */
+.rutas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  gap: var(--e-4);
+  margin-inline: calc(-1 * var(--margen));
+  padding: var(--e-5) var(--margen) var(--e-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margen);
+  scrollbar-width: none;
+}
+
+.rutas::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .rutas {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));   /* minmax(0…): Safari no desborda */
+    margin-inline: 0;
+    padding: var(--e-5) 0 0;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rutas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-6) var(--e-5);
+  }
+}
+
+.tarjeta-ruta {
+  --color-ruta: var(--amarillo);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 var(--r-l) var(--r-l) var(--r-l);
+  background: var(--blanco);
+  box-shadow: var(--sombra-1);
+  scroll-snap-align: start;
+  transition: transform var(--medio) var(--ease), box-shadow var(--medio) var(--ease);
+}
+
+/* Pestaña de carpeta: «RUTA 01» */
+.tarjeta-ruta__pestana {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: var(--e-1) var(--e-4) 0;
+  border-radius: var(--r-s) var(--r-m) 0 0;
+  background: var(--blanco);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+}
+
+.tarjeta-ruta__imagen {
+  position: relative;
+  margin: var(--e-2);
+  margin-bottom: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-m) var(--r-m) var(--r-s) var(--r-s);
+  background: var(--color-ruta);
+  overflow: hidden;
+}
+
+.tarjeta-ruta__imagen img {
+  position: absolute;
+  inset: 8% 8% 0;
+  width: 84%;
+  height: 92%;
+  object-fit: contain;
+  object-position: bottom;
+  transition: transform var(--medio) var(--ease);
+}
+
+.tarjeta-ruta__cuerpo {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-4) var(--e-5) var(--e-5);
+  flex: 1;
+}
+
+.tarjeta-ruta__cuerpo > .etiqueta {
+  justify-self: start;
+}
+
+.tarjeta-ruta__titulo {
+  font-size: var(--t-l);
+  font-weight: 800;
+}
+
+.tarjeta-ruta__titulo a {
+  text-decoration: none;
+}
+
+/* Toda la tarjeta es clicable, pero el enlace real es el título (accesible) */
+.tarjeta-ruta__titulo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.tarjeta-ruta__texto {
+  font-size: var(--t-s);
+  color: var(--texto-suave);
+}
+
+.tarjeta-ruta__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+
+@media (hover: hover) {
+  .tarjeta-ruta:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-2);
+  }
+
+}
+
+.tarjeta-ruta:focus-within {
+  outline: 3px solid var(--naranja);
+  outline-offset: 3px;
+}
+
+.tarjeta-ruta:focus-within a:focus-visible {
+  outline: none;
+}
+
+/* Colores de fondo por ruta (solo tonos de la paleta) */
+.tarjeta-ruta--naranja { --color-ruta: #ffb27a; }
+.tarjeta-ruta--crema   { --color-ruta: var(--crema-oscura); }
+.tarjeta-ruta--negra   { --color-ruta: #2a2622; }
+
+/* --------------------------------------------------------------------------
+   Naranjas decorativas en la sección de rutas
+   Solo desde 1024 px: llenan los laterales vacíos sin estorbar en móvil.
+   -------------------------------------------------------------------------- */
+.bloque--rutas {
+  position: relative;
+  overflow: hidden;
+}
+
+.bloque--rutas > .contenedor {
+  position: relative;
+  z-index: 1;
+}
+
+.naranja-deco {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .naranja-deco {
+    position: absolute;
+    display: block;
+    filter: drop-shadow(0 14px 18px rgb(var(--sombra-color) / 0.18));
+    animation: flotar 7s ease-in-out infinite alternate;
+  }
+
+  /* Dos naranjas grandes junto al título, en el hueco de la derecha */
+  .naranja-deco--1 { top: 7%;  right: 9%;  width: 150px; height: 162px; rotate: 12deg; }
+  .naranja-deco--2 { top: 13%; right: 3%;  width: 92px;  height: 100px; rotate: -24deg; animation-delay: -2s; }
+  /* Una asomando por la izquierda y otra por la derecha, a media altura */
+  .naranja-deco--3 { top: 46%; left: -46px; width: 130px; height: 140px; rotate: -38deg; animation-delay: -4s; }
+  .naranja-deco--4 { bottom: 6%; right: -36px; width: 110px; height: 120px; rotate: 30deg; animation-delay: -1s; }
+}
+
+@keyframes flotar {
+  to {
+    translate: 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naranja-deco {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mi libro: escena que explica el resultado
+   móvil (foto + nota) → libro abierto → portada → PDF
+   La escena usa container queries (cqi): todo escala con su ancho.
+   -------------------------------------------------------------------------- */
+.libro-preview {
+  display: grid;
+  gap: var(--e-7);
+  align-items: center;
+}
+
+.libro-pasos {
+  display: grid;
+  gap: var(--e-5);
+  margin-top: var(--e-4);
+}
+
+.libro-pasos__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-4);
+  color: rgb(255 247 237 / 0.75);
+}
+
+.libro-pasos__num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  color: var(--negro);
+  font-family: var(--fuente-titulos);
+  font-weight: 900;
+}
+
+.libro-pasos__titulo {
+  margin-bottom: var(--e-1);
+  font-size: var(--t-l);
+  color: var(--crema);
+}
+
+/* Escena */
+.escena-libro {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  justify-self: center;
+  aspect-ratio: 1 / 1.14;
+}
+
+/* Letra a mano: solo para las notas personales */
+.nota-mano {
+  font-family: var(--fuente-mano);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #3b3a8f;                 /* tinta azul de bolígrafo */
+}
+
+/* Portada del libro (detrás) */
+.libro-portada {
+  position: absolute;
+  top: 0;
+  right: 2cqi;
+  width: 40cqi;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqi;
+  padding: 4cqi 3.5cqi;
+  border-radius: 1cqi 3cqi 3cqi 1cqi;
+  background: var(--naranja);
+  color: var(--negro);
+  box-shadow: inset 2.4cqi 0 0 rgb(23 23 23 / 0.12), 0 3cqi 6cqi rgb(0 0 0 / 0.4);
+  rotate: 9deg;
+}
+
+.libro-portada__marca {
+  font-family: var(--fuente-titulos);
+  font-size: 2.2cqi;
+  font-weight: 800;
+}
+
+.libro-portada__marca span {
+  color: var(--blanco);
+}
+
+.libro-portada__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 5.4cqi;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.libro-portada__datos {
+  font-size: 1.8cqi;
+  font-weight: 600;
+}
+
+.libro-portada__foto {
+  margin-top: auto;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1cqi solid var(--blanco);
+  rotate: -4deg;
+}
+
+/* Libro abierto */
+.libro {
+  position: absolute;
+  top: 25cqi;
+  left: 9cqi;
+  width: 86cqi;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 1cqi;
+  background: var(--crema);
+  color: var(--negro);
+  box-shadow: 0 4cqi 8cqi rgb(0 0 0 / 0.45);
+  rotate: -3deg;
+}
+
+.libro::after {                      /* lomo central */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 5cqi;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(23 23 23 / 0.16), transparent);
+  pointer-events: none;
+}
+
+.libro__pagina {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1.6cqi;
+  padding: 3.5cqi 3.5cqi 4cqi;
+}
+
+.libro__fecha {
+  font-size: 1.7cqi;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.libro__lugar {
+  font-family: var(--fuente-titulos);
+  font-size: 3.6cqi;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.libro .nota-mano {
+  font-size: 3.4cqi;
+}
+
+.polaroid {
+  margin: 0;
+  padding: 1.2cqi 1.2cqi 4cqi;
+  background: var(--blanco);
+  box-shadow: 0 0.6cqi 1.6cqi rgb(23 23 23 / 0.2);
+  rotate: -2deg;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroid--grande img {
+  aspect-ratio: 4 / 3;
+}
+
+.libro__collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1cqi;
+}
+
+.libro__collage .polaroid:nth-child(2) {
+  rotate: 5deg;
+  translate: 0 2cqi;
+}
+
+.libro__sello {
+  position: absolute;
+  right: 3cqi;
+  bottom: 3cqi;
+  padding: 0.6cqi 1.4cqi;
+  border: 0.4cqi solid var(--naranja);
+  border-radius: 1cqi;
+  font-size: 1.6cqi;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  rotate: -10deg;
+}
+
+/* Polaroid suelta, arriba a la izquierda, aún sin pegar en el libro */
+.polaroid--suelta {
+  position: absolute;
+  top: 0;
+  left: 2cqi;
+  width: 28cqi;
+  rotate: -8deg;
+  box-shadow: 0 2cqi 4cqi rgb(0 0 0 / 0.45);
+}
+
+.polaroid--suelta img {
+  aspect-ratio: 3 / 2;
+}
+
+.polaroid--suelta figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.4cqi;
+  text-align: center;
+  font-size: 2.8cqi;
+}
+
+/* Móvil: así se guarda un recuerdo */
+.movil {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34cqi;
+  padding: 1.4cqi;
+  border-radius: 6cqi;
+  background: #0b0b0b;
+  box-shadow: 0 0 0 0.4cqi #3a3633, 0 4cqi 8cqi rgb(0 0 0 / 0.5);
+  rotate: -6deg;
+}
+
+.movil__pantalla {
+  display: grid;
+  gap: 1.6cqi;
+  padding: 3cqi 2.2cqi 2.4cqi;
+  border-radius: 4.8cqi;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.movil__parada {
+  display: grid;
+  font-family: var(--fuente-titulos);
+  font-size: 2.6cqi;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.movil__parada span {
+  font-family: var(--fuente-texto);
+  font-size: 1.5cqi;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.movil__foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2cqi;
+}
+
+.movil__nota {
+  padding: 1.4cqi 1.6cqi;
+  border-radius: 2cqi;
+  background: var(--crema);
+}
+
+.movil__etiqueta {
+  font-size: 1.4cqi;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.movil .nota-mano {
+  font-size: 2.8cqi;
+}
+
+/* Cursor de escritura parpadeando */
+.nota-mano--escribiendo::after {
+  content: "";
+  display: inline-block;
+  width: 0.3cqi;
+  height: 2.6cqi;
+  margin-left: 0.4cqi;
+  vertical-align: -0.3cqi;
+  background: #3b3a8f;
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+.movil__boton {
+  display: grid;
+  place-items: center;
+  min-height: 5cqi;
+  border-radius: var(--r-pastilla);
+  background: var(--naranja);
+  font-size: 1.8cqi;
+  font-weight: 600;
+}
+
+/* El resultado: archivo PDF */
+.archivo-pdf {
+  position: absolute;
+  right: 0;
+  bottom: 5cqi;
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+  padding: 1.6cqi 2.4cqi 1.6cqi 1.6cqi;
+  border-radius: 3cqi;
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: 2cqi;
+  line-height: 1.3;
+  box-shadow: 0 3cqi 6cqi rgb(0 0 0 / 0.4);
+  rotate: 3deg;
+}
+
+.archivo-pdf__icono {
+  display: grid;
+  place-items: center;
+  width: 7cqi;
+  height: 8.4cqi;
+  border-radius: 1cqi;
+  background: var(--naranja);
+  font-family: var(--fuente-titulos);
+  font-size: 1.9cqi;
+  font-weight: 900;
+}
+
+.archivo-pdf svg {
+  width: 4cqi;
+  height: 4cqi;
+  color: var(--naranja-texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nota-mano--escribiendo::after {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .libro-preview {
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: var(--e-8);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bloques: cada sección es un bloque redondeado de un color de la paleta.
+   Da ritmo a la página y en el móvil separa bien cada tema.
+   -------------------------------------------------------------------------- */
+.bloque {
+  margin: var(--e-2);
+  padding-block: var(--seccion);
+  border-radius: var(--r-l);
+}
+
+.bloque--amarillo { background: var(--amarillo); }
+.bloque--crema    { background: var(--crema); }
+.bloque--blanco   { background: var(--blanco); }
+.bloque--naranja  { background: var(--naranja); }
+.bloque--negro    { background: var(--negro); color: var(--crema); }
+
+.bloque--negro .eyebrow { color: var(--amarillo); }
+
+/* Segunda línea del título en color (en negro sobre amarillo/naranja) */
+.titulo-acento {
+  color: var(--naranja);
+}
+
+.bloque--amarillo .titulo-acento {
+  color: var(--naranja-texto);      /* 3.8:1 sobre amarillo: válido para texto grande */
+}
+
+.bloque--naranja .titulo-acento {
+  color: var(--blanco);
+}
+
+.bloque--negro .titulo-acento {
+  color: var(--amarillo);
+}
+
+.eyebrow--oscuro {
+  color: var(--negro);
+}
+
+.eyebrow--oscuro::before {
+  background: var(--negro);
+}
+
+@media (min-width: 768px) {
+  .bloque {
+    margin: var(--e-3);
+    border-radius: 40px;
+  }
+}
+
+/* Sobre amarillo, el texto del problema va en negro para contrastar */
+.bloque--amarillo .archivo__texto {
+  color: var(--negro);
+}
+
+/* --------------------------------------------------------------------------
+   Cinta de paradas de las rutas (desplazamiento infinito)
+   -------------------------------------------------------------------------- */
+.cinta {
+  margin: var(--e-2);
+  overflow: hidden;
+  border-radius: var(--r-pastilla);
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+.cinta__pista {
+  display: flex;
+  width: max-content;
+  animation: cinta 28s linear infinite;
+}
+
+.cinta__grupo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.cinta__grupo li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-3) var(--e-5);
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-l);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cinta__grupo li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--naranja);
+}
+
+.cinta__grupo li span {
+  font-family: var(--fuente-texto);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  color: var(--amarillo);
+}
+
+@keyframes cinta {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta__pista {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .cinta {
+    margin: var(--e-3);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Cómo funciona: los pasos dibujados como una ruta
+   Móvil: ruta vertical · Escritorio: ruta horizontal
+   -------------------------------------------------------------------------- */
+.recorrido {
+  position: relative;
+  display: grid;
+  gap: var(--e-7);
+  padding-left: var(--e-8);
+}
+
+/* Línea discontinua que une las paradas */
+.recorrido::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 23px;
+  border-left: 3px dashed var(--naranja);
+}
+
+.recorrido__parada {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--e-2);
+}
+
+.recorrido__pin {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--e-8));
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--negro);
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-l);
+  font-weight: 900;
+}
+
+/* Forma de chincheta de mapa (gota girada) detrás del número, que queda recto */
+.recorrido__pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 4px solid var(--crema);
+  border-radius: 50% 50% 50% 4px;
+  background: var(--naranja);
+  transform: rotate(-45deg);
+}
+
+.recorrido__pin--meta {
+  color: var(--amarillo);
+}
+
+.recorrido__pin--meta::before {
+  background: var(--negro);
+}
+
+.recorrido__pin svg {
+  width: 22px;
+  height: 22px;
+}
+
+.recorrido__titulo {
+  margin-top: var(--e-1);
+  font-size: var(--t-xl);
+}
+
+.recorrido__texto {
+  max-width: 32ch;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 768px) {
+  .recorrido {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-6);
+    padding-left: 0;
+    padding-top: var(--e-8);
+  }
+
+  .recorrido::before {
+    top: 23px;
+    bottom: auto;
+    left: 24px;
+    right: 24px;
+    border-left: 0;
+    border-top: 3px dashed var(--naranja);
+  }
+
+  .recorrido__pin {
+    top: calc(-1 * var(--e-8));
+    left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tabla de comparación
+   -------------------------------------------------------------------------- */
+.comparacion {
+  overflow-x: auto;
+}
+
+.comparacion__tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--t-xs);
+}
+
+.comparacion__tabla th,
+.comparacion__tabla td {
+  padding: var(--e-3) var(--e-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--linea);
+}
+
+.comparacion__tabla thead th {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .comparacion__tabla {
+    font-size: var(--t-s);
+  }
+
+  .comparacion__tabla th,
+  .comparacion__tabla td {
+    padding: var(--e-4);
+  }
+}
+
+.comparacion__tabla tbody th {
+  width: 26%;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.comparacion__tabla td {
+  color: var(--texto-suave);
+}
+
+/* La columna de The City File: un bloque naranja continuo */
+.comparacion__tabla .comparacion__nuestra {
+  background: var(--naranja);
+  color: var(--negro);
+  font-weight: 600;
+  border-bottom-color: rgb(23 23 23 / 0.15);
+}
+
+.comparacion__tabla thead .comparacion__nuestra {
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-m);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.comparacion__tabla tbody tr:last-child .comparacion__nuestra {
+  border-radius: 0 0 var(--r-m) var(--r-m);
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   La historia (Algarve)
+   -------------------------------------------------------------------------- */
+.historia {
+  display: grid;
+  gap: var(--e-7);
+  align-items: center;
+}
+
+.historia__nota {
+  position: relative;
+  justify-self: center;
+  display: grid;
+  gap: var(--e-3);
+  width: min(100%, 320px);
+  margin: 0;
+  padding: var(--e-6) var(--e-5) var(--e-5);
+  background: var(--blanco);
+  box-shadow: var(--sombra-2);
+  rotate: -3deg;
+}
+
+.historia__chincheta {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 3px 0 rgb(23 23 23 / 0.25);
+  transform: translateX(-50%);
+}
+
+.historia__lugar {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.historia__manuscrito {
+  font-family: var(--fuente-mano);
+  font-size: var(--t-xl);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #3b3a8f;
+}
+
+.historia__sello {
+  justify-self: end;
+  padding: var(--e-1) var(--e-2);
+  border: 2px solid var(--naranja);
+  border-radius: var(--r-s);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  rotate: -8deg;
+}
+
+.historia__texto {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+  font-size: var(--t-l);
+  color: var(--texto-suave);
+}
+
+.historia__firma {
+  font-size: var(--t-m);
+  font-weight: 600;
+  color: var(--negro);
+}
+
+@media (min-width: 768px) {
+  .historia {
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--e-9);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Llamada final
+   -------------------------------------------------------------------------- */
+.cta-final {
+  display: grid;
+  justify-items: start;
+  gap: var(--e-4);
+}
+
+.cta-final__titulo {
+  max-width: 14ch;
+  font-size: var(--t-gigante);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.cta-final__texto {
+  max-width: 34rem;
+  margin-bottom: var(--e-3);
+  font-size: var(--t-l);
+}
+
+.boton--negro {
+  background: var(--negro);
+  color: var(--blanco);
+  box-shadow: 0 6px 0 -2px var(--blanco);
+}
+
+.boton--negro:hover {
+  background: #2e2a27;
+}
+
+/* --------------------------------------------------------------------------
+   Barra fija inferior (aparece al bajar, se oculta en la llamada final)
+   -------------------------------------------------------------------------- */
+.barra-fija {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--e-3), env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  width: min(100% - 2 * var(--e-3), 560px);
+  padding: var(--e-2) var(--e-2) var(--e-2) var(--e-5);
+  border-radius: var(--r-pastilla);
+  background: var(--negro);
+  color: var(--blanco);
+  box-shadow: 0 12px 32px rgb(var(--sombra-color) / 0.3);
+  opacity: 0;
+  transform: translate(-50%, 140%);
+  transition: transform var(--medio) var(--ease), opacity var(--medio) var(--ease);
+}
+
+.barra-fija.esta-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.barra-fija__texto {
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-s);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.barra-fija__texto span {
+  color: var(--naranja);
+}
+
+.barra-fija .boton {
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+/* Espacio para que la barra no tape el final del footer */
+.footer {
+  padding-bottom: calc(var(--e-6) + 72px);
+}
+
+/* --------------------------------------------------------------------------
+   Aparición al hacer scroll (la clase la añade JS; sin JS todo es visible)
+   -------------------------------------------------------------------------- */
+.js .aparecer {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+}
+
+.js .aparecer.esta-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .aparecer {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Entrada escalonada del texto de portada */
+.portada__tarjeta > * {
+  animation: entrar 900ms var(--ease) both;
+}
+
+.portada__tarjeta > *:nth-child(2) { animation-delay: 120ms; }
+.portada__tarjeta > *:nth-child(3) { animation-delay: 240ms; }
+.portada__tarjeta > *:nth-child(4) { animation-delay: 360ms; }
+.portada__tarjeta > *:nth-child(5) { animation-delay: 480ms; }
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada__tarjeta > * {
+    animation: none;
+  }
+}

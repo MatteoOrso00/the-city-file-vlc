@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototipo — Mapa 3D de Valencia</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --naranja: #ff6b00;
+      --blanco: #ffffff;
+      --texto: #1a1a1a;
+      --gris: #6b6b6b;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; font-family: "Poppins", system-ui, sans-serif; color: var(--texto); }
+    #mapa { position: fixed; inset: 0; }
+
+    .barra {
+      position: fixed; top: 16px; left: 16px; right: 16px; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--blanco); border-radius: 10px; padding: 8px 12px;
+      box-shadow: 0 4px 18px rgb(0 0 0 / .12);
+    }
+    .logo { background: var(--naranja); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .08em; padding: 6px 10px; border-radius: 6px; }
+    .filtros { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .filtros button {
+      border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    }
+    .filtros button[aria-pressed="true"] { background: var(--naranja); color: #fff; }
+
+    .pin { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .pin__punto {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--naranja);
+      border: 3px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .35); flex-shrink: 0;
+    }
+    .pin__punto--ocio { background: #2e9d4f; }
+    .pin__etiqueta {
+      background: #fff; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 5px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / .2); white-space: nowrap;
+    }
+    .pin:hover .pin__punto { transform: scale(1.15); }
+
+    .maplibregl-popup-content { border-radius: 10px; padding: 14px 16px; font-family: inherit; }
+    .ficha h3 { font-size: 15px; }
+    .ficha p { font-size: 12px; color: var(--gris); margin: 4px 0 10px; }
+    .ficha a { display: inline-block; background: var(--naranja); color: #fff; text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <span class="logo">● FILE.VLC</span>
+    <nav class="filtros" aria-label="Filtrar lugares">
+      <button aria-pressed="true" data-cat="todos">Todos</button>
+      <button aria-pressed="false" data-cat="cultura">Cultura</button>
+      <button aria-pressed="false" data-cat="gastronomia">Gastronomía</button>
+      <button aria-pressed="false" data-cat="playas">Playas</button>
+      <button aria-pressed="false" data-cat="noche">Vida nocturna</button>
+      <button aria-pressed="false" data-cat="ocio">Ocio y deporte</button>
+    </nav>
+  </header>
+
+  <div id="mapa" role="application" aria-label="Mapa interactivo de Valencia"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    // --- Paleta inspirada en la ilustración del Figma (PEC 3) ---
+    const C = {
+      fondo: "#f1dcc0", barrio: "#e8b98f", edificio: "#d9784a", edificioAlto: "#c8643a",
+      parque: "#86b84a", jardin: "#6fa83c", agua: "#2ab3c6", arena: "#f3d9a2",
+      calle: "#fff6ea", calleMayor: "#fde7c9", borde: "#c9a27c"
+    };
+
+    const estilo = {
+      version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+      layers: [
+        { id: "fondo", type: "background", paint: { "background-color": C.fondo } },
+        { id: "barrios", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", "class", "residential", "commercial", "retail", "industrial"],
+          paint: { "fill-color": C.barrio } },
+        { id: "parques", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": C.parque } },
+        { id: "verde", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["in", "class", "grass", "wood", "farmland"], paint: { "fill-color": C.jardin, "fill-opacity": .8 } },
+        { id: "arena", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "sand"], paint: { "fill-color": C.arena } },
+        { id: "agua", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.agua } },
+        { id: "calles", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "minor", "service", "tertiary"],
+          paint: { "line-color": C.calle, "line-width": ["interpolate", ["linear"], ["zoom"], 13, .5, 17, 6] } },
+        { id: "avenidas", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "primary", "secondary", "trunk", "motorway"],
+          paint: { "line-color": C.calleMayor, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 17, 12] } },
+        { id: "edificios-3d", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
+          paint: {
+            "fill-extrusion-color": ["interpolate", ["linear"], ["get", "render_height"], 0, C.edificio, 40, C.edificioAlto],
+            "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ["get", "render_height"]],
+            "fill-extrusion-base": ["get", "render_min_height"],
+            "fill-extrusion-opacity": .95
+          } }
+      ]
+    };
+
+    // --- Lugares (ampliables: basta añadir una línea) ---
+    const lugares = [
+      { n: "Catedral de Valencia", c: "cultura", ll: [-0.3753, 39.4755] },
+      { n: "Torres de Serranos", c: "cultura", ll: [-0.3759, 39.4792] },
+      { n: "Torres de Quart", c: "cultura", ll: [-0.3839, 39.4757] },
+      { n: "La Lonja de la Seda", c: "cultura", ll: [-0.3784, 39.4743] },
+      { n: "Museo de Bellas Artes", c: "cultura", ll: [-0.3712, 39.4791] },
+      { n: "Ciudad de las Artes y las Ciencias", c: "cultura", ll: [-0.3505, 39.4545] },
+      { n: "Mercado Central", c: "gastronomia", ll: [-0.3790, 39.4736] },
+      { n: "Mercado de Colón", c: "gastronomia", ll: [-0.3678, 39.4688] },
+      { n: "Playa de la Malvarrosa", c: "playas", ll: [-0.3240, 39.4780] },
+      { n: "Playa de las Arenas", c: "playas", ll: [-0.3236, 39.4660] },
+      { n: "Barrio del Carmen", c: "noche", ll: [-0.3800, 39.4780] },
+      { n: "Ruzafa", c: "noche", ll: [-0.3740, 39.4625] },
+      { n: "Estadio de Mestalla", c: "ocio", ll: [-0.3583, 39.4746] },
+      { n: "Bioparc Valencia", c: "ocio", ll: [-0.4105, 39.4787] },
+      { n: "Oceanogràfic", c: "ocio", ll: [-0.3470, 39.4527] },
+      { n: "Jardín del Turia", c: "ocio", ll: [-0.3660, 39.4735] },
+      { n: "Parque Gulliver", c: "ocio", ll: [-0.3570, 39.4627] }
+    ];
+
+    const mapa = new maplibregl.Map({
+      container: "mapa", style: estilo,
+      center: [-0.365, 39.471], zoom: 14.3, pitch: 55, bearing: -25,
+      maxBounds: [[-0.47, 39.40], [-0.28, 39.53]], minZoom: 12, maxZoom: 18.5
+    });
+    mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+
+    const marcadores = lugares.map(l => {
+      const el = document.createElement("button");
+      el.className = "pin";
+      el.setAttribute("aria-label", l.n);
+      el.innerHTML = `<span class="pin__punto ${l.c === "ocio" ? "pin__punto--ocio" : ""}"></span><span class="pin__etiqueta">${l.n}</span>`;
+      el.style.border = "0"; el.style.background = "none"; el.style.padding = "0";
+      const popup = new maplibregl.Popup({ offset: 18 }).setHTML(
+        `<div class="ficha"><h3>${l.n}</h3><p>Categoría: ${l.c}</p><a href="#">Ver ficha →</a></div>`
+      );
+      const m = new maplibregl.Marker({ element: el, anchor: "left" }).setLngLat(l.ll).setPopup(popup).addTo(mapa);
+      return { m, cat: l.c };
+    });
+
+    // --- Filtros ---
+    document.querySelectorAll(".filtros button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtros button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+        const cat = btn.dataset.cat;
+        marcadores.forEach(({ m, cat: c }) => {
+          m.getElement().style.display = (cat === "todos" || c === cat) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

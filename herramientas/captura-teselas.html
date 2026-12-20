@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Herramienta — Captura de teselas base</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <style>
+    html, body { margin: 0; background: #222; font-family: system-ui, sans-serif; color: #fff; }
+    #mapa { width: 1024px; height: 1024px; }   /* tamaño exacto de cada tesela */
+    #estado { padding: 8px 12px; font-size: 13px; }
+    .maplibregl-ctrl-attrib { display: none; }
+  </style>
+</head>
+<body>
+  <!--
+    Herramienta interna (no forma parte de la web).
+    Genera la "base geográfica" del mapa ilustrado: capturas 1024×1024 de la mapa 3D
+    en vista isométrica (sin perspectiva), que luego se redibujan con IA (ChatGPT / Gemini).
+    Uso: servir con  python3 herramientas/servidor-captura.py  y abrir
+         http://localhost:8081/herramientas/captura-teselas.html
+    En la consola: await capturarRejilla(col0, col1, fila0, fila1)
+  -->
+  <div id="estado">Cargando…</div>
+  <div id="mapa"></div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const C = {
+      suelo: "#f3dcbc", barrio: "#eec39b", calleFondo: "#e2c19b",
+      tejados: ["#e9925f", "#f0a46e", "#e07f4c", "#f4b884", "#d8714a", "#eb9a63"],
+      parque: "#8cc152", cesped: "#9fd35f", bosque: "#5e9e3a",
+      agua: "#27b2c7", aguaClara: "#8be3ec", arena: "#f4d79c",
+      calle: "#fff7ec", avenida: "#fffaf3", borde: "#d9b48c",
+      monumento: "#ffc21a", monumentoPared: "#ffe08a"
+    };
+
+    /* =========================================================
+       2. ESTILO DEL MAPA (MapLibre)
+       ========================================================= */
+    // Altura de los edificios: exagerada ×1.25 y mínimo de 6 m para que todo tenga volumen
+    const ALTURA = ["*", ["max", ["get", "render_height"], 6], 1.25];
+
+    const estilo = {
+      version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+      sky: {
+        "sky-color": "#9fd8ea", "horizon-color": "#fbe8cf", "fog-color": "#f6e3c6",
+        "sky-horizon-blend": .6, "horizon-fog-blend": .8, "fog-ground-blend": .35
+      },
+      light: { anchor: "viewport", color: "#fff0d9", intensity: .32, position: [1.3, 200, 35] },
+      layers: [
+        { id: "suelo", type: "background", paint: { "background-color": C.suelo } },
+        { id: "barrios", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", "class", "residential", "commercial", "retail"], paint: { "fill-color": C.barrio } },
+        { id: "campos", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "farmland"], paint: { "fill-color": "#c9d98a" } },
+        { id: "cesped", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "grass"], paint: { "fill-color": C.cesped } },
+        { id: "parques", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": C.parque } },
+        { id: "arboles", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["in", "class", "wood", "grass"], minzoom: 14,
+          paint: { "fill-pattern": "arboles" } },
+        { id: "deporte", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", "class", "pitch", "stadium", "playground"], paint: { "fill-color": "#6fbf4a" } },
+        { id: "arena", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "sand"], paint: { "fill-color": C.arena } },
+        { id: "agua", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.agua } },
+        { id: "espuma", type: "line", source: "omt", "source-layer": "water",
+          paint: { "line-color": C.aguaClara, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1, 17, 7], "line-blur": 3, "line-opacity": .8 } },
+        { id: "calles-borde", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "primary", "secondary", "tertiary", "trunk"],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": C.borde, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 2, 17, 16] } },
+        { id: "calles", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "minor", "service"], minzoom: 13.5,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": C.calle, "line-width": ["interpolate", ["linear"], ["zoom"], 14, .8, 17, 6] } },
+        { id: "avenidas", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "primary", "secondary", "tertiary", "trunk"],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": C.avenida, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 17, 12] } },
+        // Fachadas: 4 variantes de color crema/arena con ventanas (patrón dibujado con canvas)
+        { id: "fachadas", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
+          filter: ["!=", ["get", "hide_3d"], true],
+          paint: {
+            "fill-extrusion-pattern": ["match", ["%", ["floor", ["/", ["id"], 10]], 4],
+              0, "fachada-0", 1, "fachada-1", 2, "fachada-2", "fachada-3"],
+            "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ALTURA],
+            "fill-extrusion-base": ["get", "render_min_height"],
+            "fill-extrusion-opacity": 1
+          } },
+        // Tejados: una "tapa" fina de terracota encima de cada edificio (paredes y tejado de distinto color)
+        { id: "tejados", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
+          filter: ["!=", ["get", "hide_3d"], true],
+          paint: {
+            // id de la tesela = id OSM × 10 + tipo → se divide entre 10 para que el módulo varíe
+            "fill-extrusion-color": ["match", ["%", ["floor", ["/", ["id"], 10]], 6],
+              0, C.tejados[0], 1, C.tejados[1], 2, C.tejados[2], 3, C.tejados[3], 4, C.tejados[4], C.tejados[5]],
+            "fill-extrusion-base": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ALTURA],
+            "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ["+", ALTURA, 1.6]],
+            "fill-extrusion-opacity": 1
+          } }
+      ]
+    };
+
+    // Rejilla: origen (tesela 0,0), zoom y ángulo fijos. PASO < 1024 → 128 px de solape para unir las teselas.
+    const ORIGEN = [-0.3750, 39.4760], ZOOM = 16, PITCH = 60, BEARING = -28, LADO = 1024, PASO = 896;
+
+    const mapa = new maplibregl.Map({
+      container: "mapa", style: estilo, center: ORIGEN, zoom: ZOOM, pitch: PITCH, bearing: BEARING,
+      interactive: false, preserveDrawingBuffer: true, attributionControl: false, fadeDuration: 0,
+      pixelRatio: 1   // 1 píxel de lienzo = 1 píxel de imagen (si no, en pantallas Retina la imagen sería el doble)
+    });
+    mapa.transform.fov = 4;   // campo de visión mínimo → vista casi ortográfica (isométrica)
+
+    // Imágenes de patrón (árboles y fachadas), igual que en el mapa
+    function crearPatronArboles() {
+      const t = 48, cv = document.createElement("canvas"); cv.width = cv.height = t;
+      const ctx = cv.getContext("2d");
+      const arbol = (x, y, r) => {
+        ctx.fillStyle = "rgba(40,80,20,.35)"; ctx.beginPath(); ctx.ellipse(x + 2, y + r * .8, r, r * .45, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "#4f9a2e"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        ctx.fillStyle = "#79c043"; ctx.beginPath(); ctx.arc(x - r * .3, y - r * .3, r * .55, 0, 7); ctx.fill();
+      };
+      arbol(12, 12, 6); arbol(34, 20, 7); arbol(18, 36, 5.5); arbol(40, 42, 5);
+      return ctx.getImageData(0, 0, t, t);
+    }
+    const coloresFachada = ["#f6e7cf", "#f1dab3", "#f8eedc", "#ecd0a4"];
+    function crearPatronFachada(color) {
+      const t = 32, cv = document.createElement("canvas"); cv.width = cv.height = t;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = color; ctx.fillRect(0, 0, t, t);
+      for (const x of [5, 19]) {
+        ctx.fillStyle = "#7a4a2a"; ctx.fillRect(x, 6, 8, 12);
+        ctx.fillStyle = "#9fd0dc"; ctx.fillRect(x + 1, 7, 6, 10);
+        ctx.fillStyle = "#c98a4b"; ctx.fillRect(x + 1, 7, 6, 3);
+        ctx.fillStyle = "#5a3a22"; ctx.fillRect(x - 1, 18, 10, 2);
+      }
+      return ctx.getImageData(0, 0, t, t);
+    }
+    const creadas = new Set();
+    mapa.on("styleimagemissing", e => {
+      if (creadas.has(e.id)) return; creadas.add(e.id);
+      if (e.id === "arboles") mapa.addImage(e.id, crearPatronArboles(), { pixelRatio: 2 });
+      else if (e.id.startsWith("fachada-")) mapa.addImage(e.id, crearPatronFachada(coloresFachada[+e.id.split("-")[1]]), { pixelRatio: 2 });
+    });
+
+    const esperar = () => new Promise(r => { mapa.once("idle", r); mapa.triggerRepaint(); });
+
+    // Captura la tesela (col, fila) y la guarda en teselas/base/ a través del servidor local
+    async function capturar(col, fila) {
+      mapa.jumpTo({ center: ORIGEN, zoom: ZOOM, pitch: PITCH, bearing: BEARING });
+      mapa.panBy([col * PASO, fila * PASO], { animate: false });
+      await esperar(); await new Promise(r => setTimeout(r, 400)); await esperar();
+      const png = await new Promise(r => mapa.getCanvas().toBlob(r, "image/png"));
+      const nombre = `tesela_${String(fila).padStart(2, "0")}_${String(col).padStart(2, "0")}.png`;
+      await fetch(`/guardar/${nombre}`, { method: "PUT", body: png });
+      document.getElementById("estado").textContent = `Guardada ${nombre} — centro ${mapa.getCenter().toArray().map(n => n.toFixed(5))}`;
+      return { nombre, centro: mapa.getCenter().toArray() };
+    }
+    /* Método recomendado: un único render grande de toda la zona (coherente al 100 %),
+       que luego se corta en teselas con  python3 herramientas/cortar-teselas.py
+       columnas × filas = número de teselas de 1024 px con PASO px de avance (solape 128 px). */
+    async function capturarZona(columnas, filas, centro = ORIGEN) {
+      const ancho = PASO * (columnas - 1) + LADO, alto = PASO * (filas - 1) + LADO;
+      const div = document.getElementById("mapa");
+      div.style.width = `${ancho}px`; div.style.height = `${alto}px`;
+      mapa.resize();
+      mapa.jumpTo({ center: centro, zoom: ZOOM, pitch: PITCH, bearing: BEARING });
+      await esperar(); await new Promise(r => setTimeout(r, 1500)); await esperar();
+      const png = await new Promise(r => mapa.getCanvas().toBlob(r, "image/png"));
+      await fetch(`/guardar/zona_completa.png`, { method: "PUT", body: png });
+      document.getElementById("estado").textContent = `Guardada zona_completa.png (${ancho}×${alto})`;
+      return { ancho, alto, centro: mapa.getCenter().toArray() };
+    }
+
+    async function capturarRejilla(c0, c1, f0, f1) {
+      const hechas = [];
+      for (let f = f0; f <= f1; f++) for (let c = c0; c <= c1; c++) hechas.push(await capturar(c, f));
+      return hechas;
+    }
+    mapa.once("load", () => document.getElementById("estado").textContent = "Listo: await capturarRejilla(c0, c1, f0, f1)");
+  </script>
+</body>
+</html>

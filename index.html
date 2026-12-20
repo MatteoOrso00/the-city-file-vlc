@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The City FILE.VLC — No solo visites Valencia. Vívela.</title>
+  <meta name="description" content="Elige una ruta por Valencia, guarda fotos y notas en cada parada y llévate tu propio libro de recuerdos. Gratis.">
+  <meta name="theme-color" content="#fff7ed">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@600;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header__interior">
+      <a class="logo" href="index.html" aria-label="The City FILE.VLC, inicio">
+        <span class="logo__punto" aria-hidden="true"></span>
+        <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+      </a>
+
+      <nav class="header__nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a href="#rutas">Rutas</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#libro">Mi libro</a></li>
+          <li><a href="consejos.html">Consejos locales</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--principal boton--compacto header__cta" href="#rutas">Empieza a explorar</a>
+        <button class="boton-icono header__menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral" data-menu-abrir>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú lateral desplegable (móvil y tablet) -->
+  <div class="menu-lateral" id="menu-lateral" data-menu inert>
+    <div class="menu-lateral__fondo" data-menu-cerrar></div>
+    <nav class="menu-lateral__panel" aria-label="Menú">
+      <div class="menu-lateral__cabecera">
+        <a class="logo" href="index.html">
+          <span class="logo__punto" aria-hidden="true"></span>
+          <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+        </a>
+        <button class="boton-icono" type="button" aria-label="Cerrar menú" data-menu-cerrar>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="menu-lateral__enlaces">
+        <li><a href="#rutas"><span>01</span>Rutas</a></li>
+        <li><a href="#como-funciona"><span>02</span>Cómo funciona</a></li>
+        <li><a href="#libro"><span>03</span>Mi libro</a></li>
+        <li><a href="consejos.html"><span>04</span>Consejos locales</a></li>
+      </ul>
+      <div class="menu-lateral__pie">
+        <a class="boton boton--principal" href="#rutas">Empieza a explorar <span class="boton__flecha" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenido">
+
+    <!-- ===================== PORTADA ===================== -->
+    <section class="portada" aria-labelledby="portada-titulo">
+      <!-- Mosaico tipo puzle de fotos de Valencia (Unsplash). Cada foto ocupa un área distinta
+           de la rejilla: 3 × 4 en móvil (5 fotos) y 6 × 4 desde 768 px (12 fotos). -->
+      <div class="mosaico">
+        <figure class="mosaico__foto mosaico__foto--1">
+          <img src="img/portada/palau-de-les-arts-800.webp" srcset="img/portada/palau-de-les-arts-800.webp 800w, img/portada/palau-de-les-arts-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Palau de les Arts en la Ciudad de las Artes y las Ciencias" fetchpriority="high">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--2">
+          <img src="img/portada/mercado-central-800.webp" srcset="img/portada/mercado-central-800.webp 800w, img/portada/mercado-central-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Interior del Mercado Central con su cúpula" fetchpriority="high">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--3">
+          <img src="img/portada/naranjos-800.webp" srcset="img/portada/naranjos-800.webp 800w, img/portada/naranjos-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Naranjas en un naranjo valenciano" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--4">
+          <img src="img/portada/torres-de-serranos-800.webp" srcset="img/portada/torres-de-serranos-800.webp 800w, img/portada/torres-de-serranos-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Torres de Serranos" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--5">
+          <img src="img/portada/farola-centro-800.webp" srcset="img/portada/farola-centro-800.webp 800w, img/portada/farola-centro-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Farola y edificios del centro" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--6">
+          <img src="img/portada/mercado-de-colon-800.webp" srcset="img/portada/mercado-de-colon-800.webp 800w, img/portada/mercado-de-colon-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Fachada del Mercado de Colón" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--7">
+          <img src="img/portada/fallas-calle-800.webp" srcset="img/portada/fallas-calle-800.webp 800w, img/portada/fallas-calle-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Figura de una falla en una calle del centro" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--8">
+          <img src="img/portada/plaza-del-ayuntamiento-800.webp" srcset="img/portada/plaza-del-ayuntamiento-800.webp 800w, img/portada/plaza-del-ayuntamiento-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Plaza del Ayuntamiento con su fuente" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--9">
+          <img src="img/portada/vistas-ciutat-vella-800.webp" srcset="img/portada/vistas-ciutat-vella-800.webp 800w, img/portada/vistas-ciutat-vella-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Vista de los tejados de Ciutat Vella" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--10">
+          <img src="img/portada/paseo-maritimo-800.webp" srcset="img/portada/paseo-maritimo-800.webp 800w, img/portada/paseo-maritimo-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Paseo marítimo con palmeras y banderas" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--11">
+          <img src="img/portada/falla-monumento-800.webp" srcset="img/portada/falla-monumento-800.webp 800w, img/portada/falla-monumento-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Monumento fallero rodeado de gente" decoding="async">
+        </figure>
+        <figure class="mosaico__foto mosaico__foto--12">
+          <img src="img/portada/paseo-palmeras-800.webp" srcset="img/portada/paseo-palmeras-800.webp 800w, img/portada/paseo-palmeras-1400.webp 1400w" sizes="(min-width: 768px) 34vw, 67vw" alt="Paseo de palmeras junto a la playa" decoding="async">
+        </figure>
+      </div>
+
+      <div class="contenedor portada__contenido">
+        <div class="portada__tarjeta">
+          <span class="etiqueta">Guía local · Edición Valencia</span>
+          <h1 class="portada__titulo" id="portada-titulo">No solo visites Valencia. <em>Vívela.</em></h1>
+          <p class="portada__texto">Elige una ruta preparada por gente de aquí, guarda una foto y una nota en cada parada y vuelve a casa con tu propio libro del viaje.</p>
+          <div class="portada__acciones">
+            <a class="boton boton--principal" href="#rutas">Empieza a explorar <span class="boton__flecha" aria-hidden="true">→</span></a>
+            <a class="boton boton--secundario" href="#como-funciona">Cómo funciona</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CINTA DE PARADAS ===================== -->
+    <div class="cinta" role="region" aria-label="Algunas paradas de las rutas">
+      <p class="sr-only">Algunas paradas de las rutas: Mercado Central, Torres de Serranos, Ciudad de las Artes, Jardín del Turia, La Malvarrosa, Barrio del Carmen, Ruzafa y la Catedral con el Micalet.</p>
+      <div class="cinta__pista" aria-hidden="true">
+        <ul class="cinta__grupo"><li>Mercado Central <span>Sabores</span></li><li>Torres de Serranos <span>Ciutat Vella</span></li><li>Ciudad de las Artes <span>Arte y futuro</span></li><li>Jardín del Turia <span>Del Turia al mar</span></li><li>La Malvarrosa <span>Del Turia al mar</span></li><li>Barrio del Carmen <span>Valencia de noche</span></li><li>Ruzafa <span>Valencia de noche</span></li><li>Catedral y Micalet <span>Valencia en un día</span></li></ul>
+        <ul class="cinta__grupo"><li>Mercado Central <span>Sabores</span></li><li>Torres de Serranos <span>Ciutat Vella</span></li><li>Ciudad de las Artes <span>Arte y futuro</span></li><li>Jardín del Turia <span>Del Turia al mar</span></li><li>La Malvarrosa <span>Del Turia al mar</span></li><li>Barrio del Carmen <span>Valencia de noche</span></li><li>Ruzafa <span>Valencia de noche</span></li><li>Catedral y Micalet <span>Valencia en un día</span></li></ul>
+      </div>
+    </div>
+
+    <!-- ===================== PROBLEMA → SOLUCIÓN ===================== -->
+    <section class="bloque bloque--amarillo" aria-labelledby="problema-titulo">
+      <div class="contenedor archivo">
+        <div class="aparecer">
+          <p class="eyebrow eyebrow--oscuro">El problema</p>
+          <h2 class="archivo__titulo" id="problema-titulo">Cientos de fotos. <span class="titulo-acento">Ningún recuerdo de dónde las hiciste.</span></h2>
+          <div class="archivo__texto">
+            <p>Los viajes se quedan perdidos en el carrete del móvil, entre capturas de pantalla y listas de sitios que nunca abriste.</p>
+            <p><strong>The City FILE.VLC es tu archivo personal de la ciudad:</strong> cada foto y cada nota se guardan en la parada donde las viviste. Al final, todo se ordena solo en un libro.</p>
+          </div>
+        </div>
+
+        <!-- Animación (JS + CSS): fotos desordenadas del carrete que se ordenan
+             solas dentro del archivo «valencia.vlc». Se lanza al verla y el botón
+             permite repetirla. La escena es decorativa; el texto ya lo explica. -->
+        <div class="caos-bloque aparecer">
+          <div class="caos" data-caos aria-hidden="true">
+            <div class="caos__archivo">
+              <p class="caos__archivo-nombre">valencia<span>.vlc</span></p>
+              <p class="caos__archivo-estado">6 paradas · ordenado ✓</p>
+            </div>
+            <p class="caos__contador">2.347 fotos</p>
+            <p class="caos__duda">¿Dónde era esto?</p>
+            <figure class="caos__foto caos__foto--1" data-n="01">
+              <img src="img/portada/mercado-central-800.webp" alt="" loading="lazy">
+              <figcaption><span class="caos__nombre-feo">IMG_4827.JPG</span><span class="caos__nombre-bueno">Mercado Central</span></figcaption>
+            </figure>
+            <figure class="caos__foto caos__foto--2" data-n="02">
+              <img src="img/portada/torres-de-serranos-800.webp" alt="" loading="lazy">
+              <figcaption><span class="caos__nombre-feo">Captura 12-05.png</span><span class="caos__nombre-bueno">Torres Serranos</span></figcaption>
+            </figure>
+            <figure class="caos__foto caos__foto--3" data-n="03">
+              <img src="img/portada/plaza-del-ayuntamiento-800.webp" alt="" loading="lazy">
+              <figcaption><span class="caos__nombre-feo">IMG_5031.HEIC</span><span class="caos__nombre-bueno">Ayuntamiento</span></figcaption>
+            </figure>
+            <figure class="caos__foto caos__foto--4" data-n="04">
+              <img src="img/portada/vistas-ciutat-vella-800.webp" alt="" loading="lazy">
+              <figcaption><span class="caos__nombre-feo">WhatsApp Image.jpeg</span><span class="caos__nombre-bueno">Ciutat Vella</span></figcaption>
+            </figure>
+            <figure class="caos__foto caos__foto--5" data-n="05">
+              <img src="img/portada/palau-de-les-arts-800.webp" alt="" loading="lazy">
+              <figcaption><span class="caos__nombre-feo">IMG_5090.JPG</span><span class="caos__nombre-bueno">Palau de les Arts</span></figcaption>
+            </figure>
+            <figure class="caos__foto caos__foto--6" data-n="06">
+              <img src="img/portada/paseo-maritimo-800.webp" alt="" loading="lazy">
+              <figcaption><span class="caos__nombre-feo">IMG_5112.JPG</span><span class="caos__nombre-bueno">Paseo marítimo</span></figcaption>
+            </figure>
+          </div>
+          <button class="boton boton--negro boton--compacto caos__boton" type="button" data-caos-boton aria-pressed="false">Ordenar mis fotos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA: UNA RUTA DE 3 PARADAS ===================== -->
+    <section class="bloque bloque--crema" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <header class="seccion__cabecera aparecer">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 class="seccion__titulo" id="como-titulo">Tres paradas. <span class="titulo-acento">Un viaje que no se olvida.</span></h2>
+        </header>
+
+        <!-- Los pasos se dibujan como una ruta: línea discontinua y paradas numeradas -->
+        <ol class="recorrido">
+          <li class="recorrido__parada aparecer">
+            <span class="recorrido__pin" aria-hidden="true">1</span>
+            <span class="etiqueta">Un minuto</span>
+            <h3 class="recorrido__titulo">Elige una ruta</h3>
+            <p class="recorrido__texto">Seis rutas por temas: comida, cultura, mar, noche… Ordena las paradas a tu ritmo y salta las que no te apetezcan.</p>
+          </li>
+          <li class="recorrido__parada aparecer">
+            <span class="recorrido__pin" aria-hidden="true">2</span>
+            <span class="etiqueta">Mientras paseas</span>
+            <h3 class="recorrido__titulo">Vive cada parada</h3>
+            <p class="recorrido__texto">Lee la mini guía del lugar, márcalo como visitado y guarda una foto y una nota. Nada más.</p>
+          </li>
+          <li class="recorrido__parada aparecer">
+            <span class="recorrido__pin recorrido__pin--meta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>
+            </span>
+            <span class="etiqueta">Al volver</span>
+            <h3 class="recorrido__titulo">Llévate tu libro</h3>
+            <p class="recorrido__texto">Tus recuerdos se convierten en un libro que puedes hojear en el móvil o guardar en PDF.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== RUTAS ===================== -->
+    <section class="bloque bloque--blanco bloque--rutas" id="rutas" aria-labelledby="rutas-titulo">
+      <!-- Naranjas decorativas (solo escritorio): llenan los laterales y recuerdan a Valencia -->
+      <svg class="sr-only" aria-hidden="true" focusable="false">
+        <symbol id="naranja" viewBox="0 0 120 130">
+          <path d="M60 22c2-10 8-16 16-18" fill="none" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>
+          <path d="M64 20c10-14 30-16 44-8-10 14-30 18-44 8z" fill="#4f9a2e"/>
+          <path d="M66 19c12-4 24-5 36-5" fill="none" stroke="#79c043" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="76" r="52" fill="#ff6b00"/>
+          <circle cx="60" cy="76" r="52" fill="url(#naranja-brillo)"/>
+          <ellipse cx="40" cy="54" rx="14" ry="9" fill="#ffd54f" opacity=".55" transform="rotate(-30 40 54)"/>
+          <g fill="#c94f00" opacity=".35"><circle cx="78" cy="92" r="1.6"/><circle cx="86" cy="80" r="1.6"/><circle cx="70" cy="104" r="1.6"/><circle cx="92" cy="96" r="1.6"/><circle cx="50" cy="100" r="1.6"/></g>
+        </symbol>
+        <radialGradient id="naranja-brillo" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#ff8a33"/>
+          <stop offset="1" stop-color="#e05300"/>
+        </radialGradient>
+      </svg>
+      <svg class="naranja-deco naranja-deco--1" aria-hidden="true" focusable="false"><use href="#naranja"/></svg>
+      <svg class="naranja-deco naranja-deco--2" aria-hidden="true" focusable="false"><use href="#naranja"/></svg>
+      <svg class="naranja-deco naranja-deco--3" aria-hidden="true" focusable="false"><use href="#naranja"/></svg>
+      <svg class="naranja-deco naranja-deco--4" aria-hidden="true" focusable="false"><use href="#naranja"/></svg>
+
+      <div class="contenedor contenedor--ancho">
+        <header class="seccion__cabecera aparecer">
+          <p class="eyebrow">Las rutas</p>
+          <h2 class="seccion__titulo" id="rutas-titulo">Seis maneras de vivir Valencia.</h2>
+          <p class="seccion__intro">Cada ruta tiene su mapa ilustrado y sus paradas. Empieza por la que más te apetezca.</p>
+        </header>
+
+        <!-- Rutas provisionales: nombres y paradas pendientes de confirmar con el alumno -->
+        <ul class="rutas">
+          <li class="tarjeta-ruta aparecer">
+            <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 01</span>
+            <div class="tarjeta-ruta__imagen"><img src="img/monumentos/catedral.webp" alt="" width="640" height="640" loading="lazy"></div>
+            <div class="tarjeta-ruta__cuerpo">
+              <span class="etiqueta">Imprescindibles</span>
+              <h3 class="tarjeta-ruta__titulo"><a href="ruta.html?ruta=imprescindibles">Valencia en un día</a></h3>
+              <p class="tarjeta-ruta__texto">Lo que no te puedes perder si solo tienes un día.</p>
+              <div class="tarjeta-ruta__meta">
+                <span class="etiqueta etiqueta--clara">6 paradas</span>
+                <span class="etiqueta etiqueta--clara">1 día</span>
+              </div>
+            </div>
+          </li>
+          <li class="tarjeta-ruta tarjeta-ruta--naranja aparecer">
+            <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 02</span>
+            <div class="tarjeta-ruta__imagen"><img src="img/monumentos/mercado-central.webp" alt="" width="640" height="640" loading="lazy"></div>
+            <div class="tarjeta-ruta__cuerpo">
+              <span class="etiqueta">Gastronomía</span>
+              <h3 class="tarjeta-ruta__titulo"><a href="ruta.html?ruta=sabores">Sabores de Valencia</a></h3>
+              <p class="tarjeta-ruta__texto">Mercados, horchata y la paella de verdad.</p>
+              <div class="tarjeta-ruta__meta">
+                <span class="etiqueta etiqueta--clara">5 paradas</span>
+                <span class="etiqueta etiqueta--clara">Medio día</span>
+              </div>
+            </div>
+          </li>
+          <li class="tarjeta-ruta tarjeta-ruta--crema aparecer">
+            <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 03</span>
+            <div class="tarjeta-ruta__imagen"><img src="img/monumentos/torres-serranos.webp" alt="" width="640" height="640" loading="lazy"></div>
+            <div class="tarjeta-ruta__cuerpo">
+              <span class="etiqueta">Centro histórico</span>
+              <h3 class="tarjeta-ruta__titulo"><a href="ruta.html?ruta=ciutat-vella">Ciutat Vella a pie</a></h3>
+              <p class="tarjeta-ruta__texto">Torres, callejuelas del Carmen y plazas con historia.</p>
+              <div class="tarjeta-ruta__meta">
+                <span class="etiqueta etiqueta--clara">6 paradas</span>
+                <span class="etiqueta etiqueta--clara">Medio día</span>
+              </div>
+            </div>
+          </li>
+          <li class="tarjeta-ruta aparecer">
+            <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 04</span>
+            <div class="tarjeta-ruta__imagen"><img src="img/monumentos/ciudad-artes.webp" alt="" width="640" height="640" loading="lazy"></div>
+            <div class="tarjeta-ruta__cuerpo">
+              <span class="etiqueta">Cultura</span>
+              <h3 class="tarjeta-ruta__titulo"><a href="ruta.html?ruta=arte-ciencia">Arte y futuro</a></h3>
+              <p class="tarjeta-ruta__texto">Del Museo de Bellas Artes a la Ciudad de las Artes.</p>
+              <div class="tarjeta-ruta__meta">
+                <span class="etiqueta etiqueta--clara">5 paradas</span>
+                <span class="etiqueta etiqueta--clara">1 día</span>
+              </div>
+            </div>
+          </li>
+          <li class="tarjeta-ruta tarjeta-ruta--naranja aparecer">
+            <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 05</span>
+            <div class="tarjeta-ruta__imagen"><img src="img/monumentos/malvarrosa.webp" alt="" width="640" height="640" loading="lazy"></div>
+            <div class="tarjeta-ruta__cuerpo">
+              <span class="etiqueta">Playas</span>
+              <h3 class="tarjeta-ruta__titulo"><a href="ruta.html?ruta=mar">Del Turia al mar</a></h3>
+              <p class="tarjeta-ruta__texto">El antiguo río en bici hasta la Malvarrosa.</p>
+              <div class="tarjeta-ruta__meta">
+                <span class="etiqueta etiqueta--clara">5 paradas</span>
+                <span class="etiqueta etiqueta--clara">1 día</span>
+              </div>
+            </div>
+          </li>
+          <li class="tarjeta-ruta tarjeta-ruta--negra aparecer">
+            <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 06</span>
+            <div class="tarjeta-ruta__imagen"><img src="img/monumentos/ruzafa.webp" alt="" width="640" height="640" loading="lazy"></div>
+            <div class="tarjeta-ruta__cuerpo">
+              <span class="etiqueta">Vida nocturna</span>
+              <h3 class="tarjeta-ruta__titulo"><a href="ruta.html?ruta=noche">Valencia de noche</a></h3>
+              <p class="tarjeta-ruta__texto">Ruzafa y el Carmen cuando se apaga el sol.</p>
+              <div class="tarjeta-ruta__meta">
+                <span class="etiqueta etiqueta--clara">5 paradas</span>
+                <span class="etiqueta etiqueta--clara">Una noche</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== COMPARACIÓN ===================== -->
+    <section class="bloque bloque--blanco" aria-labelledby="comparacion-titulo">
+      <div class="contenedor">
+        <header class="seccion__cabecera aparecer">
+          <p class="eyebrow">Por qué es distinto</p>
+          <h2 class="seccion__titulo" id="comparacion-titulo">Una guía te dice adónde ir. <span class="titulo-acento">Esta, además, te ayuda a recordarlo.</span></h2>
+        </header>
+
+        <div class="comparacion aparecer">
+          <table class="comparacion__tabla">
+            <caption class="sr-only">Comparación entre una guía de viaje tradicional y The City FILE.VLC</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Aspecto</span></th>
+                <th scope="col">Una guía de siempre</th>
+                <th scope="col" class="comparacion__nuestra">The City <strong>FILE</strong>.VLC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Quién elige los sitios</th>
+                <td>Los más votados de internet</td>
+                <td class="comparacion__nuestra">Gente que vive en Valencia</td>
+              </tr>
+              <tr>
+                <th scope="row">Tu recorrido</th>
+                <td>El mismo para todo el mundo</td>
+                <td class="comparacion__nuestra">Lo ordenas a tu ritmo</td>
+              </tr>
+              <tr>
+                <th scope="row">Tus fotos</th>
+                <td>Perdidas en el carrete</td>
+                <td class="comparacion__nuestra">Cada una en su parada</td>
+              </tr>
+              <tr>
+                <th scope="row">Al volver a casa</th>
+                <td>Nada</td>
+                <td class="comparacion__nuestra">Tu libro del viaje</td>
+              </tr>
+              <tr>
+                <th scope="row">Precio</th>
+                <td>Depende</td>
+                <td class="comparacion__nuestra">Gratis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MI LIBRO ===================== -->
+    <section class="bloque bloque--negro" id="libro" aria-labelledby="libro-titulo">
+      <div class="contenedor libro-preview">
+        <header class="seccion__cabecera aparecer">
+          <p class="eyebrow">Mi libro</p>
+          <h2 class="seccion__titulo" id="libro-titulo">Al final del viaje, <span class="titulo-acento">tu historia en un libro.</span></h2>
+          <p class="seccion__intro">Solo entran los lugares que de verdad has visitado, con tus fotos y tus palabras.</p>
+
+          <ol class="libro-pasos">
+            <li class="libro-pasos__item">
+              <span class="libro-pasos__num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="libro-pasos__titulo">Haz la foto</h3>
+                <p>En cada parada, una foto desde el móvil: la de la cámara o una de tu carrete.</p>
+              </div>
+            </li>
+            <li class="libro-pasos__item">
+              <span class="libro-pasos__num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="libro-pasos__titulo">Escribe dos líneas</h3>
+                <p>Qué comiste, con quién estabas, qué te hizo reír. Lo que no sale en la foto.</p>
+              </div>
+            </li>
+            <li class="libro-pasos__item">
+              <span class="libro-pasos__num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="libro-pasos__titulo">Recibe tu libro</h3>
+                <p>Se maqueta solo, día a día y parada a parada. Hojéalo o guárdalo en PDF.</p>
+              </div>
+            </li>
+          </ol>
+        </header>
+
+        <!-- Escena ilustrativa: del móvil (foto + nota) al libro terminado y su PDF.
+             Es decorativa: el texto de la izquierda ya explica el proceso. -->
+        <div class="escena-libro aparecer" aria-hidden="true">
+
+          <!-- Portada del libro, detrás -->
+          <div class="libro-portada">
+            <p class="libro-portada__marca">The City FILE<span>.VLC</span></p>
+            <p class="libro-portada__titulo">Nuestra Valencia</p>
+            <p class="libro-portada__datos">Mayo 2026 · 3 días · 11 paradas</p>
+            <img class="libro-portada__foto" src="img/portada/palau-de-les-arts-800.webp" alt="" loading="lazy">
+          </div>
+
+          <!-- Polaroid suelta: una foto del grupo antes de pegarla en el libro -->
+          <figure class="polaroid polaroid--suelta">
+            <img src="img/libro/turistas-foto-800.webp" alt="" loading="lazy">
+            <figcaption class="nota-mano">¡Sonreíd!</figcaption>
+          </figure>
+
+          <!-- Libro abierto: doble página -->
+          <div class="libro">
+            <div class="libro__pagina">
+              <p class="libro__fecha">Día 1 · Parada 04</p>
+              <p class="libro__lugar">La Malvarrosa</p>
+              <p class="nota-mano">La mejor paella de nuestra vida. Nadie quería levantarse de la mesa.</p>
+              <figure class="polaroid polaroid--grande">
+                <img src="img/libro/paella-amigos-800.webp" alt="" loading="lazy">
+              </figure>
+            </div>
+            <div class="libro__pagina">
+              <p class="libro__fecha">Día 2 · Parada 05</p>
+              <p class="libro__lugar">Ciudad de las Artes</p>
+              <div class="libro__collage">
+                <figure class="polaroid">
+                  <img src="img/libro/ciudad-artes-viajero-800.webp" alt="" loading="lazy">
+                </figure>
+                <figure class="polaroid">
+                  <img src="img/libro/amigos-mesa-800.webp" alt="" loading="lazy">
+                </figure>
+              </div>
+              <p class="nota-mano">Parece otro planeta. Y luego, comida con todos hasta las seis.</p>
+              <span class="libro__sello">Visitado</span>
+            </div>
+          </div>
+
+          <!-- Móvil: así se guarda el recuerdo en una parada -->
+          <div class="movil">
+            <div class="movil__pantalla">
+              <p class="movil__parada"><span>Parada 03</span>Torres de Serranos</p>
+              <img class="movil__foto" src="img/portada/torres-de-serranos-800.webp" alt="" loading="lazy">
+              <div class="movil__nota">
+                <p class="movil__etiqueta">Tu nota</p>
+                <p class="nota-mano nota-mano--escribiendo">Subimos a la torre al atardecer…</p>
+              </div>
+              <span class="movil__boton">Guardar recuerdo</span>
+            </div>
+          </div>
+
+          <!-- Resultado: el PDF -->
+          <div class="archivo-pdf">
+            <span class="archivo-pdf__icono">PDF</span>
+            <span><strong>nuestra-valencia.pdf</strong><br>24 páginas</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LA HISTORIA ===================== -->
+    <section class="bloque bloque--crema" aria-labelledby="historia-titulo">
+      <div class="contenedor historia">
+        <figure class="historia__nota aparecer" aria-hidden="true">
+          <span class="historia__chincheta"></span>
+          <p class="historia__lugar">Algarve · Día 3</p>
+          <p class="historia__manuscrito">«Praia da Bordeira al atardecer. Aquí empezó todo.»</p>
+          <span class="historia__sello">Visitado</span>
+        </figure>
+
+        <div class="aparecer">
+          <p class="eyebrow">De dónde viene</p>
+          <h2 class="seccion__titulo" id="historia-titulo">Nació en un viaje, <span class="titulo-acento">con un mapa dibujado a mano.</span></h2>
+          <div class="historia__texto">
+            <p>En unas vacaciones en el Algarve dibujé un mapa tipo cómic con un recorrido para cada día. En cada parada guardábamos fotos y notas y, al final del viaje, todo se convirtió en un libro de recuerdos.</p>
+            <p>Lo usamos de verdad, y funcionó. The City FILE.VLC es esa misma idea, hecha bien y para cualquiera que visite Valencia.</p>
+            <p class="historia__firma">— Matteo, creador de The City FILE.VLC</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LLAMADA FINAL ===================== -->
+    <section class="bloque bloque--naranja" aria-labelledby="cta-titulo" data-cta-final>
+      <div class="contenedor cta-final aparecer">
+        <h2 class="cta-final__titulo" id="cta-titulo">Tu Valencia empieza aquí.</h2>
+        <p class="cta-final__texto">Elige una ruta, sal a la calle y vuelve con tu libro. Gratis y desde el móvil.</p>
+        <a class="boton boton--negro" href="#rutas">Elige tu ruta <span class="boton__flecha" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra fija inferior: la acción principal siempre a mano mientras se baja por la página -->
+  <div class="barra-fija" data-barra-fija inert>
+    <p class="barra-fija__texto">No solo visites Valencia. <span>Vívela.</span></p>
+    <a class="boton boton--principal boton--compacto" href="#rutas">Elige tu ruta <span class="boton__flecha" aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div>
+          <a class="logo logo--claro" href="index.html">
+            <span class="logo__punto" aria-hidden="true"></span>
+            <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+          </a>
+          <p class="footer__lema">No solo visites Valencia. Vívela. Una guía local gratuita para descubrir, planificar y recordar.</p>
+        </div>
+        <nav aria-label="Explorar">
+          <p class="footer__titulo">Explorar</p>
+          <ul class="footer__lista">
+            <li><a href="#rutas">Rutas</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#libro">Mi libro</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Información">
+          <p class="footer__titulo">Información</p>
+          <ul class="footer__lista">
+            <li><a href="consejos.html">Consejos locales</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <p>© <span data-anio>2026</span> The City FILE.VLC · Hecho en Valencia</p>
+        <p>Fotos: <a href="https://unsplash.com/" rel="noopener">Unsplash</a> (entre otros, Joyce Romero, Edward Lawrence, Ömer Karakus y Alina Degli) · Proyecto académico · Diseño Web (PEC 6)</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

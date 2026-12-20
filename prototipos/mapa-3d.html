@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototipo v6 — Mapa 3D ilustrado de Valencia</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --naranja: #ff6b00;
+      --naranja-osc: #d95a00;
+      --amarillo: #ffd23f;
+      --verde: #2e9d4f;
+      --blanco: #ffffff;
+      --texto: #1a1a1a;
+      --gris: #6b6b6b;
+      --sombra: 0 4px 18px rgb(0 0 0 / .14);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; font-family: "Poppins", system-ui, sans-serif; color: var(--texto); }
+    #mapa { position: fixed; inset: 0; background: #f6e3c6; }
+
+    /* ---------- Barra superior ---------- */
+    .barra {
+      position: fixed; top: 16px; left: 16px; right: 16px; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--blanco); border-radius: 12px; padding: 8px 12px; box-shadow: var(--sombra);
+    }
+    .logo { background: var(--naranja); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .08em; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+    .filtros { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .filtros button {
+      border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+    }
+    .filtros button:hover { background: #fff1e6; }
+    .filtros button[aria-pressed="true"] { background: var(--naranja); color: #fff; }
+
+    /* ---------- Pines ilustrados ---------- */
+    .pin {
+      /* sin "position": MapLibre ya pone position:absolute en el marcador (sirve también para la etiqueta) */
+      display: block; width: 64px; height: 64px;   /* el tamaño real lo calcula JavaScript */
+      border: 0; background: none; padding: 0; font: inherit; cursor: pointer;
+    }
+    .pin[hidden] { display: none; }
+    .pin__ilustracion {
+      width: 100%; height: 100%; object-fit: contain; object-position: bottom;
+      filter: drop-shadow(0 3px 3px rgb(60 30 0 / .25));
+      transition: filter .2s ease;
+    }
+    .pin:hover .pin__ilustracion, .pin:focus-visible .pin__ilustracion {
+      filter: drop-shadow(0 3px 3px rgb(60 30 0 / .25)) brightness(1.08) saturate(1.1);
+    }
+    .pin__etiqueta {
+      position: absolute; top: calc(100% + 4px); left: 50%;
+      background: #fff; font-size: 11px; font-weight: 600; padding: 4px 9px 4px 8px; border-radius: 6px;
+      border-left: 4px solid var(--naranja); box-shadow: 0 2px 6px rgb(0 0 0 / .2); white-space: nowrap;
+      opacity: 0; transform: translate(-50%, -4px); transition: opacity .2s, transform .2s; pointer-events: none;
+    }
+    .pin--ocio .pin__etiqueta { border-left-color: var(--verde); }
+    .pin--playas .pin__etiqueta { border-left-color: #1aa3c4; }
+    .pin--noche .pin__etiqueta { border-left-color: #6a3fc1; }
+    /* Las etiquetas se muestran: en los imprescindibles, al acercar el zoom o al pasar el ratón / foco */
+    .pin--top .pin__etiqueta,
+    .zoom-cerca .pin__etiqueta,
+    .pin:hover .pin__etiqueta,
+    .pin:focus-visible .pin__etiqueta { opacity: 1; transform: translate(-50%, 0); }
+    .pin:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; border-radius: 12px; }
+    .pin:hover, .pin:focus-visible { z-index: 5; }
+
+    /* ---------- Tarjeta (popup) ---------- */
+    .maplibregl-popup { z-index: 10; }
+    .maplibregl-popup-content { border-radius: 12px; padding: 0; overflow: hidden; font-family: inherit; box-shadow: var(--sombra); width: 240px; }
+    .maplibregl-popup-close-button { font-size: 20px; color: #fff; right: 6px; top: 4px; }
+    .tarjeta__img { height: 150px; background: radial-gradient(circle at 50% 70%, #fff3e2, #ffd9b0); display: grid; place-items: center; padding: 10px; }
+    .tarjeta__img img { height: 130px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgb(60 30 0 / .3)); }
+    .tarjeta__cuerpo { padding: 12px 14px 14px; }
+    .tarjeta__cat { display: inline-block; background: var(--amarillo); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; }
+    .tarjeta h3 { font-size: 15px; margin: 6px 0 4px; }
+    .tarjeta p { font-size: 12px; color: var(--gris); line-height: 1.45; margin-bottom: 10px; }
+    .tarjeta__acciones { display: flex; gap: 6px; }
+    .tarjeta__acciones a, .tarjeta__acciones button {
+      flex: 1; text-align: center; font: inherit; font-size: 12px; font-weight: 600; padding: 7px 8px; border-radius: 6px; cursor: pointer; text-decoration: none;
+    }
+    .btn-ficha { background: var(--naranja); color: #fff; border: 0; }
+    .btn-ruta { background: #fff; color: var(--naranja); border: 2px solid var(--naranja); }
+
+    .maplibregl-ctrl-group { border-radius: 10px; box-shadow: var(--sombra); }
+
+    @media (max-width: 700px) {
+      .barra { flex-direction: column; align-items: stretch; }
+      .logo { align-self: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pin__ilustracion, .pin__etiqueta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <span class="logo">● FILE.VLC</span>
+    <nav class="filtros" aria-label="Filtrar lugares">
+      <button aria-pressed="true" data-cat="todos">Todos</button>
+      <button aria-pressed="false" data-cat="cultura">Cultura</button>
+      <button aria-pressed="false" data-cat="gastronomia">Gastronomía</button>
+      <button aria-pressed="false" data-cat="playas">Playas</button>
+      <button aria-pressed="false" data-cat="noche">Vida nocturna</button>
+      <button aria-pressed="false" data-cat="ocio">Ocio y deporte</button>
+    </nav>
+  </header>
+
+  <div id="mapa" role="region" aria-label="Mapa interactivo de Valencia"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    /* =========================================================
+       1. PALETA — sacada de la ilustración del Figma (PEC 3)
+       ========================================================= */
+    const C = {
+      suelo: "#f3dcbc", barrio: "#eec39b", calleFondo: "#e2c19b",
+      tejados: ["#e9925f", "#f0a46e", "#e07f4c", "#f4b884", "#d8714a", "#eb9a63"],
+      parque: "#8cc152", cesped: "#9fd35f", bosque: "#5e9e3a",
+      agua: "#27b2c7", aguaClara: "#8be3ec", arena: "#f4d79c",
+      calle: "#fff7ec", avenida: "#fffaf3", borde: "#d9b48c",
+      monumento: "#ffc21a", monumentoPared: "#ffe08a"
+    };
+
+    /* =========================================================
+       2. ESTILO DEL MAPA (MapLibre)
+       ========================================================= */
+    // Altura de los edificios: exagerada ×1.25 y mínimo de 6 m para que todo tenga volumen
+    const ALTURA = ["*", ["max", ["get", "render_height"], 6], 1.25];
+
+    const estilo = {
+      version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+      sky: {
+        "sky-color": "#9fd8ea", "horizon-color": "#fbe8cf", "fog-color": "#f6e3c6",
+        "sky-horizon-blend": .6, "horizon-fog-blend": .8, "fog-ground-blend": .35
+      },
+      light: { anchor: "viewport", color: "#fff0d9", intensity: .32, position: [1.3, 200, 35] },
+      layers: [
+        { id: "suelo", type: "background", paint: { "background-color": C.suelo } },
+        { id: "barrios", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", "class", "residential", "commercial", "retail"], paint: { "fill-color": C.barrio } },
+        { id: "campos", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "farmland"], paint: { "fill-color": "#c9d98a" } },
+        { id: "cesped", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "grass"], paint: { "fill-color": C.cesped } },
+        { id: "parques", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": C.parque } },
+        { id: "arboles", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["in", "class", "wood", "grass"], minzoom: 14,
+          paint: { "fill-pattern": "arboles" } },
+        { id: "deporte", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", "class", "pitch", "stadium", "playground"], paint: { "fill-color": "#6fbf4a" } },
+        { id: "arena", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["==", "class", "sand"], paint: { "fill-color": C.arena } },
+        { id: "agua", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.agua } },
+        { id: "espuma", type: "line", source: "omt", "source-layer": "water",
+          paint: { "line-color": C.aguaClara, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1, 17, 7], "line-blur": 3, "line-opacity": .8 } },
+        { id: "calles-borde", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "primary", "secondary", "tertiary", "trunk"],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": C.borde, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 2, 17, 16] } },
+        { id: "calles", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "minor", "service"], minzoom: 13.5,
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": C.calle, "line-width": ["interpolate", ["linear"], ["zoom"], 14, .8, 17, 6] } },
+        { id: "avenidas", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", "class", "primary", "secondary", "tertiary", "trunk"],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": C.avenida, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 17, 12] } },
+        // Fachadas: 4 variantes de color crema/arena con ventanas (patrón dibujado con canvas)
+        { id: "fachadas", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
+          filter: ["!=", ["get", "hide_3d"], true],
+          paint: {
+            "fill-extrusion-pattern": ["match", ["%", ["floor", ["/", ["id"], 10]], 4],
+              0, "fachada-0", 1, "fachada-1", 2, "fachada-2", "fachada-3"],
+            "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ALTURA],
+            "fill-extrusion-base": ["get", "render_min_height"],
+            "fill-extrusion-opacity": 1
+          } },
+        // Tejados: una "tapa" fina de terracota encima de cada edificio (paredes y tejado de distinto color)
+        { id: "tejados", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
+          filter: ["!=", ["get", "hide_3d"], true],
+          paint: {
+            // id de la tesela = id OSM × 10 + tipo → se divide entre 10 para que el módulo varíe
+            "fill-extrusion-color": ["match", ["%", ["floor", ["/", ["id"], 10]], 6],
+              0, C.tejados[0], 1, C.tejados[1], 2, C.tejados[2], 3, C.tejados[3], 4, C.tejados[4], C.tejados[5]],
+            "fill-extrusion-base": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ALTURA],
+            "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ["+", ALTURA, 1.6]],
+            "fill-extrusion-opacity": 1
+          } }
+      ]
+    };
+
+    /* =========================================================
+       3. LUGARES — para añadir uno nuevo basta una línea
+       img: nombre de la ilustración en img/monumentos/ (generada con IA por el alumno)
+       ancho: tamaño real del dibujo en metros (crece y se encoge con el mapa, como los edificios)
+       top: true → etiqueta siempre visible (imprescindibles)
+       ========================================================= */
+    const lugares = [
+      { n: "Catedral de Valencia", img: "catedral", ancho: 130, c: "cultura", ll: [-0.3753, 39.4755], top: true, d: "Gótica, con el Micalet y el Santo Grial." },
+      { n: "Torres de Serranos", img: "torres-serranos", ancho: 70, c: "cultura", ll: [-0.3759, 39.4792], top: true, d: "Puerta medieval de la antigua muralla." },
+      { n: "Torres de Quart", img: "torres-quart", ancho: 60, c: "cultura", ll: [-0.3839, 39.4757], d: "Torres del siglo XV con huellas de cañonazos." },
+      { n: "La Lonja de la Seda", img: "lonja", ancho: 90, c: "cultura", ll: [-0.3784, 39.4743], d: "Patrimonio de la Humanidad, joya del gótico civil." },
+      { n: "Museo de Bellas Artes", img: "bellas-artes", ancho: 120, c: "cultura", ll: [-0.3712, 39.4791], d: "Sorolla, Goya y Velázquez junto al Turia." },
+      { n: "Ciudad de las Artes y las Ciencias", img: "ciudad-artes", ancho: 380, c: "cultura", ll: [-0.3535, 39.4565], top: true, d: "El complejo futurista de Calatrava." },
+      { n: "Mercado Central", img: "mercado-central", ancho: 120, c: "gastronomia", ll: [-0.3790, 39.4736], top: true, d: "Mercado modernista con más de 300 puestos." },
+      { n: "Mercado de Colón", img: "mercado-colon", ancho: 90, c: "gastronomia", ll: [-0.3678, 39.4688], d: "Modernismo valenciano, horchata y vermut." },
+      { n: "Playa de la Malvarrosa", img: "malvarrosa", ancho: 220, c: "playas", ll: [-0.3240, 39.4780], top: true, d: "La playa urbana más famosa de Valencia." },
+      { n: "Playa de las Arenas", img: "las-arenas", ancho: 160, c: "playas", ll: [-0.3236, 39.4660], d: "Paseo marítimo y arrocerías frente al mar." },
+      { n: "Barrio del Carmen", img: "carmen", ancho: 140, c: "noche", ll: [-0.3800, 39.4780], d: "Callejuelas, grafitis y bares hasta tarde." },
+      { n: "Ruzafa", img: "ruzafa", ancho: 140, c: "noche", ll: [-0.3740, 39.4625], d: "El barrio de moda: terrazas y cultura alternativa." },
+      { n: "Estadio de Mestalla", img: "mestalla", ancho: 220, c: "ocio", ll: [-0.3583, 39.4746], d: "Casa del Valencia CF desde 1923." },
+      { n: "Bioparc Valencia", img: "bioparc", ancho: 350, c: "ocio", ll: [-0.4105, 39.4787], d: "Zoo inmersivo dedicado a la fauna africana." },
+      { n: "Oceanogràfic", img: "oceanografic", ancho: 200, c: "ocio", ll: [-0.3470, 39.4527], d: "El mayor acuario de Europa." },
+      { n: "Jardín del Turia", img: "jardin-turia", ancho: 220, c: "ocio", ll: [-0.3660, 39.4735], top: true, d: "9 km de parque en el antiguo cauce del río." },
+      { n: "Parque Gulliver", img: "gulliver", ancho: 130, c: "ocio", ll: [-0.3570, 39.4627], d: "Un Gulliver gigante convertido en tobogán." }
+    ];
+
+    const nombresCat = { cultura: "Cultura", gastronomia: "Gastronomía", playas: "Playas", noche: "Vida nocturna", ocio: "Ocio y deporte" };
+
+    /* =========================================================
+       4. MAPA
+       ========================================================= */
+    /* Ángulo fijo: el mismo de las ilustraciones (vista isométrica, ~30° sobre el horizonte).
+       Se puede mover y hacer zoom, pero no girar ni inclinar: así los dibujos encajan siempre. */
+    const PITCH = 60, BEARING = -28;
+    const mapa = new maplibregl.Map({
+      container: "mapa", style: estilo,
+      center: [-0.372, 39.472], zoom: 13.2, pitch: PITCH, bearing: BEARING,
+      minPitch: PITCH, maxPitch: PITCH,
+      dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      maxBounds: [[-0.47, 39.40], [-0.28, 39.53]], minZoom: 12, maxZoom: 18.5,
+      attributionControl: { compact: true }
+    });
+    mapa.touchZoomRotate.disableRotation();
+    mapa.keyboard.disableRotation();
+    mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+    // Patrón de árboles dibujado con canvas (estilo ilustración: copas redondas con sombra)
+    function crearPatronArboles() {
+      const t = 48, cv = document.createElement("canvas");
+      cv.width = cv.height = t;
+      const ctx = cv.getContext("2d");
+      const arbol = (x, y, r) => {
+        ctx.fillStyle = "rgba(40,80,20,.35)"; ctx.beginPath(); ctx.ellipse(x + 2, y + r * .8, r, r * .45, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "#4f9a2e"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        ctx.fillStyle = "#79c043"; ctx.beginPath(); ctx.arc(x - r * .3, y - r * .3, r * .55, 0, 7); ctx.fill();
+      };
+      arbol(12, 12, 6); arbol(34, 20, 7); arbol(18, 36, 5.5); arbol(40, 42, 5);
+      return ctx.getImageData(0, 0, t, t);
+    }
+    // Patrón de fachada: pared de color + filas de ventanas con persiana y balcón
+    const coloresFachada = ["#f6e7cf", "#f1dab3", "#f8eedc", "#ecd0a4"];
+    function crearPatronFachada(color) {
+      const t = 32, cv = document.createElement("canvas");
+      cv.width = cv.height = t;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = color; ctx.fillRect(0, 0, t, t);
+      for (const x of [5, 19]) {
+        ctx.fillStyle = "#7a4a2a"; ctx.fillRect(x, 6, 8, 12);        // marco
+        ctx.fillStyle = "#9fd0dc"; ctx.fillRect(x + 1, 7, 6, 10);   // cristal
+        ctx.fillStyle = "#c98a4b"; ctx.fillRect(x + 1, 7, 6, 3);    // persiana
+        ctx.fillStyle = "#5a3a22"; ctx.fillRect(x - 1, 18, 10, 2);  // balcón
+      }
+      ctx.fillStyle = "rgba(0,0,0,.06)"; ctx.fillRect(0, 26, t, 2);  // línea de forjado
+      return ctx.getImageData(0, 0, t, t);
+    }
+
+    // Patrón de fachada de monumento: piedra dorada con arcos góticos
+    function crearPatronMonumento() {
+      const t = 32, cv = document.createElement("canvas");
+      cv.width = cv.height = t;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = C.monumentoPared; ctx.fillRect(0, 0, t, t);
+      ctx.fillStyle = "rgba(160,110,20,.25)"; ctx.fillRect(0, 0, t, 2); ctx.fillRect(15, 0, 2, t); // sillares
+      for (const x of [4, 20]) {
+        ctx.fillStyle = "#8a5a12";
+        ctx.beginPath(); ctx.moveTo(x, 26); ctx.lineTo(x, 12); ctx.quadraticCurveTo(x + 4, 4, x + 8, 12); ctx.lineTo(x + 8, 26); ctx.fill();
+        ctx.fillStyle = "#f6b93b";
+        ctx.beginPath(); ctx.moveTo(x + 2, 26); ctx.lineTo(x + 2, 13); ctx.quadraticCurveTo(x + 4, 8, x + 6, 13); ctx.lineTo(x + 6, 26); ctx.fill();
+      }
+      return ctx.getImageData(0, 0, t, t);
+    }
+
+    const imagenesCreadas = new Set();
+    mapa.on("styleimagemissing", e => {
+      // el evento puede llegar varias veces para la misma imagen antes de que esté lista
+      if (imagenesCreadas.has(e.id) || mapa.hasImage(e.id)) return;
+      imagenesCreadas.add(e.id);
+      if (e.id === "fachada-monumento") mapa.addImage(e.id, crearPatronMonumento(), { pixelRatio: 2 });
+      else if (e.id === "arboles") mapa.addImage("arboles", crearPatronArboles(), { pixelRatio: 2 });
+      else if (e.id.startsWith("fachada-")) {
+        const i = Number(e.id.split("-")[1]);
+        mapa.addImage(e.id, crearPatronFachada(coloresFachada[i]), { pixelRatio: 2 });
+      }
+    });
+
+    // Entrada animada: de vista general a vista isométrica (como la ilustración)
+    mapa.once("load", () => {
+      const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const destino = { center: [-0.368, 39.4705], zoom: 14.8 };
+      reducir ? mapa.jumpTo(destino) : mapa.flyTo({ ...destino, duration: 3500, essential: false });
+    });
+
+    // Etiquetas visibles solo al acercar (evita solapes en Ciutat Vella)
+    /* Tamaño real de las ilustraciones: se mide en pantalla cuántos píxeles ocupan "ancho" metros
+       en ese punto del mapa (así también se respeta la perspectiva: lo lejano se ve más pequeño). */
+    const metrosAGrados = (m, lat) => m / (111320 * Math.cos(lat * Math.PI / 180));
+    function actualizarPines() {
+      document.body.classList.toggle("zoom-cerca", mapa.getZoom() >= 16);
+      for (const { m, lugar } of marcadores) {
+        const [lng, lat] = lugar.ll;
+        const a = mapa.project([lng, lat]);
+        const b = mapa.project([lng + metrosAGrados(lugar.ancho, lat), lat]);
+        const px = Math.max(22, Math.hypot(b.x - a.x, b.y - a.y));
+        const el = m.getElement();
+        el.style.width = el.style.height = `${px.toFixed(1)}px`;
+        // el centro de la base del dibujo (≈78 % de su altura) queda sobre el punto real
+        m.setOffset([0, -px * 0.28]);
+      }
+    }
+    mapa.on("move", actualizarPines);
+
+    /* =========================================================
+       5. PINES Y TARJETAS
+       ========================================================= */
+    const marcadores = lugares.map(l => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = `pin pin--${l.c}${l.top ? " pin--top" : ""}`;
+      el.innerHTML = `
+        <img class="pin__ilustracion" src="../img/monumentos/${l.img}-pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+        <span class="pin__etiqueta">${l.n}</span>`;
+
+      const popup = new maplibregl.Popup({ anchor: "bottom", maxWidth: "260px" }).setHTML(`
+        <article class="tarjeta">
+          <div class="tarjeta__img"><img src="../img/monumentos/${l.img}.webp" alt="Ilustración de ${l.n}" loading="lazy"></div>
+          <div class="tarjeta__cuerpo">
+            <span class="tarjeta__cat">${nombresCat[l.c]}</span>
+            <h3>${l.n}</h3>
+            <p>${l.d}</p>
+            <div class="tarjeta__acciones">
+              <a class="btn-ficha" href="#">Ver ficha</a>
+              <button class="btn-ruta" type="button">+ Mi Ruta</button>
+            </div>
+          </div>
+        </article>`);
+
+      // La tarjeta se abre justo encima de la ilustración, sea cual sea su tamaño en ese momento
+      popup.on("open", () => {
+        popup.setOffset([0, -el.offsetHeight * 0.78 - 6]);
+        // Centra el lugar un poco por debajo del centro para que la tarjeta quepa en pantalla
+        const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        mapa.easeTo({ center: l.ll, offset: [0, mapa.getContainer().clientHeight * 0.22], duration: reducir ? 0 : 600 });
+      });
+      const m = new maplibregl.Marker({ element: el, anchor: "center" })
+        .setLngLat(l.ll).setPopup(popup).addTo(mapa);
+      // MapLibre sobrescribe el aria-label ("Map marker"): lo restauramos después de añadirlo
+      el.setAttribute("aria-label", `${l.n} — ${nombresCat[l.c]}`);
+      return { m, cat: l.c, lugar: l };
+    });
+
+    actualizarPines();
+
+    /* Quitar el edificio 3D que hay debajo de cada monumento: en su lugar queda solo la ilustración.
+       data/monumentos.geojson guarda el id OSM de cada monumento; en las teselas el id es OSM × 10 + 2 (ways). */
+    fetch("../data/monumentos.geojson")
+      .then(r => r.json())
+      .then(datos => {
+        const ids = datos.features.map(f => f.properties.osm)
+          .filter(o => o.startsWith("way/"))
+          .map(o => Number(o.split("/")[1]) * 10 + 2);
+        ids.push(78863083); // edificio del estadio de Mestalla (en OSM el estadio es otra figura)
+        const ocultar = ["all", ["!=", ["get", "hide_3d"], true], ["!", ["in", ["id"], ["literal", ids]]]];
+        const aplicar = () => { mapa.setFilter("fachadas", ocultar); mapa.setFilter("tejados", ocultar); };
+        mapa.isStyleLoaded() ? aplicar() : mapa.once("load", aplicar);
+      });
+
+    /* =========================================================
+       6. FILTROS
+       ========================================================= */
+    document.querySelectorAll(".filtros button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtros button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+        const cat = btn.dataset.cat;
+        marcadores.forEach(({ m, cat: c }) => {
+          const visible = cat === "todos" || c === cat;
+          m.getElement().hidden = !visible;
+          if (!visible) m.getPopup().remove();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
