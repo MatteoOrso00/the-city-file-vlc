@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruta — The City FILE.VLC</title>
+  <meta name="description" content="Mapa de la ruta, paradas en el orden que prefieras y tus fotos y notas de cada lugar.">
+  <meta name="theme-color" content="#fff7ed">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@600;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/ruta.css">
+
+  <script src="js/main.js" defer></script>
+  <script src="js/ruta.js" type="module"></script>
+</head>
+<body class="pagina-ruta">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header__interior">
+      <a class="logo" href="index.html" aria-label="The City FILE.VLC, inicio">
+        <span class="logo__punto" aria-hidden="true"></span>
+        <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+      </a>
+
+      <nav class="header__nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a href="index.html#rutas" aria-current="page">Rutas</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="libro.html">Mi libro</a></li>
+          <li><a href="consejos.html">Consejos locales</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--principal boton--compacto header__cta" href="libro.html" data-enlace-libro>Ver mi libro</a>
+        <button class="boton-icono header__menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral" data-menu-abrir>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú lateral desplegable (móvil y tablet) -->
+  <div class="menu-lateral" id="menu-lateral" data-menu inert>
+    <div class="menu-lateral__fondo" data-menu-cerrar></div>
+    <nav class="menu-lateral__panel" aria-label="Menú">
+      <div class="menu-lateral__cabecera">
+        <a class="logo" href="index.html">
+          <span class="logo__punto" aria-hidden="true"></span>
+          <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+        </a>
+        <button class="boton-icono" type="button" aria-label="Cerrar menú" data-menu-cerrar>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="menu-lateral__enlaces">
+        <li><a href="index.html#rutas"><span>01</span>Rutas</a></li>
+        <li><a href="index.html#como-funciona"><span>02</span>Cómo funciona</a></li>
+        <li><a href="libro.html"><span>03</span>Mi libro</a></li>
+        <li><a href="consejos.html"><span>04</span>Consejos locales</a></li>
+      </ul>
+      <div class="menu-lateral__pie">
+        <a class="boton boton--principal" href="libro.html" data-enlace-libro>Ver mi libro <span class="boton__flecha" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenido">
+
+    <!-- ===================== CABECERA DE LA RUTA ===================== -->
+    <section class="ruta-cabecera" aria-labelledby="ruta-titulo" data-color="amarillo">
+      <div class="contenedor ruta-cabecera__interior">
+        <a class="volver" href="index.html#rutas"><span aria-hidden="true">←</span> Todas las rutas</a>
+
+        <p class="eyebrow" data-ruta-eyebrow>Ruta</p>
+        <h1 class="ruta-cabecera__titulo" id="ruta-titulo" data-ruta-titulo>Cargando ruta…</h1>
+        <p class="ruta-cabecera__intro" data-ruta-intro></p>
+
+        <ul class="ruta-cabecera__datos" aria-label="Datos de la ruta">
+          <li class="etiqueta" data-ruta-paradas>— paradas</li>
+          <li class="etiqueta etiqueta--clara" data-ruta-duracion>—</li>
+        </ul>
+
+        <!-- Contadores: se actualizan al marcar paradas y guardar recuerdos -->
+        <dl class="contadores" aria-live="polite">
+          <div class="contador">
+            <dt>Visitadas</dt>
+            <dd><span data-contador="visitadas">0</span>/<span data-contador="total">0</span></dd>
+          </div>
+          <div class="contador">
+            <dt>Fotos</dt>
+            <dd data-contador="fotos">0</dd>
+          </div>
+          <div class="contador">
+            <dt>Notas</dt>
+            <dd data-contador="notas">0</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== MAPA + PARADAS ===================== -->
+    <section class="ruta-cuerpo" aria-label="Mapa y paradas">
+      <div class="contenedor ruta-cuerpo__rejilla">
+
+        <figure class="mapa-ruta">
+          <!-- El mapa ilustrado se dibuja con JavaScript (SVG) a partir de las coordenadas de data/rutas.json -->
+          <div class="mapa-ruta__lienzo" data-mapa role="group" aria-label="Mapa ilustrado de la ruta. Cada número abre la ficha de la parada."></div>
+          <figcaption class="mapa-ruta__pie">Mapa ilustrado, no a escala exacta. Los números siguen tu orden de visita.</figcaption>
+        </figure>
+
+        <section class="escaleta" aria-labelledby="escaleta-titulo">
+          <div class="escaleta__cabecera">
+            <h2 class="escaleta__titulo" id="escaleta-titulo">Tus paradas</h2>
+            <button class="enlace-boton" type="button" data-restablecer hidden>Orden original</button>
+          </div>
+          <p class="escaleta__ayuda">Mantén pulsada una parada y arrástrala para cambiar el orden. Tócala para leer la guía y guardar tu foto y tu nota.</p>
+          <p class="sr-only" id="ayuda-mover">Usa las flechas arriba y abajo del teclado para cambiar la posición.</p>
+
+          <ol class="escaleta__lista" data-paradas></ol>
+          <p class="sr-only" aria-live="polite" data-anuncio></p>
+
+          <div class="escaleta__final">
+            <p><strong>¿Terminaste?</strong> Las paradas que marques como visitadas, con sus fotos y notas, forman tu libro.</p>
+            <a class="boton boton--principal" href="libro.html" data-enlace-libro>Crear mi libro <span class="boton__flecha" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== OTRAS RUTAS ===================== -->
+    <section class="otras-rutas" aria-labelledby="otras-titulo">
+      <div class="contenedor">
+        <h2 class="otras-rutas__titulo" id="otras-titulo">Otras rutas</h2>
+        <ul class="otras-rutas__lista" data-otras></ul>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="contenedor aviso-js">
+        <p>Esta página necesita JavaScript para mostrar el mapa y guardar tus recuerdos.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <!-- ===================== FICHA DE PARADA ===================== -->
+  <dialog class="ficha" aria-labelledby="ficha-titulo" data-ficha>
+    <form method="dialog" class="ficha__cerrar-form">
+      <button class="boton-icono ficha__cerrar" aria-label="Cerrar ficha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </form>
+
+    <div class="ficha__imagen" data-ficha-imagen></div>
+
+    <div class="ficha__cuerpo">
+      <p class="ficha__numero" data-ficha-numero>Parada 1</p>
+      <h2 class="ficha__titulo" id="ficha-titulo" data-ficha-titulo></h2>
+      <ul class="ficha__datos">
+        <li class="etiqueta" data-ficha-barrio></li>
+        <li class="etiqueta etiqueta--clara" data-ficha-tiempo></li>
+      </ul>
+      <p class="ficha__texto" data-ficha-texto></p>
+      <aside class="ficha__consejo">
+        <p class="ficha__consejo-titulo">Consejo local</p>
+        <p data-ficha-consejo></p>
+      </aside>
+
+      <!-- Recuerdo personal: se guarda solo en este navegador -->
+      <section class="recuerdo" aria-labelledby="recuerdo-titulo">
+        <h3 class="recuerdo__titulo" id="recuerdo-titulo">Mi recuerdo</h3>
+
+        <div class="recuerdo__foto" data-foto>
+          <img class="recuerdo__foto-img" alt="" data-foto-img hidden>
+          <label class="recuerdo__subir" data-foto-subir>
+            <input class="sr-only" type="file" accept="image/*" data-foto-input>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span data-foto-texto>Añadir una foto</span>
+          </label>
+          <button class="enlace-boton recuerdo__quitar" type="button" data-foto-quitar hidden>Quitar foto</button>
+        </div>
+
+        <label class="recuerdo__nota-etiqueta" for="nota">Mi nota</label>
+        <textarea class="recuerdo__nota" id="nota" rows="3" maxlength="600" placeholder="¿Qué no quieres olvidar de este sitio?" data-nota></textarea>
+        <p class="recuerdo__estado" aria-live="polite" data-nota-estado></p>
+
+        <label class="interruptor">
+          <input type="checkbox" data-visitada>
+          <span class="interruptor__pista" aria-hidden="true"></span>
+          <span>La he visitado</span>
+        </label>
+      </section>
+
+      <nav class="ficha__navegacion" aria-label="Paradas">
+        <button class="boton boton--secundario boton--compacto" type="button" data-ficha-anterior>← Anterior</button>
+        <button class="boton boton--secundario boton--compacto" type="button" data-ficha-siguiente>Siguiente →</button>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div>
+          <a class="logo logo--claro" href="index.html">
+            <span class="logo__punto" aria-hidden="true"></span>
+            <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+          </a>
+          <p class="footer__lema">No solo visites Valencia. Vívela. Una guía local gratuita para descubrir, planificar y recordar.</p>
+        </div>
+        <nav aria-label="Explorar">
+          <p class="footer__titulo">Explorar</p>
+          <ul class="footer__lista">
+            <li><a href="index.html#rutas">Rutas</a></li>
+            <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+            <li><a href="libro.html">Mi libro</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Información">
+          <p class="footer__titulo">Información</p>
+          <ul class="footer__lista">
+            <li><a href="consejos.html">Consejos locales</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <p>© <span data-anio>2026</span> The City FILE.VLC · Hecho en Valencia</p>
+        <p>Tus fotos y notas se guardan solo en este navegador</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

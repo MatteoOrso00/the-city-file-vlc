@@ -118,7 +118,7 @@
       </div>
 
       <div class="contenedor portada__contenido">
-        <div class="portada__tarjeta">
+        <div class="portada__tarjeta" data-tarjeta-movil>
           <span class="etiqueta">Guía local · Edición Valencia</span>
           <h1 class="portada__titulo" id="portada-titulo">No solo visites Valencia. <em>Vívela.</em></h1>
           <p class="portada__texto">Elige una ruta preparada por gente de aquí, guarda una foto y una nota en cada parada y vuelve a casa con tu propio libro del viaje.</p>
@@ -126,6 +126,10 @@
             <a class="boton boton--principal" href="#rutas">Empieza a explorar <span class="boton__flecha" aria-hidden="true">→</span></a>
             <a class="boton boton--secundario" href="#como-funciona">Cómo funciona</a>
           </div>
+          <!-- Desde 768 px la tarjeta se puede coger y lanzar sobre las fotos (js/main.js, iniciarTarjetaPortada).
+               La cinta adhesiva es el asa en pantallas táctiles; la nota a mano invita a probarlo. -->
+          <span class="portada__cinta" aria-hidden="true" data-tarjeta-asa></span>
+          <span class="portada__pista" aria-hidden="true">¡Muéveme!</span>
         </div>
       </div>
     </section>
@@ -256,7 +260,7 @@
           <p class="seccion__intro">Cada ruta tiene su mapa ilustrado y sus paradas. Empieza por la que más te apetezca.</p>
         </header>
 
-        <!-- Rutas provisionales: nombres y paradas pendientes de confirmar con el alumno -->
+        <!-- Rutas confirmadas por el alumno; paradas y textos en data/rutas.json -->
         <ul class="rutas">
           <li class="tarjeta-ruta aparecer">
             <span class="tarjeta-ruta__pestana" aria-hidden="true">RUTA 01</span>
@@ -557,7 +561,6 @@
       </div>
       <div class="footer__base">
         <p>© <span data-anio>2026</span> The City FILE.VLC · Hecho en Valencia</p>
-        <p>Fotos: <a href="https://unsplash.com/" rel="noopener">Unsplash</a> (entre otros, Joyce Romero, Edward Lawrence, Ömer Karakus y Alina Degli) · Proyecto académico · Diseño Web (PEC 6)</p>
       </div>
     </div>
   </footer>

@@ -4,6 +4,8 @@
    2. Aparición de secciones al hacer scroll
    3. Barra fija inferior
    4. Año del footer
+   5. Animación «del caos al archivo»
+   6. Tarjeta de portada que se puede coger y lanzar
    ========================================================================== */
 
 document.documentElement.classList.add("js");
@@ -155,8 +157,192 @@ function iniciarCaos() {
   }
 }
 
+/* --------------------------------------------------------------------------
+   6. Tarjeta de portada que se puede coger y lanzar (desde 768 px)
+      - Ratón: se coge desde cualquier punto (menos botones y enlaces); al
+        pasar el cursor se inclina un poco en 3D hacia él.
+      - Táctil: se coge desde la cinta adhesiva, para no bloquear el scroll.
+      - Al soltar sigue con la inercia del gesto, rebota en los bordes de la
+        portada y queda un poco torcida, como un papel. Doble clic: vuelve.
+   -------------------------------------------------------------------------- */
+function iniciarTarjetaPortada() {
+  const tarjeta = document.querySelector("[data-tarjeta-movil]");
+  const portada = document.querySelector(".portada");
+  if (!tarjeta || !portada) return;
+
+  const grande = matchMedia("(min-width: 768px)");
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+  const limitar = (n, min, max) => Math.min(Math.max(n, min), max);
+
+  let x = 0, y = 0;            // desplazamiento actual (px)
+  let vx = 0, vy = 0;          // velocidad (px por fotograma)
+  let giro = 0, reposo = 0;    // giro actual y giro al quedar quieta
+  let inclX = 0, inclY = 0, metaX = 0, metaY = 0; // inclinación 3D al pasar el cursor
+  let escala = 1;
+  let cogida = null;           // gesto en curso
+  let volviendo = false;       // doble clic: vuelve a su sitio
+  let bucle = null;
+
+  const actualizarEstado = () => {
+    tarjeta.toggleAttribute("data-tarjeta-lista", grande.matches);
+    if (!grande.matches) {
+      cancelAnimationFrame(bucle);
+      bucle = null;
+      x = y = vx = vy = giro = inclX = inclY = metaX = metaY = 0;
+      escala = 1;
+      tarjeta.style.transform = "";
+    }
+  };
+  actualizarEstado();
+  grande.addEventListener("change", actualizarEstado);
+
+  /** Hasta dónde se puede mover sin salir de la portada (ni meterse bajo el header). */
+  function limites() {
+    const p = portada.getBoundingClientRect();
+    const r = tarjeta.getBoundingClientRect();
+    const izquierda = r.left + r.width / 2 - x - tarjeta.offsetWidth / 2;
+    const arriba = r.top + r.height / 2 - y - tarjeta.offsetHeight / 2;
+    const margen = 16;
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alto-header")) || 80;
+    return {
+      minX: p.left + margen - izquierda,
+      maxX: p.right - margen - tarjeta.offsetWidth - izquierda,
+      minY: p.top + header + margen - arriba,
+      maxY: p.bottom - margen - tarjeta.offsetHeight - arriba,
+    };
+  }
+
+  function arrancar() {
+    if (!bucle) bucle = requestAnimationFrame(paso);
+  }
+
+  function paso() {
+    const l = limites();
+
+    if (cogida) {
+      // Sigue al puntero con un pelín de retraso (se nota el «peso»)
+      x += (cogida.px - cogida.dx - x) * 0.45;
+      y += (cogida.py - cogida.dy - y) * 0.45;
+      x = limitar(x, l.minX, l.maxX);
+      y = limitar(y, l.minY, l.maxY);
+      vx *= 0.85; // si el puntero se para, la velocidad se apaga
+      vy *= 0.85;
+    } else if (volviendo) {
+      x += -x * 0.14;
+      y += -y * 0.14;
+      if (Math.hypot(x, y) < 0.5) { x = y = 0; volviendo = false; }
+    } else {
+      // Inercia con rozamiento y rebote en los bordes
+      x += vx;
+      y += vy;
+      vx *= 0.93;
+      vy *= 0.93;
+      if (x < l.minX) { x = l.minX; vx = -vx * 0.5; }
+      if (x > l.maxX) { x = l.maxX; vx = -vx * 0.5; }
+      if (y < l.minY) { y = l.minY; vy = -vy * 0.5; }
+      if (y > l.maxY) { y = l.maxY; vy = -vy * 0.5; }
+    }
+
+    const rapida = Math.hypot(vx, vy) > 0.6;
+    const giroMeta = cogida || rapida ? limitar(vx * 0.9, -14, 14) : (volviendo ? 0 : reposo);
+    giro += (giroMeta - giro) * 0.15;
+    inclX += (metaX - inclX) * 0.12;
+    inclY += (metaY - inclY) * 0.12;
+    const escalaMeta = cogida ? 1.04 : 1;
+    escala += (escalaMeta - escala) * 0.2;
+
+    tarjeta.style.transform =
+      `perspective(1000px) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) ` +
+      `rotate(${giro.toFixed(2)}deg) rotateX(${inclX.toFixed(2)}deg) rotateY(${inclY.toFixed(2)}deg) scale(${escala.toFixed(4)})`;
+
+    const quieta = !cogida && !volviendo
+      && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05
+      && Math.abs(giroMeta - giro) < 0.05
+      && Math.abs(metaX - inclX) < 0.05 && Math.abs(metaY - inclY) < 0.05
+      && Math.abs(escalaMeta - escala) < 0.001;
+    bucle = quieta ? null : requestAnimationFrame(paso);
+  }
+
+  tarjeta.addEventListener("pointerdown", (evento) => {
+    if (!grande.matches || evento.button !== 0) return;
+    if (evento.target.closest("a, button")) return;
+    const enCinta = evento.target.closest("[data-tarjeta-asa]");
+    if (evento.pointerType !== "mouse" && !enCinta) return;
+
+    evento.preventDefault();
+    tarjeta.setPointerCapture(evento.pointerId);
+    cogida = {
+      id: evento.pointerId,
+      dx: evento.clientX - x, dy: evento.clientY - y,
+      px: evento.clientX, py: evento.clientY,
+      t: performance.now(),
+    };
+    vx = vy = 0;
+    volviendo = false;
+    metaX = metaY = 0;
+    tarjeta.classList.add("esta-cogida", "ya-movida");
+    arrancar();
+  });
+
+  tarjeta.addEventListener("pointermove", (evento) => {
+    if (cogida && evento.pointerId === cogida.id) {
+      const ahora = performance.now();
+      const dt = Math.max(1, ahora - cogida.t);
+      // Velocidad del gesto, suavizada, en px por fotograma (16 ms)
+      vx = vx * 0.4 + ((evento.clientX - cogida.px) / dt) * 16 * 0.6;
+      vy = vy * 0.4 + ((evento.clientY - cogida.py) / dt) * 16 * 0.6;
+      cogida.px = evento.clientX;
+      cogida.py = evento.clientY;
+      cogida.t = ahora;
+      arrancar();
+      return;
+    }
+    // Inclinación 3D hacia el cursor (solo ratón)
+    if (!cogida && evento.pointerType === "mouse" && grande.matches && !sinMovimiento.matches) {
+      const r = tarjeta.getBoundingClientRect();
+      metaY = ((evento.clientX - r.left) / r.width - 0.5) * 8;
+      metaX = -((evento.clientY - r.top) / r.height - 0.5) * 8;
+      arrancar();
+    }
+  });
+
+  tarjeta.addEventListener("pointerleave", () => {
+    metaX = metaY = 0;
+    if (grande.matches) arrancar();
+  });
+
+  const soltar = (evento) => {
+    if (!cogida || evento.pointerId !== cogida.id) return;
+    cogida = null;
+    tarjeta.classList.remove("esta-cogida");
+    reposo = Math.random() * 4 - 2; // queda un poco torcida
+    if (sinMovimiento.matches) vx = vy = 0;
+    // Límite de velocidad para que no salga disparada
+    vx = limitar(vx, -40, 40);
+    vy = limitar(vy, -40, 40);
+    arrancar();
+  };
+  tarjeta.addEventListener("pointerup", soltar);
+  tarjeta.addEventListener("pointercancel", soltar);
+  tarjeta.addEventListener("lostpointercapture", soltar);
+
+  tarjeta.addEventListener("dblclick", (evento) => {
+    if (!grande.matches || evento.target.closest("a, button")) return;
+    vx = vy = 0;
+    reposo = 0;
+    volviendo = true;
+    arrancar();
+  });
+
+  // Si cambia el tamaño de la ventana, que no se quede fuera
+  addEventListener("resize", () => {
+    if (grande.matches && (x || y)) arrancar();
+  });
+}
+
 iniciarMenu();
 iniciarApariciones();
 iniciarBarraFija();
 iniciarAnio();
 iniciarCaos();
+iniciarTarjetaPortada();

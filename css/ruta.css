@@ -1,0 +1,978 @@
+/* ==========================================================================
+   Página de ruta: cabecera, mapa ilustrado, escaleta de paradas, ficha
+   Mobile-first. Todos los colores salen de variables.css.
+   ========================================================================== */
+
+/* Color de cada ruta (los mismos tonos que las tarjetas de la portada) */
+[data-color="amarillo"] { --color-ruta: var(--amarillo); --color-ruta-texto: var(--negro); }
+[data-color="naranja"]  { --color-ruta: #ffb27a;          --color-ruta-texto: var(--negro); }
+[data-color="crema"]    { --color-ruta: var(--crema-oscura); --color-ruta-texto: var(--negro); }
+[data-color="negra"]    { --color-ruta: #2a2622;          --color-ruta-texto: var(--crema); }
+
+/* «hidden» debe ganar a los display de los componentes (p. ej. img { display: block }) */
+[hidden] {
+  display: none !important;
+}
+
+/* En esta página no hay barra fija inferior */
+.pagina-ruta .footer {
+  padding-bottom: var(--e-6);
+}
+
+/* Enlace con aspecto de texto (acciones secundarias) */
+.enlace-boton {
+  padding: var(--e-1) 0;
+  border: 0;
+  background: none;
+  color: var(--naranja-texto);
+  font: inherit;
+  font-size: var(--t-s);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.boton-icono--borde {
+  width: 40px;
+  height: 40px;
+  background: var(--blanco);
+  box-shadow: inset 0 0 0 1.5px var(--negro);
+}
+
+.boton-icono--borde svg {
+  width: 20px;
+  height: 20px;
+}
+
+.boton-icono:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.boton:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera de la ruta
+   -------------------------------------------------------------------------- */
+.ruta-cabecera {
+  padding-top: calc(var(--alto-header) + var(--e-6));
+  padding-bottom: var(--e-6);
+  background: var(--color-ruta);
+  color: var(--color-ruta-texto);
+}
+
+.ruta-cabecera__interior {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.volver {
+  justify-self: start;
+  margin-bottom: var(--e-3);
+  font-size: var(--t-s);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+.ruta-cabecera .eyebrow {
+  margin-bottom: 0;
+  color: inherit;
+}
+
+.ruta-cabecera__titulo {
+  font-size: var(--t-xxl);
+}
+
+.ruta-cabecera__intro {
+  max-width: 36rem;
+  font-size: var(--t-l);
+}
+
+.ruta-cabecera__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+/* En la ruta amarilla, la etiqueta amarilla no se vería */
+.ruta-cabecera[data-color="amarillo"] .ruta-cabecera__datos .etiqueta:not(.etiqueta--clara) {
+  background: var(--negro);
+  color: var(--amarillo);
+}
+
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-2);
+  max-width: 26rem;
+  margin: var(--e-3) 0 0;
+}
+
+.contador {
+  padding: var(--e-3) var(--e-4);
+  border: 2px solid var(--negro);
+  border-radius: var(--r-m);
+  background: var(--blanco);
+  color: var(--negro);
+  box-shadow: 0 4px 0 -1px var(--negro);
+}
+
+.contador dt {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.contador dd {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-xl);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+  .ruta-cabecera__interior {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--e-7);
+    align-items: end;
+  }
+
+  .ruta-cabecera__interior > * {
+    grid-column: 1;
+  }
+
+  .ruta-cabecera .contadores {
+    grid-column: 2;
+    grid-row: 2 / span 4;
+    align-self: end;
+    width: 26rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mapa + escaleta
+   -------------------------------------------------------------------------- */
+.ruta-cuerpo {
+  padding-block: var(--e-6) var(--seccion);
+}
+
+.ruta-cuerpo__rejilla {
+  display: grid;
+  gap: var(--e-6);
+}
+
+@media (min-width: 1024px) {
+  .ruta-cuerpo__rejilla {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--e-7);
+  }
+
+  .mapa-ruta {
+    position: sticky;
+    top: calc(var(--alto-header) + var(--e-4));
+  }
+}
+
+/* --- Mapa ilustrado --- */
+.mapa-ruta {
+  margin: 0;
+}
+
+.mapa-ruta__lienzo {
+  position: relative;
+  min-height: 340px;
+  border: 2.5px solid var(--negro);
+  border-radius: var(--r-l);
+  background: var(--blanco);
+  box-shadow: 0 8px 0 -2px var(--negro);
+  overflow: hidden;
+}
+
+.mapa-ruta__svg {
+  display: block;
+}
+
+.mapa-ruta__pie {
+  margin-top: var(--e-4);
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
+}
+
+.mapa__fondo { fill: var(--crema); }
+.mapa__punto { fill: rgb(23 23 23 / 0.12); }
+
+/* Mar y Turia: tonos suaves derivados para no competir con el naranja */
+.mapa__mar   { fill: #cfe6e4; }
+.mapa__costa { fill: none; stroke: var(--negro); stroke-width: 2.5; stroke-linejoin: round; }
+
+.mapa__turia-borde,
+.mapa__turia {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapa__turia-borde { stroke: var(--negro); }
+.mapa__turia       { stroke: #cfe3b0; }
+
+.mapa__rotulo {
+  font-family: var(--fuente-mano);
+  font-size: 20px;
+  font-weight: 700;
+  fill: rgb(23 23 23 / 0.55);
+}
+
+.mapa__rotulo--mar { fill: #3f6f6b; }
+.mapa__rotulo--turia { fill: #4e6a2c; font-size: 17px; }
+
+.mapa__recorrido-sombra,
+.mapa__recorrido {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapa__recorrido-sombra { stroke: var(--blanco); stroke-width: 10; opacity: 0.85; }
+.mapa__recorrido        { stroke: var(--naranja); stroke-width: 4.5; stroke-dasharray: 2 10; }
+
+.mapa__guia  { stroke: var(--negro); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.mapa__sitio { fill: var(--negro); }
+
+.mapa__brujula path { fill: var(--negro); }
+.mapa__brujula text,
+.mapa__escala text {
+  font-family: var(--fuente-texto);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--negro);
+}
+
+.mapa__escala path { fill: none; stroke: var(--negro); stroke-width: 2; }
+
+/* --- Pines (botones encima del SVG) --- */
+.pin {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.pin__numero {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--negro);
+  border-radius: 50%;
+  background: var(--naranja);
+  color: var(--negro);
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 0 var(--negro);
+  transition: transform var(--rapido) var(--ease);
+}
+
+.pin--visitado .pin__numero {
+  background: var(--negro);
+  color: var(--amarillo);
+}
+
+/* Nombre: aparece al pasar el cursor o con el foco */
+.pin__nombre {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  padding: 0.25em 0.7em;
+  border: 2px solid var(--negro);
+  border-radius: var(--r-pastilla);
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  transition: opacity var(--rapido), transform var(--rapido) var(--ease);
+  pointer-events: none;
+}
+
+.pin__nombre--izquierda {
+  left: auto;
+  right: calc(100% + 6px);
+  transform: translate(4px, -50%);
+}
+
+.pin__lejos {
+  position: absolute;
+  top: calc(100% + 4px);
+  padding: 0.1em 0.5em;
+  border-radius: var(--r-pastilla);
+  background: var(--negro);
+  color: var(--amarillo);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pin:hover,
+.pin:focus-visible {
+  z-index: 2;
+}
+
+.pin:hover .pin__numero,
+.pin:focus-visible .pin__numero {
+  transform: scale(1.12);
+}
+
+.pin:hover .pin__nombre,
+.pin:focus-visible .pin__nombre {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.pin:focus-visible {
+  outline: none;
+}
+
+.pin:focus-visible .pin__numero {
+  outline: 3px solid var(--naranja);
+  outline-offset: 3px;
+}
+
+/* --- Escaleta (lista de paradas) --- */
+.escaleta__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-4);
+}
+
+.escaleta__titulo {
+  font-size: var(--t-xl);
+}
+
+.escaleta__ayuda {
+  margin: var(--e-2) 0 var(--e-5);
+  font-size: var(--t-s);
+  color: var(--texto-suave);
+}
+
+.escaleta__lista {
+  position: relative;
+  display: grid;
+  gap: var(--e-3);
+}
+
+/* Línea punteada que une los números, como el recorrido del mapa */
+.escaleta__lista::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 17px;
+  border-left: 3px dotted var(--naranja);
+}
+
+.parada {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.parada__numero {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--negro);
+  border-radius: 50%;
+  background: var(--naranja);
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.parada--visitada .parada__numero {
+  background: var(--negro);
+  color: var(--amarillo);
+}
+
+.parada__abrir {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-width: 0;
+  padding: var(--e-2);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--blanco);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-shadow: var(--sombra-1);
+  cursor: pointer;
+  transition: transform var(--rapido) var(--ease), box-shadow var(--rapido);
+}
+
+.parada__abrir:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-2);
+}
+
+.parada__abrir:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.parada__imagen {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-s);
+  background: var(--crema-oscura);
+  overflow: hidden;
+}
+
+.parada__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.parada__imagen .parada__foto {
+  object-fit: cover;
+}
+
+.parada__inicial {
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-xl);
+  font-weight: 900;
+  color: var(--naranja-texto);
+}
+
+.parada__texto {
+  display: grid;
+  min-width: 0;
+}
+
+.parada__nombre {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.parada__meta {
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
+}
+
+.parada__marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1);
+}
+
+.parada__marcas:not(:has(.marca)) {
+  display: none;
+}
+
+.marca {
+  margin-top: var(--e-1);
+  padding: 0.1em 0.55em;
+  border-radius: var(--r-pastilla);
+  background: var(--crema-oscura);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.marca--visitada {
+  background: var(--amarillo);
+}
+
+/* --- Reordenar arrastrando --- */
+.parada {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;   /* sin menú al mantener pulsado en iOS */
+  transition: transform 220ms var(--ease);
+}
+
+/* Asa ⋮⋮: arrastra al instante (también con teclado: ↑/↓) */
+.parada__asa {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--texto-suave);
+  cursor: grab;
+  touch-action: none;
+}
+
+.parada__asa svg {
+  width: 22px;
+  height: 22px;
+}
+
+.parada__asa:hover {
+  background: rgb(23 23 23 / 0.06);
+  color: var(--negro);
+}
+
+.parada__asa:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+/* Pulsación larga en curso: la tarjeta «se hunde» un poco */
+.parada--pulsada .parada__abrir {
+  transform: scale(0.97);
+  transition: transform var(--espera-arrastre, 300ms) var(--ease);
+}
+
+/* Parada que se está arrastrando: levantada y por encima de las demás */
+.parada--arrastrando {
+  z-index: 5;
+  transition: none;
+}
+
+.parada--arrastrando .parada__abrir {
+  outline: 2.5px solid var(--negro);
+  box-shadow: 0 6px 0 -1px var(--negro), var(--sombra-2);
+  transform: rotate(-1.5deg) scale(1.03);
+}
+
+.parada--arrastrando .parada__numero {
+  background: var(--amarillo);
+}
+
+.esta-ordenando,
+.esta-ordenando * {
+  cursor: grabbing !important;
+}
+
+.esta-ordenando .parada:not(.parada--arrastrando) .parada__abrir:hover {
+  transform: none;
+}
+
+.escaleta__final {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-6);
+  padding: var(--e-5);
+  border: 2.5px dashed var(--negro);
+  border-radius: var(--r-l);
+}
+
+.escaleta__final .boton {
+  justify-self: start;
+}
+
+/* --------------------------------------------------------------------------
+   Otras rutas
+   -------------------------------------------------------------------------- */
+.otras-rutas {
+  padding-bottom: var(--seccion);
+}
+
+.otras-rutas__titulo {
+  margin-bottom: var(--e-5);
+  font-size: var(--t-xl);
+}
+
+.otras-rutas__lista {
+  display: grid;
+  gap: var(--e-3);
+}
+
+@media (min-width: 768px) {
+  .otras-rutas__lista {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+.otra-ruta {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  height: 100%;
+  padding: var(--e-4);
+  border-radius: var(--r-m);
+  background: var(--color-ruta);
+  color: var(--color-ruta-texto);
+  text-decoration: none;
+  transition: transform var(--rapido) var(--ease);
+}
+
+.otra-ruta:hover {
+  transform: translateY(-2px);
+}
+
+.otra-ruta:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 3px;
+}
+
+.otra-ruta__numero {
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-xl);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.otra-ruta__texto {
+  display: grid;
+  flex: 1;
+}
+
+.otra-ruta__categoria {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.otra-ruta__nombre {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+}
+
+.otra-ruta__flecha {
+  font-size: var(--t-l);
+  transition: transform var(--rapido) var(--ease);
+}
+
+.otra-ruta:hover .otra-ruta__flecha {
+  transform: translateX(3px);
+}
+
+.aviso-js {
+  padding-block: var(--e-6);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Ficha de parada (diálogo modal)
+   Móvil: hoja que sube desde abajo. Escritorio: tarjeta centrada.
+   -------------------------------------------------------------------------- */
+.ficha {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92svh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  background: var(--crema);
+  color: var(--negro);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ficha::backdrop {
+  background: rgb(23 23 23 / 0.5);
+}
+
+.ficha[open] {
+  animation: ficha-sube var(--medio) var(--ease);
+}
+
+@keyframes ficha-sube {
+  from { transform: translateY(40px); opacity: 0; }
+}
+
+@media (min-width: 768px) {
+  .ficha {
+    width: min(100% - 2 * var(--margen), 640px);
+    max-height: 88svh;
+    margin: auto;
+    border: 2.5px solid var(--negro);
+    border-radius: var(--r-l);
+    box-shadow: 0 10px 0 -2px var(--negro);
+  }
+}
+
+.ficha__cerrar-form {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 0;
+}
+
+.ficha__cerrar {
+  position: absolute;
+  top: var(--e-3);
+  right: var(--e-3);
+  background: var(--blanco);
+  box-shadow: inset 0 0 0 2px var(--negro);
+}
+
+.ficha__cerrar:hover {
+  background: var(--amarillo);
+}
+
+.ficha__imagen {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  background: var(--color-ruta);
+}
+
+.ficha__imagen img {
+  width: auto;
+  height: 92%;
+  margin-top: auto;
+  object-fit: contain;
+}
+
+.ficha__inicial {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 3px solid var(--negro);
+  border-radius: 50%;
+  background: var(--naranja);
+  font-family: var(--fuente-titulos);
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--negro);
+  box-shadow: 0 6px 0 -1px var(--negro);
+}
+
+.ficha__cuerpo {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-5) var(--margen) var(--e-6);
+}
+
+.ficha__numero {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.ficha__titulo {
+  margin-top: calc(-1 * var(--e-2));
+  font-size: var(--t-xl);
+}
+
+.ficha__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.ficha__consejo {
+  padding: var(--e-4);
+  border-left: 4px solid var(--naranja);
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+  background: var(--blanco);
+  font-size: var(--t-s);
+}
+
+.ficha__consejo-titulo {
+  margin-bottom: var(--e-1);
+  font-weight: 600;
+  color: var(--naranja-texto);
+}
+
+/* --- Mi recuerdo --- */
+.recuerdo {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  border: 2px solid var(--negro);
+  border-radius: var(--r-l);
+  background: var(--blanco);
+}
+
+.recuerdo__titulo {
+  font-family: var(--fuente-mano);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.recuerdo__foto {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.recuerdo__foto-img {
+  width: 100%;
+  max-height: 320px;
+  border: 8px solid var(--blanco);
+  border-bottom-width: 28px;
+  object-fit: cover;
+  box-shadow: var(--sombra-2);
+  rotate: -1.5deg;
+}
+
+.recuerdo__subir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 96px;
+  border: 2px dashed var(--negro);
+  border-radius: var(--r-m);
+  background: var(--crema);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--rapido);
+}
+
+.recuerdo__subir svg {
+  width: 26px;
+  height: 26px;
+}
+
+.recuerdo__subir:hover {
+  background: var(--crema-oscura);
+}
+
+.recuerdo__subir:has(input:focus-visible) {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.tiene-foto .recuerdo__subir {
+  min-height: 48px;
+}
+
+.recuerdo__quitar {
+  justify-self: start;
+}
+
+.recuerdo__nota-etiqueta {
+  font-weight: 600;
+}
+
+.recuerdo__nota {
+  width: 100%;
+  padding: var(--e-3) var(--e-4);
+  border: 2px solid var(--linea);
+  border-radius: var(--r-m);
+  background: var(--crema);
+  color: var(--negro);
+  font-family: var(--fuente-mano);
+  font-size: 1.45rem;
+  line-height: 1.3;
+  resize: vertical;
+}
+
+.recuerdo__nota:focus {
+  border-color: var(--negro);
+  outline: none;
+}
+
+.recuerdo__nota::placeholder {
+  color: var(--texto-suave);
+}
+
+.recuerdo__estado {
+  min-height: 1.4em;
+  margin-top: calc(-1 * var(--e-2));
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
+}
+
+/* Interruptor «La he visitado» */
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.interruptor input {
+  position: absolute;
+  opacity: 0;
+}
+
+.interruptor__pista {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border: 2px solid var(--negro);
+  border-radius: var(--r-pastilla);
+  background: var(--crema-oscura);
+  transition: background-color var(--rapido);
+}
+
+.interruptor__pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--negro);
+  transition: transform var(--rapido) var(--ease);
+}
+
+.interruptor input:checked + .interruptor__pista {
+  background: var(--naranja);
+}
+
+.interruptor input:checked + .interruptor__pista::after {
+  transform: translateX(22px);
+}
+
+.interruptor input:focus-visible + .interruptor__pista {
+  outline: 3px solid var(--naranja);
+  outline-offset: 3px;
+}
+
+.ficha__navegacion {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+/* Fondo del mapa: Ciutat Vella y rótulos de barrio */
+.mapa__centro {
+  fill: var(--crema-oscura);
+  stroke: rgb(23 23 23 / 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  stroke-linejoin: round;
+}
+
+.mapa__rotulo--barrio {
+  font-size: 18px;
+  fill: rgb(23 23 23 / 0.4);
+}

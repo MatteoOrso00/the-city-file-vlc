@@ -214,6 +214,53 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
   - Técnica: cada foto guarda dos posiciones en variables CSS (`--x/--y/--r` y `--ox/--oy`) y se anima con las propiedades `translate` y `rotate` y un retraso escalonado (`--i`). Sin movimiento con `prefers-reduced-motion`.
   - Corrección: los nombres ordenados se cortaban («Mercado Cen…») → nombres más cortos y el número pasa a un círculo.
 
+### 2026-12-20 — Sesión 2: página de ruta (`ruta.html`)
+
+- **Herramienta:** Claude Code (Claude Opus 5.5), app de escritorio.
+- **Paradas confirmadas por el alumno** (propuestas por la IA, con lugares reales y el mismo número de paradas que las tarjetas de la portada):
+  1. *Valencia en un día:* Plaza de la Virgen · Catedral y Miguelete · Lonja · Mercado Central · Plaza del Ayuntamiento · Ciudad de las Artes.
+  2. *Sabores de Valencia:* Mercado Central · Horchatería de Santa Catalina · Mercado de Colón · Casa Montaña · Paella en El Palmar.
+  3. *Ciutat Vella a pie:* Torres de Serranos · Barrio del Carmen · Plaza de la Virgen · Plaza Redonda · Lonja · Torres de Quart.
+  4. *Arte y futuro:* Bellas Artes · IVAM · Palau de la Música · L'Hemisfèric · Museu de les Ciències + Oceanogràfic.
+  5. *Del Turia al mar:* Parque de Cabecera · Puente de las Flores · Parque Gulliver · La Marina · Malvarrosa.
+  6. *Valencia de noche:* Mercado de Ruzafa · Calle Sueca · Plaza del Tossal · Barrio del Carmen · Café de las Horas.
+- **Generado con IA:**
+  - `data/rutas.json`: ciudad, 28 lugares (coordenadas, barrio, texto de guía, consejo local, tiempo, ilustración) y 6 rutas. Pensado por ciudad/edición para añadir otras ciudades sin tocar el código. Un lugar compartido por varias rutas (p. ej. Mercado Central) tiene una sola ficha y un solo recuerdo.
+  - `ruta.html?ruta=<id>` + `css/ruta.css` + `js/ruta.js` (módulo ES):
+    - Cabecera con el color de la ruta (los mismos tonos que las tarjetas) y **contadores** visitadas / fotos / notas.
+    - **Mapa ilustrado estilo cómic en SVG**, dibujado con JavaScript a partir de las coordenadas reales: papel punteado, antiguo cauce del Turia, mar y costa con el puerto, contorno de Ciutat Vella, rótulos de barrios en letra a mano, recorrido punteado (curva Catmull-Rom), brújula y barra de escala. Los pines son botones HTML numerados encima del dibujo.
+    - Las paradas muy juntas se separan solas (relajación simple) con una línea guía a su sitio real; las lejanas (El Palmar, a 20 km) se pegan al borde con la etiqueta «a 20 km». Los rótulos que quedan debajo de un pin no se dibujan.
+    - **Escaleta**: lista numerada que se reordena (primero con flechas ↑/↓; después, arrastrando: ver abajo); botón «Orden original».
+    - **Ficha de parada** en `<dialog>` (hoja inferior en móvil, tarjeta centrada en escritorio): ilustración, barrio, tiempo, guía, consejo local y **Mi recuerdo**: foto, nota (guardado automático) e interruptor «La he visitado». Anterior/Siguiente entre paradas.
+    - «Otras rutas» y enlace a `libro.html?ruta=<id>`.
+  - `js/recuerdos.js`: almacén compartido con el futuro `libro.html`. Orden, visitadas y notas en `localStorage`; fotos en **IndexedDB**, reducidas antes a 1600 px en JPEG (las fotos del móvil pesan 3–8 MB). Todo bajo la clave de ciudad `vlc`.
+- **Decisiones (IA, a revisar por el alumno):**
+  - Mapa en SVG generado y no una imagen hecha con IA: no hay que generar 6 ilustraciones, siempre coincide con las coordenadas y se redibuja al cambiar el orden. Se puede sustituir por una ilustración por ruta más adelante.
+  - Reordenar con flechas en vez de arrastrar: funciona con teclado y lector de pantalla y no choca con el scroll en el móvil.
+  - Añadir una foto marca la parada como visitada automáticamente.
+- **Correcciones tras revisar en el navegador:** la imagen de la foto vacía se veía por `img { display: block }` → regla `[hidden] { display: none !important }`; la Malvarrosa caía en el mar → coordenada en el paseo marítimo; rótulo del Turia encima del río → desplazado; «Otras rutas» en 4 + 1 columnas → 5 en escritorio.
+- **Verificado** a 375 px y 1440 px en las 6 rutas, sin errores en consola: reordenar, guardar nota, subir foto (se marca visitada) y persistencia tras recargar.
+- **Feedback del alumno:** cambiar las flechas ↑/↓ por **mantener pulsado y arrastrar**.
+  - Sin librerías, con Pointer Events: en el móvil, pulsación larga (300 ms) sobre la parada y arrastrar; si el dedo se mueve antes, es scroll normal. Con ratón, pulsar y arrastrar. Un asa ⋮⋮ a la derecha arrastra al instante.
+  - Durante el arrastre: la tarjeta se levanta (borde negro, ligero giro), las demás se apartan con animación, los números cambian en directo y la página hace scroll sola cerca de los bordes. Vibración corta al empezar (si el móvil lo permite).
+  - Al soltar no se abre la ficha; un toque normal sí la abre.
+  - Accesibilidad: el asa es un botón; con el teclado, flechas ↑/↓ (instrucción para lector de pantalla con `aria-describedby`), y la nueva posición se anuncia con `aria-live`.
+  - Verificado con ratón real y con eventos táctiles simulados (toque que se mueve = scroll; pulsación larga = arrastre) y con teclado.
+- **Petición del alumno:** quitar del footer de la portada la línea de créditos de fotos (Unsplash y autores) y «Proyecto académico · Diseño Web (PEC 6)» (también en `ruta.html`, donde queda solo el aviso de que las fotos y notas se guardan en el navegador). La licencia de Unsplash no obliga a citar a los autores.
+- **Feedback del alumno (portada):** mejorar la tarjeta blanca sobre el mosaico, «que se mueva al tocarla, que se pueda desplazar».
+  - **Generado con IA** (`iniciarTarjetaPortada` en `js/main.js`, estilos en `css/components.css`), solo desde 768 px (en móvil no hay tarjeta: el texto va bajo las fotos):
+    - La tarjeta **se coge y se lanza** sobre las fotos: sigue al puntero con un poco de «peso», se inclina según la velocidad del gesto, se levanta (escala y sombra mayores) y al soltarla sigue con **inercia**, frena con rozamiento y **rebota** en los bordes de la portada sin meterse bajo el header. Queda un poco torcida, como un papel. **Doble clic:** vuelve a su sitio.
+    - Con el ratón, además, se **inclina en 3D** hacia el cursor (`perspective` + `rotateX/rotateY`, máx. 4°).
+    - **Cinta adhesiva** amarilla arriba (bordes rasgados con `mask`): refuerza la idea de papel pegado y es el asa en pantallas táctiles, para no bloquear el scroll de la página.
+    - Nota a mano **«¡Muéveme!»** (Caveat sobre naranja) que se balancea cada pocos segundos y desaparece la primera vez que se mueve la tarjeta.
+    - Botones y enlaces de la tarjeta siguen funcionando (no inician el arrastre). Con `prefers-reduced-motion`: sin inclinación ni lanzamiento.
+  - Verificado a 1280 px (arrastrar, lanzar sin salir de la portada, doble clic, botón «Empieza a explorar») y a 375 px (sin cambios en móvil).
+- **Feedback del alumno (mosaico de portada):** en vez del zoom de la foto, que la pieza «salga un poco» al pasar el cursor.
+  - La pieza crece un 7 % por encima de las vecinas, gira ±1–1,5° (cada una hacia un lado), gana un marco blanco y sombra, con una curva con rebote (`cubic-bezier(0.34, 1.56, 0.64, 1)`). La foto ya no se amplía dentro.
+  - **Ajuste del alumno:** que salga menos y de forma menos brusca, sin marco blanco → escala 3 %, giro ±0,5–0,8°, transición de 700 ms sin rebote y solo sombra.
+  - Solo `scale` + `rotate`, sin desplazar la pieza: así sus bordes no se alejan del cursor y no vuelve el parpadeo que tenía la primera versión. Sin efecto con `prefers-reduced-motion`; en táctil se mantiene el zoom lento «respirar».
+- **Pendiente:** `libro.html`, `consejos.html`, `privacidad.html`, README, publicación.
+
 <!-- Plantilla para cada nueva sesión:
 ### AAAA-MM-DD — Sesión N: título
 - **Prompt principal:** "..."

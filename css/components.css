@@ -316,11 +316,26 @@
   .mosaico__foto--12 { grid-area: 4 / 6 / 5 / 7; }   /* Palmeras */
 }
 
-/* Hover: el marco de la pieza no se mueve (si crece, tapa a las vecinas y
-   parpadea en los bordes); solo la foto se amplía dentro de su hueco */
-@media (hover: hover) {
-  .mosaico__foto:hover img {
-    transform: scale(1.08);
+/* Hover: la pieza «sale» del puzle como una foto que se levanta: crece un
+   poco por encima de las vecinas, se gira apenas y gana sombra, sin prisa.
+   Solo escala y giro (sin desplazarla): sus bordes nunca se alejan del
+   cursor, así que no parpadea al pasar por el borde. Cada pieza gira hacia
+   un lado distinto. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mosaico__foto {
+    --giro: -0.8deg;
+    transition:
+      transform 700ms cubic-bezier(0.25, 0.8, 0.25, 1),
+      box-shadow 700ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .mosaico__foto:nth-child(2n) { --giro: 0.8deg; }
+  .mosaico__foto:nth-child(3n) { --giro: -0.5deg; }
+
+  .mosaico__foto:hover {
+    z-index: 2;
+    transform: scale(1.03) rotate(var(--giro));
+    box-shadow: 0 16px 36px rgb(var(--sombra-color) / 0.28);
   }
 }
 
@@ -373,6 +388,78 @@
   .portada__tarjeta .portada__titulo {
     font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4rem);
   }
+
+  /* --- Tarjeta que se puede coger y lanzar --- */
+  .portada__tarjeta {
+    position: relative;
+    pointer-events: auto;
+    transform-origin: 50% 0;
+    will-change: transform;
+    transition: box-shadow var(--medio) var(--ease);
+    touch-action: pan-y;
+  }
+
+  .js .portada__tarjeta[data-tarjeta-lista] {
+    cursor: grab;
+  }
+
+  .portada__tarjeta.esta-cogida {
+    cursor: grabbing;
+    box-shadow:
+      0 40px 80px rgb(var(--sombra-color) / 0.35),
+      0 10px 20px rgb(var(--sombra-color) / 0.15);
+    user-select: none;
+  }
+
+  /* Cinta adhesiva: como si la tarjeta estuviera pegada sobre las fotos */
+  .portada__cinta {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 30px;
+    border-radius: 2px;
+    background: rgb(255 213 79 / 0.75);
+    box-shadow: 0 1px 3px rgb(var(--sombra-color) / 0.15);
+    translate: -50% 0;
+    rotate: -3deg;
+    touch-action: none;           /* en táctil, la cinta es el asa */
+    /* bordes dentados de la cinta rasgada */
+    mask: conic-gradient(from -45deg at left, #0000 25%, #000 0) left / 51% 6px repeat-y,
+          conic-gradient(from 135deg at right, #0000 25%, #000 0) right / 51% 6px repeat-y;
+    transition: rotate var(--medio) var(--ease), height var(--rapido);
+  }
+
+  .portada__tarjeta.esta-cogida .portada__cinta {
+    rotate: 2deg;
+  }
+
+  /* Nota a mano «¡Muéveme!» fuera de la tarjeta, con flecha */
+  .portada__tarjeta .portada__pista {
+    position: absolute;
+    top: -6px;
+    right: -18px;
+    padding: 0.1em 0.5em;
+    font-family: var(--fuente-mano);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--blanco);
+    background: var(--naranja);
+    border-radius: var(--r-s);
+    box-shadow: 0 6px 16px rgb(var(--sombra-color) / 0.25);
+    rotate: 8deg;
+    pointer-events: none;
+    animation: entrar 900ms var(--ease) 1.2s both, saludar 2.6s ease-in-out 2.2s infinite;
+    transition: opacity var(--medio), scale var(--medio) var(--ease);
+  }
+
+  .portada__tarjeta.ya-movida .portada__pista {
+    opacity: 0;
+    scale: 0.6;
+    animation: none;
+  }
+
 
   .portada__tarjeta .portada__texto {
     font-size: var(--t-m);
@@ -1717,8 +1804,29 @@
   }
 }
 
+/* Pequeño balanceo de la nota «¡Muéveme!» */
+@keyframes saludar {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  78% { transform: rotate(-8deg); }
+  86% { transform: rotate(6deg); }
+  94% { transform: rotate(-3deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portada__tarjeta > * {
     animation: none;
+  }
+}
+
+/* Cinta y nota solo donde la tarjeta existe (desde 768 px) */
+.portada__cinta,
+.portada__pista {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .portada__cinta,
+  .portada__pista {
+    display: block;
   }
 }
