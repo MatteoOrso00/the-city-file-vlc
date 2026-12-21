@@ -275,7 +275,12 @@
       "texto": "Una de las grandes pinacotecas de España, con obras de Goya, Velázquez y una sala dedicada a Sorolla.",
       "consejo": "La entrada es gratuita. No te pierdas la sala de Sorolla.",
       "tiempo": "1 h 30 min",
-      "entrada": "Gratis"
+      "entrada": "Gratis",
+      "fotos": [
+        "img/lugares/bellas-artes-1.webp",
+        "img/lugares/bellas-artes-2.webp",
+        "img/lugares/bellas-artes-3.webp"
+      ]
     },
     "ivam": {
       "nombre": "IVAM",
@@ -297,7 +302,12 @@
       "texto": "El auditorio de la ciudad, junto al Jardín del Turia, con una gran bóveda de cristal llena de luz.",
       "consejo": "Su vestíbulo acristalado merece la parada aunque no haya concierto.",
       "tiempo": "20 min",
-      "entrada": "Gratis"
+      "entrada": "Gratis",
+      "fotos": [
+        "img/lugares/palau-musica-1.webp",
+        "img/lugares/palau-musica-2.webp",
+        "img/lugares/palau-musica-3.webp"
+      ]
     },
     "hemisferic": {
       "nombre": "L'Hemisfèric",
@@ -357,7 +367,12 @@
       "texto": "Un Gulliver gigante tumbado en el suelo, con toboganes y rampas por todo el cuerpo.",
       "consejo": "Es gratis y no solo para niños: sube y tírate por el tobogán.",
       "tiempo": "30 min",
-      "entrada": "Gratis"
+      "entrada": "Gratis",
+      "fotos": [
+        "img/lugares/parque-gulliver-1.webp",
+        "img/lugares/parque-gulliver-2.webp",
+        "img/lugares/parque-gulliver-3.webp"
+      ]
     },
     "la-marina": {
       "nombre": "La Marina",
@@ -455,7 +470,9 @@
       "tiempo": "2 h",
       "entrada": "2 €",
       "fotos": [
-        "img/lugares/museo-fallero-1.webp"
+        "img/lugares/museo-fallero-1.webp",
+        "img/lugares/museo-fallero-2.webp",
+        "img/lugares/museo-fallero-3.webp"
       ]
     }
   },
@@ -958,7 +975,48 @@
             "nota": "Atraviesa el Puente de l'Assut de l'Or hasta el Oceanogràfic."
           }
         ]
-      ]
+      ],
+      "mapa": {
+        "img": "img/mapas/arte-ciencia.webp",
+        "ancho": 1536,
+        "alto": 1024,
+        "pines": {
+          "bellas-artes": [
+            19,
+            19
+          ],
+          "palau-musica": [
+            37.5,
+            38
+          ],
+          "parque-gulliver": [
+            45,
+            55
+          ],
+          "museo-fallero": [
+            71.5,
+            41
+          ],
+          "museu-ciencies": [
+            72,
+            60
+          ],
+          "oceanografic": [
+            80.5,
+            77
+          ]
+        },
+        "pausas": {
+          "cafe-turia": [
+            17.5,
+            41
+          ],
+          "contrapunto": [
+            40,
+            78
+          ]
+        }
+      }
     },
     {
       "id": "mar",

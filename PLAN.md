@@ -383,3 +383,8 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - Precios (búsqueda web 2026-12-21, orientativos): Museo Fallero, Lonja, Torres de Serranos y de Quart 2 € (gratis domingos y festivos); Museu de les Ciències y Hemisfèric 8,70 €; Oceanogràfic desde ~35 €; Catedral ~12 € + Miguelete ~2 €; IVAM ~5 €. Fuentes: valencia.es, visitvalencia.com, taquilla.com. `?v=42`.
 - Precio simple en `entrada` («2 €», «Gratis»…); los domingos gratis pasan al consejo. Nuevo campo `enlace` en `lugares` (botón en la ficha): Oceanogràfic → entradas.oceanografic.org. Pausa Contrapunto Les Arts (Palau de les Arts) con horario y «Reservar mesa» → restaurantecontrapuntolesarts.com/reservas/. `?v=43`.
 - Fotos Unsplash ruta 4 (descargadas con permiso, `img/lugares/`): oceanografic-1 Sviatoslav Fedorov (belugas), -2 Victoria Nezh (tortuga), -3 Sona Balayan (medusa); museu-ciencies-1 Ming, -2 Andreas Conrad, -3 Thomas K; museo-fallero-1 Andreas Conrad. Faltan fotos de Bellas Artes, Palau de la Música, Gulliver, 2 más del Museo Fallero y de las pausas (Kiosko Bar, Contrapunto): no hay en Unsplash → Google Maps. Prompt mapa: `prompts/mapa-arte-ciencia.md`. `?v=44`.
+- Fotos Bellas Artes (bellas-artes-1..3: fachada, sala de retablos, túnel) enviadas por Matteo. `?v=45`.
+- Fotos Palau de la Música (palau-musica-1..3) enviadas por Matteo. `?v=46`.
+- Fotos Parque Gulliver (parque-gulliver-1..3) enviadas por Matteo; sirven también para la ruta 5. `?v=47`.
+- Fotos Museo Fallero 2 y 3 (sala de ninots, ninot de flores) enviadas por Matteo. `?v=48`.
+- Mapa ilustrado ruta 4 (`img/mapas/arte-ciencia.webp`, ChatGPT) con pines medidos. Falta la versión vertical (móvil). `?v=49`.
