@@ -352,6 +352,20 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - **Mapa ilustrado:** prompt de ChatGPT (horizontal y vertical) escrito por Claude en `prompts/mapa-sabores.md`; cada parada es un edificio con su comida y el recorrido va de la luz de la mañana a la noche. Generado por el alumno con ChatGPT (1536 × 1024): `img/mapas/sabores.webp` (224 KB, `cwebp -q 82`), con los pines medidos sobre la ilustración en `mapa.pines` (`data/rutas.json`). Verificado a 1440 px (cada pin sobre su sitio en las 4 zonas) y a 375 px (el mapa se desliza de lado, sin desbordar la página). Falta la versión vertical para el móvil (prompt 2).
 - **Fotos de las fichas** (3 por sitio): la IA avisó de que en Unsplash no hay fotos de locales tan pequeños y de que las de Google Maps tienen derechos. **Decisión del alumno:** usar fotos de Google Maps, guardadas por él a mano. Claude las revisó (las 12 corresponden al sitio correcto), las convirtió a webp (máx. 800 px de ancho, q76, 0,7 MB en total) en `img/lugares/<lugar>-N.webp` y las añadió al campo `fotos`. Uso solo académico; en el README se indicará la fuente, y en un producto real habría que sustituirlas.
 
+### 2026-12-21 — Sesión 4 (cont.): ruta 03 «Ciutat Vella a pie»
+
+- **Decisión del alumno:** mantener las 6 paradas y su orden (Torres de Serranos → Barrio del Carmen → Plaza de la Virgen → Plaza Redonda → Lonja → Torres de Quart): se entra por una puerta de la muralla y se sale por la otra.
+- **Generado con IA:** itinerario fijo con 3 zonas de dos paradas (Temprano · Serranos y el Carmen; Media mañana · Virgen y Plaza Redonda; Mediodía · Lonja y Quart) y tramos a pie (5, 7, 7, 4 y 10 min) con una nota por tramo y enlace a Google Maps. Icono nuevo «sol» (sol alto sobre el horizonte) para el mediodía, porque el de las olas era para el mar.
+- **Pausa del alumno:** comida en **Tapeando**, junto al Mercado Central (consejo: las croquetas). Va después de la Lonja, en el tramo hacia las Torres de Quart (zona Mediodía), con su marca en el mapa. La IA no encontró la dirección exacta en la web: queda «Junto al Mercado Central» hasta que el alumno la confirme.
+- **Fotos de Unsplash** (pedidas por el alumno): búsqueda en Unsplash y revisión una a una. Muchas fotos etiquetadas como «Plaza Redonda» eran del Palacio de Carlos V de Granada y se descartaron. Descargadas y convertidas a webp (800 px, q76) en `img/lugares/`:
+  - Torres de Quart (3): Ben Morris; Northleg Official (2).
+  - Lonja de la Seda (1): Ollie Singleton.
+  - Plaza Redonda (1): Tahmina Mustafayeva.
+  - Barrio del Carmen (3): Maru Heredia, Ben Morris, Raúl Mermans García (calles estrechas de Ciutat Vella; Unsplash no confirma la calle exacta).
+  - Para la Lonja y la Plaza Redonda no hay más fotos buenas en Unsplash: el alumno añadirá las que faltan desde Google Maps.
+- **Fotos en las pausas:** las pausas pueden tener ahora un campo `fotos`; al abrir la pausa se ve una tira de 3 miniaturas cuadradas encima de la dirección (`pintarPausa` en `js/ruta.js`, `.pausa__fotos` en `css/ruta.css`). Tapeando: 3 fotos de Google Maps guardadas por el alumno (sala, ensaladilla y bravas), en `img/lugares/tapeando-N.webp`.
+- **Mapa ilustrado:** prompt horizontal y vertical en `prompts/mapa-ciutat-vella.md` (6 monumentos reconocibles, terraza con croquetas para la comida, recorrido en bucle de una puerta de la muralla a la otra). Generado por el alumno con ChatGPT (1536 × 1024): `img/mapas/ciutat-vella.webp` (320 KB, `cwebp -q 82`), con los 6 pines y la marca de la comida medidos sobre la ilustración (`mapa.pines` y `mapa.pausas`). Verificado a 1440 px (cada pin sobre su monumento) y a 375 px (se desliza de lado, sin desbordar). Falta la versión vertical para el móvil.
+
 <!-- Plantilla para cada nueva sesión:
 ### AAAA-MM-DD — Sesión N: título
 - **Prompt principal:** "..."

@@ -26,6 +26,7 @@
       "barrio": "Ciutat Vella",
       "lat": 39.4744, "lng": -0.3786,
       "img": "lonja",
+      "fotos": ["img/lugares/lonja-1.webp"],
       "texto": "Joya del gótico civil y Patrimonio de la Humanidad. Su Sala de Contratación parece un bosque de palmeras de piedra.",
       "consejo": "Busca las gárgolas de la fachada: algunas son sorprendentemente atrevidas.",
       "tiempo": "40 min"
@@ -157,6 +158,7 @@
       "barrio": "Ciutat Vella",
       "lat": 39.4785, "lng": -0.38,
       "img": "carmen",
+      "fotos": ["img/lugares/barrio-carmen-1.webp", "img/lugares/barrio-carmen-2.webp", "img/lugares/barrio-carmen-3.webp"],
       "texto": "Callejuelas medievales, murales en cada esquina y terrazas escondidas. El barrio más bohemio de Valencia.",
       "consejo": "Guarda el móvil un rato y piérdete: cada esquina tiene un mural nuevo.",
       "tiempo": "1 h"
@@ -166,6 +168,7 @@
       "barrio": "Ciutat Vella",
       "lat": 39.474, "lng": -0.3765,
       "img": null,
+      "fotos": ["img/lugares/plaza-redonda-1.webp"],
       "texto": "Una plaza perfectamente circular del siglo XIX, escondida entre calles, con pequeñas tiendas de toda la vida.",
       "consejo": "Buen sitio para comprar abanicos, puntillas y recuerdos sin precios de turista.",
       "tiempo": "15 min"
@@ -175,6 +178,7 @@
       "barrio": "Ciutat Vella",
       "lat": 39.4757, "lng": -0.3838,
       "img": "torres-quart",
+      "fotos": ["img/lugares/torres-quart-1.webp", "img/lugares/torres-quart-2.webp", "img/lugares/torres-quart-3.webp"],
       "texto": "La otra puerta de la muralla medieval, del siglo XV. Sus piedras todavía llevan las marcas de los cañonazos de 1808.",
       "consejo": "Fíjate en los huecos de la fachada: son impactos de las tropas napoleónicas.",
       "tiempo": "30 min"
@@ -409,7 +413,39 @@
       "intro": "Torres, callejuelas del Carmen y plazas con historia.",
       "duracion": "Medio día",
       "color": "crema",
-      "paradas": ["torres-serranos", "barrio-carmen", "plaza-virgen", "plaza-redonda", "lonja", "torres-quart"]
+      "paradas": ["torres-serranos", "barrio-carmen", "plaza-virgen", "plaza-redonda", "lonja", "torres-quart"],
+      "fija": true,
+      "mapa": {
+        "img": "img/mapas/ciutat-vella.webp",
+        "ancho": 1536,
+        "alto": 1024,
+        "pines": {
+          "torres-serranos": [60, 18],
+          "barrio-carmen": [37, 35],
+          "plaza-virgen": [69, 43],
+          "plaza-redonda": [70, 68],
+          "lonja": [35, 64],
+          "torres-quart": [14, 45]
+        },
+        "pausas": {
+          "tapeando": [42, 84]
+        }
+      },
+      "zonas": [
+        { "momento": "Temprano", "titulo": "Serranos y el Carmen", "icono": "temprano", "paradas": 2 },
+        { "momento": "Media mañana", "titulo": "Virgen y Plaza Redonda", "icono": "manana", "paradas": 2 },
+        { "momento": "Mediodía", "titulo": "Lonja y Quart", "icono": "sol", "paradas": 2 }
+      ],
+      "tramos": [
+        [{ "modo": "pie", "min": 5, "nota": "Baja por la calle Roteros y entra en el Carmen: mira los murales de las paredes." }],
+        [{ "modo": "pie", "min": 7, "nota": "Por la calle Caballeros, la de los palacios góticos, hasta la plaza." }],
+        [{ "modo": "pie", "min": 7, "nota": "Pasa junto a la Catedral y cruza la Plaza de la Reina." }],
+        [{ "modo": "pie", "min": 4, "nota": "Hacia el Mercado Central: la Lonja está justo enfrente." }],
+        [
+          { "modo": "pie", "min": 2, "a": "tapeando", "nota": "Cruza hacia el Mercado Central: es la hora de comer." },
+          { "modo": "pie", "min": 10, "nota": "Por la calle Bolsería y la calle Quart, recta hasta las torres." }
+        ]
+      ]
     },
     {
       "id": "arte-ciencia",
@@ -450,6 +486,17 @@
       "lat": 39.4712, "lng": -0.3767,
       "maps": "Federal Café, Carrer de l'Ambaixador Vich 15, València",
       "texto": "Café de especialidad y desayunos de estilo australiano a cien metros de la plaza, lleno de gente de aquí antes de ir a trabajar.",
+      "enlace": null
+    },
+    "tapeando": {
+      "tipo": "Comida",
+      "nombre": "Tapeando",
+      "direccion": "Junto al Mercado Central",
+      "lat": 39.4733,
+      "lng": -0.3796,
+      "maps": "Tapeando, Mercado Central, València",
+      "fotos": ["img/lugares/tapeando-1.webp", "img/lugares/tapeando-2.webp", "img/lugares/tapeando-3.webp"],
+      "texto": "Bar de tapas y pintxos al lado del Mercado Central, para comer sin alejarte de la ruta. Pide las croquetas: buenísimas.",
       "enlace": null
     },
     "la-pepica": {

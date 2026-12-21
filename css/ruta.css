@@ -1220,6 +1220,22 @@ details[open] > summary .tramo__mas {
   padding: 0 var(--e-3) var(--e-3) calc(30px + var(--e-2) + var(--e-3));
 }
 
+/* Fotos del sitio (decorativas): tira de miniaturas cuadradas */
+.pausa__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-1);
+  margin-bottom: var(--e-1);
+}
+
+.pausa__fotos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
 .pausa__direccion,
 .pausa__horario {
   font-size: var(--t-xs);

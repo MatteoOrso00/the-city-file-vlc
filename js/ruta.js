@@ -213,6 +213,8 @@ const ICONOS_ZONA = {
   manana: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   mediodia: '<path d="M2.5 9.5c2.4-2 4.7-2 7 0s4.7 2 7 0 4.4-2 5 0M2.5 15c2.4-2 4.7-2 7 0s4.7 2 7 0 4.4-2 5 0"/>',
   atardecer: '<path d="M6.5 15.5a5.5 5.5 0 0 1 11 0M2.5 15.5h19M5 19.5h14M12 4.5v2.5M5.6 8l1.6 1.6M18.4 8l-1.6 1.6"/>',
+  // Sol alto, para el mediodía de las rutas sin mar
+  sol: '<circle cx="12" cy="10" r="4.2"/><path d="M12 2.5v1.8M4.5 10H2.7M21.3 10h-1.8M6.7 4.7l1.2 1.2M17.3 4.7l-1.2 1.2M3 20h18M7 17h10"/>',
   // Ruta gastronómica: comida (cubiertos), merienda (cucurucho), cena (copa de vino)
   comida: '<path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>',
   merienda: '<path d="M7.5 11h9L12 21.5zM7.5 11a4.5 4.5 0 0 1 9 0"/>',
@@ -423,6 +425,7 @@ function pintarPausa(p) {
         <span class="tramo__mas" aria-hidden="true"></span>
       </summary>
       <div class="pausa__cuerpo">
+        ${p.fotos?.length ? `<div class="pausa__fotos">${p.fotos.map((src) => `<img src="${src}" alt="" width="120" height="120" loading="lazy">`).join("")}</div>` : ""}
         <p class="pausa__direccion">${p.direccion}</p>
         <p class="pausa__texto">${p.texto}</p>
         ${p.horario ? `<p class="pausa__horario">${p.horario}</p>` : ""}
