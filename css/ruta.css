@@ -1720,3 +1720,11 @@ details[open] > summary .tramo__mas {
     scale: 1;
   }
 }
+
+/* Enlace de la ficha (comprar entradas en la web oficial) */
+.ficha__enlace {
+  justify-self: start;
+}
+.ficha__enlace[hidden] {
+  display: none;
+}

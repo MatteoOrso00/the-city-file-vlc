@@ -374,3 +374,12 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - **Decisiones:** ...
 - **Problemas encontrados:** ...
 -->
+
+## Sesión 5 (2026-12-21) — Ruta 4 «Arte y futuro» fija
+- Itinerario: Bellas Artes → (café en el Turia, Alameda) → Palau de la Música → Parque Gulliver → Museo Fallero → (comida en Contrapunto, Ciudad de las Ciencias) → Museu de les Ciències → Oceanogràfic. Zonas: Temprano / Mañana / Mediodía.
+- Nuevos en `data/rutas.json`: lugares `museo-fallero` y `oceanografic`, pausas `cafe-turia` y `contrapunto`. IVAM y L'Hemisfèric salen de la ruta (siguen en `lugares`).
+- Café = Kiosko Bar Río Turia (confirmado). Pendiente: dirección exacta de Contrapunto, fotos, mapa ilustrado (de momento mapa SVG generado). `?v=38`.
+- Entrada: campo `entrada` en `lugares` (Gratis / De pago / Entrada libre…), visible en la lista de paradas y como etiqueta en la ficha. Sin precios en euros (cambian): comprobar los datos antes de publicar. `?v=41`.
+- Precios (búsqueda web 2026-12-21, orientativos): Museo Fallero, Lonja, Torres de Serranos y de Quart 2 € (gratis domingos y festivos); Museu de les Ciències y Hemisfèric 8,70 €; Oceanogràfic desde ~35 €; Catedral ~12 € + Miguelete ~2 €; IVAM ~5 €. Fuentes: valencia.es, visitvalencia.com, taquilla.com. `?v=42`.
+- Precio simple en `entrada` («2 €», «Gratis»…); los domingos gratis pasan al consejo. Nuevo campo `enlace` en `lugares` (botón en la ficha): Oceanogràfic → entradas.oceanografic.org. Pausa Contrapunto Les Arts (Palau de les Arts) con horario y «Reservar mesa» → restaurantecontrapuntolesarts.com/reservas/. `?v=43`.
+- Fotos Unsplash ruta 4 (descargadas con permiso, `img/lugares/`): oceanografic-1 Sviatoslav Fedorov (belugas), -2 Victoria Nezh (tortuga), -3 Sona Balayan (medusa); museu-ciencies-1 Ming, -2 Andreas Conrad, -3 Thomas K; museo-fallero-1 Andreas Conrad. Faltan fotos de Bellas Artes, Palau de la Música, Gulliver, 2 más del Museo Fallero y de las pausas (Kiosko Bar, Contrapunto): no hay en Unsplash → Google Maps. Prompt mapa: `prompts/mapa-arte-ciencia.md`. `?v=44`.

@@ -180,7 +180,7 @@ function filaParada(id, i) {
           <span class="parada__imagen">${miniatura(id)}</span>
           <span class="parada__texto">
             <span class="parada__nombre"><span class="sr-only">Parada ${i + 1}: </span>${l.nombre}</span>
-            <span class="parada__meta">${l.barrio} · ${l.tiempo}${l.lejos ? ` · a ${l.lejos}` : ""}</span>
+            <span class="parada__meta">${l.barrio} · ${l.tiempo}${l.lejos ? ` · a ${l.lejos}` : ""}${l.entrada ? ` · ${l.entrada}` : ""}</span>
             <span class="parada__marcas">
               ${hecha ? '<span class="marca marca--visitada">✓ Visitada</span>' : ""}
               ${conFoto.has(id) ? '<span class="marca">Foto</span>' : ""}
@@ -1134,8 +1134,17 @@ function mostrarParada(indice) {
   $("[data-ficha-titulo]").textContent = l.nombre;
   $("[data-ficha-barrio]").textContent = l.barrio;
   $("[data-ficha-tiempo]").textContent = l.lejos ? `${l.tiempo} · a ${l.lejos}` : l.tiempo;
+  const etiquetaEntrada = $("[data-ficha-entrada]");
+  etiquetaEntrada.hidden = !l.entrada;
+  etiquetaEntrada.textContent = l.entrada ? `Entrada: ${l.entrada}` : "";
   $("[data-ficha-texto]").textContent = l.texto;
   $("[data-ficha-consejo]").textContent = l.consejo;
+  const enlaceFicha = $("[data-ficha-enlace]");
+  enlaceFicha.hidden = !l.enlace;
+  if (l.enlace) {
+    enlaceFicha.href = l.enlace.url;
+    enlaceFicha.innerHTML = `${l.enlace.texto} <span class="sr-only">(web oficial de ${l.nombre})</span><span aria-hidden="true">↗</span>`;
+  }
 
   const img = imagenLugar(id);
   const fotos = fotosPortada(id);

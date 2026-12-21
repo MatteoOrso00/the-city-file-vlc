@@ -1,12 +1,21 @@
 {
-  "ciudad": { "id": "vlc", "nombre": "Valencia", "edicion": "FILE.VLC" },
+  "ciudad": {
+    "id": "vlc",
+    "nombre": "Valencia",
+    "edicion": "FILE.VLC"
+  },
   "lugares": {
     "plaza-virgen": {
       "nombre": "Plaza de la Virgen",
       "barrio": "Ciutat Vella",
-      "lat": 39.4763, "lng": -0.3752,
+      "lat": 39.4763,
+      "lng": -0.3752,
       "img": null,
-      "fotos": ["img/lugares/plaza-virgen-1.webp", "img/lugares/plaza-virgen-2.webp", "img/lugares/plaza-virgen-3.webp"],
+      "fotos": [
+        "img/lugares/plaza-virgen-1.webp",
+        "img/lugares/plaza-virgen-2.webp",
+        "img/lugares/plaza-virgen-3.webp"
+      ],
       "texto": "El corazón de Valencia desde la época romana: aquí estaba el foro. La rodean la Basílica de la Virgen de los Desamparados, la Catedral y la fuente del Turia.",
       "consejo": "Los jueves a las 12:00 se reúne el Tribunal de las Aguas en la puerta de los Apóstoles de la Catedral, en esta misma plaza.",
       "tiempo": "20 min"
@@ -14,39 +23,60 @@
     "catedral": {
       "nombre": "Catedral y Miguelete",
       "barrio": "Ciutat Vella",
-      "lat": 39.4754, "lng": -0.3753,
+      "lat": 39.4754,
+      "lng": -0.3753,
       "img": "catedral",
-      "fotos": ["img/lugares/catedral-1.webp", "img/lugares/catedral-2.webp", "img/lugares/catedral-3.webp"],
+      "fotos": [
+        "img/lugares/catedral-1.webp",
+        "img/lugares/catedral-2.webp",
+        "img/lugares/catedral-3.webp"
+      ],
       "texto": "Románica, gótica y barroca a la vez. Dentro guarda un cáliz que la tradición identifica con el Santo Grial.",
-      "consejo": "Sube los 207 escalones del Miguelete: es la mejor vista de los tejados de Ciutat Vella.",
-      "tiempo": "1 h"
+      "consejo": "Sube los 207 escalones del Miguelete: es la mejor vista de los tejados de Ciutat Vella. La subida al Miguelete se paga aparte (unos 2 €).",
+      "tiempo": "1 h",
+      "entrada": "12 €"
     },
     "lonja": {
       "nombre": "Lonja de la Seda",
       "barrio": "Ciutat Vella",
-      "lat": 39.4744, "lng": -0.3786,
+      "lat": 39.4744,
+      "lng": -0.3786,
       "img": "lonja",
-      "fotos": ["img/lugares/lonja-1.webp"],
+      "fotos": [
+        "img/lugares/lonja-1.webp"
+      ],
       "texto": "Joya del gótico civil y Patrimonio de la Humanidad. Su Sala de Contratación parece un bosque de palmeras de piedra.",
-      "consejo": "Busca las gárgolas de la fachada: algunas son sorprendentemente atrevidas.",
-      "tiempo": "40 min"
+      "consejo": "Busca las gárgolas de la fachada: algunas son sorprendentemente atrevidas. Los domingos y festivos la entrada es gratis.",
+      "tiempo": "40 min",
+      "entrada": "2 €"
     },
     "mercado-central": {
       "nombre": "Mercado Central",
       "barrio": "Ciutat Vella",
-      "lat": 39.4736, "lng": -0.379,
+      "lat": 39.4736,
+      "lng": -0.379,
       "img": "mercado-central",
-      "fotos": ["img/portada/mercado-central-800.webp", "img/lugares/mercado-central-2.webp", "img/lugares/mercado-central-3.webp"],
+      "fotos": [
+        "img/portada/mercado-central-800.webp",
+        "img/lugares/mercado-central-2.webp",
+        "img/lugares/mercado-central-3.webp"
+      ],
       "texto": "Un mercado modernista de hierro, cristal y cerámica con más de 300 puestos. Aquí compran los valencianos de verdad.",
       "consejo": "Ve por la mañana (cierra a las 15:00 y los domingos) y pide un zumo de naranja recién exprimido.",
-      "tiempo": "45 min"
+      "tiempo": "45 min",
+      "entrada": "Gratis"
     },
     "plaza-reina": {
       "nombre": "Plaza de la Reina",
       "barrio": "Ciutat Vella",
-      "lat": 39.4747, "lng": -0.3757,
+      "lat": 39.4747,
+      "lng": -0.3757,
       "img": null,
-      "fotos": ["img/lugares/plaza-reina-1.webp", "img/lugares/plaza-reina-2.webp", "img/lugares/plaza-reina-3.webp"],
+      "fotos": [
+        "img/lugares/plaza-reina-1.webp",
+        "img/lugares/plaza-reina-2.webp",
+        "img/lugares/plaza-reina-3.webp"
+      ],
       "texto": "La plaza que se abre delante de la Catedral, con la Puerta de los Hierros y el Miguelete al fondo. De aquí salen la calle de la Paz y las calles de tiendas hacia el Mercado.",
       "consejo": "Ponte al fondo de la plaza, mirando a la Catedral: la portada barroca y el Miguelete juntos son la foto clásica de Valencia.",
       "tiempo": "15 min"
@@ -54,19 +84,30 @@
     "plaza-ayuntamiento": {
       "nombre": "Plaza del Ayuntamiento",
       "barrio": "Centro",
-      "lat": 39.4699, "lng": -0.3763,
+      "lat": 39.4699,
+      "lng": -0.3763,
       "img": null,
-      "fotos": ["img/portada/plaza-del-ayuntamiento-800.webp", "img/portada/farola-centro-800.webp", "img/lugares/plaza-ayuntamiento-3.webp"],
+      "fotos": [
+        "img/portada/plaza-del-ayuntamiento-800.webp",
+        "img/portada/farola-centro-800.webp",
+        "img/lugares/plaza-ayuntamiento-3.webp"
+      ],
       "texto": "La gran plaza de la ciudad, entre el Ayuntamiento y el edificio de Correos. En Fallas, aquí retumban las mascletàs. El Ayuntamiento se visita gratis: el balcón de las mascletàs y el Salón de Cristal.",
       "consejo": "Visita gratuita de lunes a viernes laborables, de 9:00 a 14:00 (última entrada 13:45), por la calle Arzobispo Mayoral. Lleva un documento de identidad. Al salir, entra en Correos a ver su cúpula de vidrio.",
-      "tiempo": "45 min"
+      "tiempo": "45 min",
+      "entrada": "Gratis"
     },
     "ciudad-artes": {
       "nombre": "Ciudad de las Artes y las Ciencias",
       "barrio": "Quatre Carreres",
-      "lat": 39.4549, "lng": -0.3505,
+      "lat": 39.4549,
+      "lng": -0.3505,
       "img": "ciudad-artes",
-      "fotos": ["img/portada/palau-de-les-arts-800.webp", "img/lugares/ciudad-artes-3.webp", "img/libro/ciudad-artes-viajero-800.webp"],
+      "fotos": [
+        "img/portada/palau-de-les-arts-800.webp",
+        "img/lugares/ciudad-artes-3.webp",
+        "img/libro/ciudad-artes-viajero-800.webp"
+      ],
       "texto": "El conjunto futurista de Santiago Calatrava sobre el antiguo cauce del Turia: Hemisfèric, Museu de les Ciències, Palau de les Arts y Oceanogràfic.",
       "consejo": "Llega al atardecer: los reflejos de los edificios en el agua son la foto del día.",
       "tiempo": "1–2 h"
@@ -74,9 +115,14 @@
     "horchateria-santa-catalina": {
       "nombre": "Horchatería de Santa Catalina",
       "barrio": "Ciutat Vella",
-      "lat": 39.4743, "lng": -0.377,
+      "lat": 39.4743,
+      "lng": -0.377,
       "img": null,
-      "fotos": ["img/lugares/horchateria-santa-catalina-1.webp", "img/lugares/horchateria-santa-catalina-2.webp", "img/lugares/horchateria-santa-catalina-3.webp"],
+      "fotos": [
+        "img/lugares/horchateria-santa-catalina-1.webp",
+        "img/lugares/horchateria-santa-catalina-2.webp",
+        "img/lugares/horchateria-santa-catalina-3.webp"
+      ],
       "maps": "Horchatería Santa Catalina, Plaça de Santa Caterina 6, València",
       "texto": "Un bar histórico junto a la iglesia de Santa Catalina, con salones forrados de azulejos de Manises. Una de las horchaterías más antiguas de la ciudad: aquí se desayuna como siempre.",
       "consejo": "Pide horchata con fartons, los bollos alargados para mojar.",
@@ -85,9 +131,14 @@
     "tasca-angel": {
       "nombre": "Tasca Ángel",
       "barrio": "Ciutat Vella",
-      "lat": 39.4741, "lng": -0.3797,
+      "lat": 39.4741,
+      "lng": -0.3797,
       "img": null,
-      "fotos": ["img/lugares/tasca-angel-1.webp", "img/lugares/tasca-angel-2.webp", "img/lugares/tasca-angel-3.webp"],
+      "fotos": [
+        "img/lugares/tasca-angel-1.webp",
+        "img/lugares/tasca-angel-2.webp",
+        "img/lugares/tasca-angel-3.webp"
+      ],
       "maps": "Tasca Ángel, Carrer de la Puríssima 1, València",
       "texto": "Una tasca de toda la vida, pequeña y de barra, a dos pasos de la Lonja y el Mercado Central. Los valencianos vienen por la plancha.",
       "consejo": "Pide champiñones, sardinas y gambas al ajillo. Solo abre a mediodía y se llena enseguida: llega pronto.",
@@ -96,9 +147,14 @@
     "la-romana": {
       "nombre": "Gelateria La Romana",
       "barrio": "Gran Vía",
-      "lat": 39.4662, "lng": -0.3690,
+      "lat": 39.4662,
+      "lng": -0.369,
       "img": null,
-      "fotos": ["img/lugares/la-romana-1.webp", "img/lugares/la-romana-2.webp", "img/lugares/la-romana-3.webp"],
+      "fotos": [
+        "img/lugares/la-romana-1.webp",
+        "img/lugares/la-romana-2.webp",
+        "img/lugares/la-romana-3.webp"
+      ],
       "maps": "Gelateria La Romana, Carrer de Joaquín Costa 6, València",
       "texto": "El mejor helado de Valencia, artesanal y a la italiana. También hacen crepes y brioche relleno de helado.",
       "consejo": "Pide probar los sabores: siempre tienen alguno nuevo. Hay dos locales en Valencia (Gran Vía y centro): ve al que tengas más cerca.",
@@ -107,9 +163,14 @@
     "maestro-bar": {
       "nombre": "Maestro Bar",
       "barrio": "Cánovas",
-      "lat": 39.4654, "lng": -0.3668,
+      "lat": 39.4654,
+      "lng": -0.3668,
       "img": null,
-      "fotos": ["img/lugares/maestro-bar-1.webp", "img/lugares/maestro-bar-2.webp", "img/lugares/maestro-bar-3.webp"],
+      "fotos": [
+        "img/lugares/maestro-bar-1.webp",
+        "img/lugares/maestro-bar-2.webp",
+        "img/lugares/maestro-bar-3.webp"
+      ],
       "maps": "Maestro Bar, Carrer del Mestre Gozalbo 29, València",
       "texto": "Un risto-bar típico y cuidado en la zona de Cánovas, en el centro de Valencia. Cocina de mercado y una carta de vinos buenísima.",
       "consejo": "Déjate aconsejar con el vino y no te vayas sin probar el katsu y la tarta de chocolate.",
@@ -118,7 +179,8 @@
     "mercado-colon": {
       "nombre": "Mercado de Colón",
       "barrio": "Eixample",
-      "lat": 39.4686, "lng": -0.3678,
+      "lat": 39.4686,
+      "lng": -0.3678,
       "img": "mercado-colon",
       "texto": "Un mercado modernista de 1916 convertido en lugar de encuentro, con cafés y restaurantes bajo su estructura de hierro.",
       "consejo": "Perfecto para el vermut de mediodía.",
@@ -127,7 +189,8 @@
     "casa-montana": {
       "nombre": "Casa Montaña",
       "barrio": "Cabanyal",
-      "lat": 39.4646, "lng": -0.3317,
+      "lat": 39.4646,
+      "lng": -0.3317,
       "img": null,
       "texto": "Una bodega de 1836 en el barrio marinero del Cabanyal, con tapas clásicas y una carta de vinos enorme.",
       "consejo": "Reserva con antelación: siempre está llena.",
@@ -136,7 +199,8 @@
     "el-palmar": {
       "nombre": "Paella en El Palmar",
       "barrio": "Albufera",
-      "lat": 39.3105, "lng": -0.315,
+      "lat": 39.3105,
+      "lng": -0.315,
       "lejos": "20 km",
       "img": null,
       "texto": "Pueblo de pescadores en medio de la Albufera, rodeado de arrozales. Aquí la paella se cocina como manda la tradición.",
@@ -146,19 +210,29 @@
     "torres-serranos": {
       "nombre": "Torres de Serranos",
       "barrio": "Ciutat Vella",
-      "lat": 39.4792, "lng": -0.3759,
+      "lat": 39.4792,
+      "lng": -0.3759,
       "img": "torres-serranos",
-      "fotos": ["img/portada/torres-de-serranos-800.webp", "img/lugares/torres-serranos-2.webp"],
+      "fotos": [
+        "img/portada/torres-de-serranos-800.webp",
+        "img/lugares/torres-serranos-2.webp"
+      ],
       "texto": "La gran puerta gótica de la muralla medieval, de finales del siglo XIV. Por aquí se entraba a la ciudad desde el norte.",
-      "consejo": "Sube a lo alto: desde arriba se ve el Jardín del Turia y todo el centro.",
-      "tiempo": "30 min"
+      "consejo": "Sube a lo alto: desde arriba se ve el Jardín del Turia y todo el centro. Los domingos y festivos la entrada es gratis.",
+      "tiempo": "30 min",
+      "entrada": "2 €"
     },
     "barrio-carmen": {
       "nombre": "Barrio del Carmen",
       "barrio": "Ciutat Vella",
-      "lat": 39.4785, "lng": -0.38,
+      "lat": 39.4785,
+      "lng": -0.38,
       "img": "carmen",
-      "fotos": ["img/lugares/barrio-carmen-1.webp", "img/lugares/barrio-carmen-2.webp", "img/lugares/barrio-carmen-3.webp"],
+      "fotos": [
+        "img/lugares/barrio-carmen-1.webp",
+        "img/lugares/barrio-carmen-2.webp",
+        "img/lugares/barrio-carmen-3.webp"
+      ],
       "texto": "Callejuelas medievales, murales en cada esquina y terrazas escondidas. El barrio más bohemio de Valencia.",
       "consejo": "Guarda el móvil un rato y piérdete: cada esquina tiene un mural nuevo.",
       "tiempo": "1 h"
@@ -166,9 +240,12 @@
     "plaza-redonda": {
       "nombre": "Plaza Redonda",
       "barrio": "Ciutat Vella",
-      "lat": 39.474, "lng": -0.3765,
+      "lat": 39.474,
+      "lng": -0.3765,
       "img": null,
-      "fotos": ["img/lugares/plaza-redonda-1.webp"],
+      "fotos": [
+        "img/lugares/plaza-redonda-1.webp"
+      ],
       "texto": "Una plaza perfectamente circular del siglo XIX, escondida entre calles, con pequeñas tiendas de toda la vida.",
       "consejo": "Buen sitio para comprar abanicos, puntillas y recuerdos sin precios de turista.",
       "tiempo": "15 min"
@@ -176,89 +253,117 @@
     "torres-quart": {
       "nombre": "Torres de Quart",
       "barrio": "Ciutat Vella",
-      "lat": 39.4757, "lng": -0.3838,
+      "lat": 39.4757,
+      "lng": -0.3838,
       "img": "torres-quart",
-      "fotos": ["img/lugares/torres-quart-1.webp", "img/lugares/torres-quart-2.webp", "img/lugares/torres-quart-3.webp"],
+      "fotos": [
+        "img/lugares/torres-quart-1.webp",
+        "img/lugares/torres-quart-2.webp",
+        "img/lugares/torres-quart-3.webp"
+      ],
       "texto": "La otra puerta de la muralla medieval, del siglo XV. Sus piedras todavía llevan las marcas de los cañonazos de 1808.",
-      "consejo": "Fíjate en los huecos de la fachada: son impactos de las tropas napoleónicas.",
-      "tiempo": "30 min"
+      "consejo": "Fíjate en los huecos de la fachada: son impactos de las tropas napoleónicas. Los domingos y festivos la entrada es gratis.",
+      "tiempo": "30 min",
+      "entrada": "2 €"
     },
     "bellas-artes": {
       "nombre": "Museo de Bellas Artes",
       "barrio": "Trinitat",
-      "lat": 39.4795, "lng": -0.3709,
+      "lat": 39.4795,
+      "lng": -0.3709,
       "img": "bellas-artes",
       "texto": "Una de las grandes pinacotecas de España, con obras de Goya, Velázquez y una sala dedicada a Sorolla.",
       "consejo": "La entrada es gratuita. No te pierdas la sala de Sorolla.",
-      "tiempo": "1 h 30 min"
+      "tiempo": "1 h 30 min",
+      "entrada": "Gratis"
     },
     "ivam": {
       "nombre": "IVAM",
       "barrio": "Ciutat Vella",
-      "lat": 39.4795, "lng": -0.3833,
+      "lat": 39.4795,
+      "lng": -0.3833,
       "img": null,
       "texto": "El Institut Valencià d'Art Modern, el primer museo de arte moderno de España, con una gran colección de Julio González.",
       "consejo": "Mira la programación antes de ir: sus exposiciones temporales cambian a menudo.",
-      "tiempo": "1 h"
+      "tiempo": "1 h",
+      "entrada": "5 €"
     },
     "palau-musica": {
       "nombre": "Palau de la Música",
       "barrio": "Jardín del Turia",
-      "lat": 39.4672, "lng": -0.3626,
+      "lat": 39.4672,
+      "lng": -0.3626,
       "img": null,
       "texto": "El auditorio de la ciudad, junto al Jardín del Turia, con una gran bóveda de cristal llena de luz.",
       "consejo": "Su vestíbulo acristalado merece la parada aunque no haya concierto.",
-      "tiempo": "20 min"
+      "tiempo": "20 min",
+      "entrada": "Gratis"
     },
     "hemisferic": {
       "nombre": "L'Hemisfèric",
       "barrio": "Quatre Carreres",
-      "lat": 39.4555, "lng": -0.353,
+      "lat": 39.4555,
+      "lng": -0.353,
       "img": "ciudad-artes",
       "texto": "El primer edificio de la Ciudad de las Artes: un gran ojo que se refleja en el agua. Dentro, un cine de cúpula gigante.",
       "consejo": "Mira el edificio de lado: el «párpado» se abre y se cierra.",
-      "tiempo": "1 h"
+      "tiempo": "1 h",
+      "entrada": "8,70 €"
     },
     "museu-ciencies": {
-      "nombre": "Museu de les Ciències + Oceanogràfic",
+      "nombre": "Museu de les Ciències",
       "barrio": "Quatre Carreres",
-      "lat": 39.4537, "lng": -0.3485,
-      "img": "oceanografic",
-      "texto": "Un museo de ciencia donde todo se puede tocar y el acuario más grande de Europa, con tiburones, belugas y delfines.",
-      "consejo": "Compra la entrada combinada y deja el Oceanogràfic para la tarde.",
-      "tiempo": "Medio día"
+      "lat": 39.4537,
+      "lng": -0.3485,
+      "img": "ciudad-artes",
+      "texto": "Dentro de la Ciudad de las Artes y las Ciencias de Calatrava, un museo de ciencia donde todo se puede tocar, con exposiciones sobre el cuerpo, el espacio y la tecnología.",
+      "consejo": "Antes de entrar, rodea el edificio: los reflejos en el agua son la mejor foto de la Ciudad de las Ciencias.",
+      "tiempo": "2 h",
+      "fotos": [
+        "img/lugares/museu-ciencies-2.webp",
+        "img/lugares/museu-ciencies-1.webp",
+        "img/lugares/museu-ciencies-3.webp"
+      ],
+      "entrada": "8,70 €"
     },
     "parque-cabecera": {
       "nombre": "Parque de Cabecera",
       "barrio": "Jardín del Turia",
-      "lat": 39.4787, "lng": -0.4037,
+      "lat": 39.4787,
+      "lng": -0.4037,
       "img": "jardin-turia",
       "texto": "El inicio del Jardín del Turia: un lago con barcas, colinas y pinos junto al Bioparc.",
       "consejo": "Alquila aquí una bici y sigue el antiguo cauce hasta el mar.",
-      "tiempo": "30 min"
+      "tiempo": "30 min",
+      "entrada": "Gratis"
     },
     "puente-flores": {
       "nombre": "Puente de las Flores",
       "barrio": "Jardín del Turia",
-      "lat": 39.4716, "lng": -0.365,
+      "lat": 39.4716,
+      "lng": -0.365,
       "img": null,
       "texto": "Un puente sobre el antiguo río cubierto de macetas con flores que cambian según la estación.",
       "consejo": "Párate en medio: hay una foto con las flores en primer plano y el jardín al fondo.",
-      "tiempo": "10 min"
+      "tiempo": "10 min",
+      "entrada": "Gratis"
     },
     "parque-gulliver": {
       "nombre": "Parque Gulliver",
       "barrio": "Jardín del Turia",
-      "lat": 39.4622, "lng": -0.3566,
+      "lat": 39.4622,
+      "lng": -0.3566,
       "img": "gulliver",
       "texto": "Un Gulliver gigante tumbado en el suelo, con toboganes y rampas por todo el cuerpo.",
       "consejo": "Es gratis y no solo para niños: sube y tírate por el tobogán.",
-      "tiempo": "30 min"
+      "tiempo": "30 min",
+      "entrada": "Gratis"
     },
     "la-marina": {
       "nombre": "La Marina",
       "barrio": "Poblats Marítims",
-      "lat": 39.46, "lng": -0.326,
+      "lat": 39.46,
+      "lng": -0.326,
       "img": null,
       "texto": "El antiguo puerto renovado para la Copa América, con paseos frente a los barcos y el edificio Veles e Vents.",
       "consejo": "Haz una pausa con un café frente a los veleros antes de ir a la playa.",
@@ -267,9 +372,14 @@
     "malvarrosa": {
       "nombre": "Playa de la Malvarrosa",
       "barrio": "Poblats Marítims",
-      "lat": 39.479, "lng": -0.3262,
+      "lat": 39.479,
+      "lng": -0.3262,
       "img": "malvarrosa",
-      "fotos": ["img/portada/paseo-maritimo-800.webp", "img/lugares/malvarrosa-2.webp", "img/lugares/malvarrosa-3.webp"],
+      "fotos": [
+        "img/portada/paseo-maritimo-800.webp",
+        "img/lugares/malvarrosa-2.webp",
+        "img/lugares/malvarrosa-3.webp"
+      ],
       "texto": "La playa urbana de Valencia, de arena ancha y dorada, la que pintó Sorolla. Paseo marítimo de punta a punta.",
       "consejo": "Termina con un arroz en uno de los restaurantes del paseo marítimo.",
       "tiempo": "Lo que quieras"
@@ -277,7 +387,8 @@
     "mercado-ruzafa": {
       "nombre": "Mercado de Ruzafa",
       "barrio": "Ruzafa",
-      "lat": 39.4625, "lng": -0.374,
+      "lat": 39.4625,
+      "lng": -0.374,
       "img": "ruzafa",
       "texto": "Un mercado de barrio con una fachada de colores imposibles, en el centro del barrio más animado de Valencia.",
       "consejo": "Punto de encuentro perfecto para empezar la noche en Ruzafa.",
@@ -286,7 +397,8 @@
     "calle-sueca": {
       "nombre": "Calle Sueca",
       "barrio": "Ruzafa",
-      "lat": 39.4605, "lng": -0.3755,
+      "lat": 39.4605,
+      "lng": -0.3755,
       "img": null,
       "texto": "La calle de las terrazas de Ruzafa: bares de tapas, cocina de todo el mundo y ambiente hasta tarde.",
       "consejo": "Haz ruta de bar en bar: una tapa en cada uno.",
@@ -295,7 +407,8 @@
     "plaza-tossal": {
       "nombre": "Plaza del Tossal",
       "barrio": "Ciutat Vella",
-      "lat": 39.4766, "lng": -0.38,
+      "lat": 39.4766,
+      "lng": -0.38,
       "img": null,
       "texto": "La plaza donde empieza la noche del Carmen. Bajo tus pies se conservan restos de la muralla islámica.",
       "consejo": "Busca la galería subterránea de la plaza: ahí se ve un trozo de la antigua muralla.",
@@ -304,11 +417,46 @@
     "cafe-horas": {
       "nombre": "Café de las Horas",
       "barrio": "Ciutat Vella",
-      "lat": 39.4766, "lng": -0.3762,
+      "lat": 39.4766,
+      "lng": -0.3762,
       "img": null,
       "texto": "Un café barroco lleno de flores, terciopelo y candelabros, a dos pasos de la Plaza de la Virgen.",
       "consejo": "Pide un Agua de Valencia, el cóctel de la ciudad: cava, zumo de naranja, vodka y ginebra.",
       "tiempo": "1 h"
+    },
+    "oceanografic": {
+      "nombre": "Oceanogràfic",
+      "barrio": "Quatre Carreres",
+      "lat": 39.4531,
+      "lng": -0.3482,
+      "img": "oceanografic",
+      "texto": "El acuario más grande de Europa, con tiburones, belugas, delfines y un túnel que pasa por debajo del agua.",
+      "consejo": "Compra la entrada online antes de ir y mira los horarios del espectáculo de delfines para organizar la visita.",
+      "tiempo": "3 h",
+      "entrada": "desde 35 €",
+      "enlace": {
+        "texto": "Comprar entradas",
+        "url": "https://entradas.oceanografic.org/"
+      },
+      "fotos": [
+        "img/lugares/oceanografic-1.webp",
+        "img/lugares/oceanografic-2.webp",
+        "img/lugares/oceanografic-3.webp"
+      ]
+    },
+    "museo-fallero": {
+      "nombre": "Museo Fallero",
+      "barrio": "Quatre Carreres",
+      "lat": 39.4577,
+      "lng": -0.3513,
+      "img": null,
+      "texto": "Guarda los «ninots indultados»: las figuras que se salvan de la hoguera cada año en las Fallas. Es el sitio para entender la fiesta más valenciana.",
+      "consejo": "Busca el ninot más antiguo: tiene más de cien años y sigue en pie. Los domingos y festivos la entrada es gratis.",
+      "tiempo": "2 h",
+      "entrada": "2 €",
+      "fotos": [
+        "img/lugares/museo-fallero-1.webp"
+      ]
     }
   },
   "rutas": [
@@ -320,55 +468,202 @@
       "intro": "De la Plaza del Ayuntamiento al mar: lo que no te puedes perder, con desayuno y paella incluidos.",
       "duracion": "1 día",
       "color": "amarillo",
-      "paradas": ["plaza-ayuntamiento", "mercado-central", "plaza-reina", "catedral", "plaza-virgen", "torres-serranos", "malvarrosa", "ciudad-artes"],
+      "paradas": [
+        "plaza-ayuntamiento",
+        "mercado-central",
+        "plaza-reina",
+        "catedral",
+        "plaza-virgen",
+        "torres-serranos",
+        "malvarrosa",
+        "ciudad-artes"
+      ],
       "fija": true,
       "zonas": [
-        { "momento": "Temprano", "titulo": "Ayuntamiento y Mercado", "icono": "temprano", "paradas": 2 },
-        { "momento": "Mañana", "titulo": "Catedral y Serranos", "icono": "manana", "paradas": 4 },
-        { "momento": "Mediodía", "titulo": "El mar", "icono": "mediodia", "paradas": 1 },
-        { "momento": "Atardecer", "titulo": "Ciudad de las Artes", "icono": "atardecer", "paradas": 1 }
+        {
+          "momento": "Temprano",
+          "titulo": "Ayuntamiento y Mercado",
+          "icono": "temprano",
+          "paradas": 2
+        },
+        {
+          "momento": "Mañana",
+          "titulo": "Catedral y Serranos",
+          "icono": "manana",
+          "paradas": 4
+        },
+        {
+          "momento": "Mediodía",
+          "titulo": "El mar",
+          "icono": "mediodia",
+          "paradas": 1
+        },
+        {
+          "momento": "Atardecer",
+          "titulo": "Ciudad de las Artes",
+          "icono": "atardecer",
+          "paradas": 1
+        }
       ],
       "mapa": {
-        "img": "img/mapas/imprescindibles.webp", "ancho": 1536, "alto": 1024,
+        "img": "img/mapas/imprescindibles.webp",
+        "ancho": 1536,
+        "alto": 1024,
         "pines": {
-          "plaza-ayuntamiento": [14.6, 62.5], "mercado-central": [11.7, 41], "plaza-reina": [30.6, 38],
-          "catedral": [19.5, 22.5], "plaza-virgen": [45.9, 28.3], "torres-serranos": [62.5, 17.6],
-          "malvarrosa": [74.9, 36], "ciudad-artes": [36.5, 68.4]
+          "plaza-ayuntamiento": [
+            14.6,
+            62.5
+          ],
+          "mercado-central": [
+            11.7,
+            41
+          ],
+          "plaza-reina": [
+            30.6,
+            38
+          ],
+          "catedral": [
+            19.5,
+            22.5
+          ],
+          "plaza-virgen": [
+            45.9,
+            28.3
+          ],
+          "torres-serranos": [
+            62.5,
+            17.6
+          ],
+          "malvarrosa": [
+            74.9,
+            36
+          ],
+          "ciudad-artes": [
+            36.5,
+            68.4
+          ]
         },
-        "pausas": { "federal-cafe": [27, 56], "la-pepica": [69, 46] },
+        "pausas": {
+          "federal-cafe": [
+            27,
+            56
+          ],
+          "la-pepica": [
+            69,
+            46
+          ]
+        },
         "movil": {
-          "img": "img/mapas/imprescindibles-movil.webp", "ancho": 1122, "alto": 1402,
+          "img": "img/mapas/imprescindibles-movil.webp",
+          "ancho": 1122,
+          "alto": 1402,
           "pines": {
-            "plaza-ayuntamiento": [13.4, 18.9], "mercado-central": [58.8, 17], "plaza-reina": [40.6, 21.4],
-            "catedral": [11.6, 28.5], "plaza-virgen": [76.6, 35], "torres-serranos": [57.9, 38.9],
-            "malvarrosa": [64.2, 54.2], "ciudad-artes": [26.7, 72.8]
+            "plaza-ayuntamiento": [
+              13.4,
+              18.9
+            ],
+            "mercado-central": [
+              58.8,
+              17
+            ],
+            "plaza-reina": [
+              40.6,
+              21.4
+            ],
+            "catedral": [
+              11.6,
+              28.5
+            ],
+            "plaza-virgen": [
+              76.6,
+              35
+            ],
+            "torres-serranos": [
+              57.9,
+              38.9
+            ],
+            "malvarrosa": [
+              64.2,
+              54.2
+            ],
+            "ciudad-artes": [
+              26.7,
+              72.8
+            ]
           },
-          "pausas": { "federal-cafe": [41.9, 15.3], "la-pepica": [58.8, 62.8] }
+          "pausas": {
+            "federal-cafe": [
+              41.9,
+              15.3
+            ],
+            "la-pepica": [
+              58.8,
+              62.8
+            ]
+          }
         }
       },
       "tramos": [
         [
-          { "modo": "pie", "min": 2, "a": "federal-cafe", "nota": "Cruza la plaza hacia la calle Embajador Vich." },
-          { "modo": "pie", "min": 7, "nota": "Por la calle San Vicente y la plaza del Mercado." }
+          {
+            "modo": "pie",
+            "min": 2,
+            "a": "federal-cafe",
+            "nota": "Cruza la plaza hacia la calle Embajador Vich."
+          },
+          {
+            "modo": "pie",
+            "min": 7,
+            "nota": "Por la calle San Vicente y la plaza del Mercado."
+          }
         ],
         [
-          { "modo": "pie", "min": 6, "nota": "Pasa por la Plaza Redonda, escondida entre las calles." }
+          {
+            "modo": "pie",
+            "min": 6,
+            "nota": "Pasa por la Plaza Redonda, escondida entre las calles."
+          }
         ],
         [
-          { "modo": "pie", "min": 1, "nota": "La Catedral está al fondo de la plaza." }
+          {
+            "modo": "pie",
+            "min": 1,
+            "nota": "La Catedral está al fondo de la plaza."
+          }
         ],
         [
-          { "modo": "pie", "min": 1, "nota": "Sal por la Puerta de los Apóstoles." }
+          {
+            "modo": "pie",
+            "min": 1,
+            "nota": "Sal por la Puerta de los Apóstoles."
+          }
         ],
         [
-          { "modo": "pie", "min": 6, "nota": "Por la calle Serranos, recta hasta las torres." }
+          {
+            "modo": "pie",
+            "min": 6,
+            "nota": "Por la calle Serranos, recta hasta las torres."
+          }
         ],
         [
-          { "modo": "bus", "min": 30, "a": "la-pepica", "nota": "Hasta la playa de Las Arenas." },
-          { "modo": "pie", "min": 20, "nota": "Paseo marítimo hacia el norte, con el mar a la derecha." }
+          {
+            "modo": "bus",
+            "min": 30,
+            "a": "la-pepica",
+            "nota": "Hasta la playa de Las Arenas."
+          },
+          {
+            "modo": "pie",
+            "min": 20,
+            "nota": "Paseo marítimo hacia el norte, con el mar a la derecha."
+          }
         ],
         [
-          { "modo": "bus", "min": 30, "nota": "Hasta la Ciudad de las Artes. Llega para el atardecer." }
+          {
+            "modo": "bus",
+            "min": 30,
+            "nota": "Hasta la Ciudad de las Artes. Llega para el atardecer."
+          }
         ]
       ]
     },
@@ -380,29 +675,84 @@
       "intro": "Del desayuno a la cena en cuatro sitios donde comen los valencianos: horchata, tasca, helado y vino.",
       "duracion": "1 día",
       "color": "naranja",
-      "paradas": ["horchateria-santa-catalina", "tasca-angel", "la-romana", "maestro-bar"],
+      "paradas": [
+        "horchateria-santa-catalina",
+        "tasca-angel",
+        "la-romana",
+        "maestro-bar"
+      ],
       "fija": true,
       "mapa": {
         "img": "img/mapas/sabores.webp",
         "ancho": 1536,
         "alto": 1024,
         "pines": {
-          "horchateria-santa-catalina": [33.5, 24],
-          "tasca-angel": [20, 40],
-          "la-romana": [60, 53],
-          "maestro-bar": [80, 62]
+          "horchateria-santa-catalina": [
+            33.5,
+            24
+          ],
+          "tasca-angel": [
+            20,
+            40
+          ],
+          "la-romana": [
+            60,
+            53
+          ],
+          "maestro-bar": [
+            80,
+            62
+          ]
         }
       },
       "zonas": [
-        { "momento": "Desayuno", "titulo": "Horchata y fartons", "icono": "temprano", "paradas": 1 },
-        { "momento": "Comida", "titulo": "Tasca Ángel", "icono": "comida", "paradas": 1 },
-        { "momento": "Merienda", "titulo": "Helado en La Romana", "icono": "merienda", "paradas": 1 },
-        { "momento": "Cena", "titulo": "Maestro Bar", "icono": "cena", "paradas": 1 }
+        {
+          "momento": "Desayuno",
+          "titulo": "Horchata y fartons",
+          "icono": "temprano",
+          "paradas": 1
+        },
+        {
+          "momento": "Comida",
+          "titulo": "Tasca Ángel",
+          "icono": "comida",
+          "paradas": 1
+        },
+        {
+          "momento": "Merienda",
+          "titulo": "Helado en La Romana",
+          "icono": "merienda",
+          "paradas": 1
+        },
+        {
+          "momento": "Cena",
+          "titulo": "Maestro Bar",
+          "icono": "cena",
+          "paradas": 1
+        }
       ],
       "tramos": [
-        [{ "modo": "pie", "min": 5, "nota": "Por la plaza Lope de Vega hacia la Lonja. Antes de comer tienes la mañana libre: el Mercado Central está justo enfrente." }],
-        [{ "modo": "pie", "min": 25, "nota": "Por la calle San Vicente y la calle Colón hasta la Gran Vía Marqués del Turia." }],
-        [{ "modo": "pie", "min": 6, "nota": "Hacia la plaza de Cánovas, por calles tranquilas del Eixample." }]
+        [
+          {
+            "modo": "pie",
+            "min": 5,
+            "nota": "Por la plaza Lope de Vega hacia la Lonja. Antes de comer tienes la mañana libre: el Mercado Central está justo enfrente."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 25,
+            "nota": "Por la calle San Vicente y la calle Colón hasta la Gran Vía Marqués del Turia."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 6,
+            "nota": "Hacia la plaza de Cánovas, por calles tranquilas del Eixample."
+          }
+        ]
       ]
     },
     {
@@ -413,37 +763,113 @@
       "intro": "Torres, callejuelas del Carmen y plazas con historia.",
       "duracion": "Medio día",
       "color": "crema",
-      "paradas": ["torres-serranos", "barrio-carmen", "plaza-virgen", "plaza-redonda", "lonja", "torres-quart"],
+      "paradas": [
+        "torres-serranos",
+        "barrio-carmen",
+        "plaza-virgen",
+        "plaza-redonda",
+        "lonja",
+        "torres-quart"
+      ],
       "fija": true,
       "mapa": {
         "img": "img/mapas/ciutat-vella.webp",
         "ancho": 1536,
         "alto": 1024,
         "pines": {
-          "torres-serranos": [60, 18],
-          "barrio-carmen": [37, 35],
-          "plaza-virgen": [69, 43],
-          "plaza-redonda": [70, 68],
-          "lonja": [35, 64],
-          "torres-quart": [14, 45]
+          "torres-serranos": [
+            60,
+            18
+          ],
+          "barrio-carmen": [
+            37,
+            35
+          ],
+          "plaza-virgen": [
+            69,
+            43
+          ],
+          "plaza-redonda": [
+            70,
+            68
+          ],
+          "lonja": [
+            35,
+            64
+          ],
+          "torres-quart": [
+            14,
+            45
+          ]
         },
         "pausas": {
-          "tapeando": [42, 84]
+          "tapeando": [
+            42,
+            84
+          ]
         }
       },
       "zonas": [
-        { "momento": "Temprano", "titulo": "Serranos y el Carmen", "icono": "temprano", "paradas": 2 },
-        { "momento": "Media mañana", "titulo": "Virgen y Plaza Redonda", "icono": "manana", "paradas": 2 },
-        { "momento": "Mediodía", "titulo": "Lonja y Quart", "icono": "sol", "paradas": 2 }
+        {
+          "momento": "Temprano",
+          "titulo": "Serranos y el Carmen",
+          "icono": "temprano",
+          "paradas": 2
+        },
+        {
+          "momento": "Media mañana",
+          "titulo": "Virgen y Plaza Redonda",
+          "icono": "manana",
+          "paradas": 2
+        },
+        {
+          "momento": "Mediodía",
+          "titulo": "Lonja y Quart",
+          "icono": "sol",
+          "paradas": 2
+        }
       ],
       "tramos": [
-        [{ "modo": "pie", "min": 5, "nota": "Baja por la calle Roteros y entra en el Carmen: mira los murales de las paredes." }],
-        [{ "modo": "pie", "min": 7, "nota": "Por la calle Caballeros, la de los palacios góticos, hasta la plaza." }],
-        [{ "modo": "pie", "min": 7, "nota": "Pasa junto a la Catedral y cruza la Plaza de la Reina." }],
-        [{ "modo": "pie", "min": 4, "nota": "Hacia el Mercado Central: la Lonja está justo enfrente." }],
         [
-          { "modo": "pie", "min": 2, "a": "tapeando", "nota": "Cruza hacia el Mercado Central: es la hora de comer." },
-          { "modo": "pie", "min": 10, "nota": "Por la calle Bolsería y la calle Quart, recta hasta las torres." }
+          {
+            "modo": "pie",
+            "min": 5,
+            "nota": "Baja por la calle Roteros y entra en el Carmen: mira los murales de las paredes."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 7,
+            "nota": "Por la calle Caballeros, la de los palacios góticos, hasta la plaza."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 7,
+            "nota": "Pasa junto a la Catedral y cruza la Plaza de la Reina."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 4,
+            "nota": "Hacia el Mercado Central: la Lonja está justo enfrente."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 2,
+            "a": "tapeando",
+            "nota": "Cruza hacia el Mercado Central: es la hora de comer."
+          },
+          {
+            "modo": "pie",
+            "min": 10,
+            "nota": "Por la calle Bolsería y la calle Quart, recta hasta las torres."
+          }
         ]
       ]
     },
@@ -452,10 +878,87 @@
       "numero": "04",
       "categoria": "Cultura",
       "titulo": "Arte y futuro",
-      "intro": "Del Museo de Bellas Artes a la Ciudad de las Artes.",
+      "intro": "Del Museo de Bellas Artes a la Ciudad de las Ciencias, con café en el Turia y comida entre los edificios de Calatrava.",
       "duracion": "1 día",
       "color": "amarillo",
-      "paradas": ["bellas-artes", "ivam", "palau-musica", "hemisferic", "museu-ciencies"]
+      "paradas": [
+        "bellas-artes",
+        "palau-musica",
+        "parque-gulliver",
+        "museo-fallero",
+        "museu-ciencies",
+        "oceanografic"
+      ],
+      "fija": true,
+      "zonas": [
+        {
+          "momento": "Temprano",
+          "titulo": "Bellas Artes",
+          "icono": "temprano",
+          "paradas": 1
+        },
+        {
+          "momento": "Mañana",
+          "titulo": "Turia: Palau, Gulliver y fallas",
+          "icono": "manana",
+          "paradas": 3
+        },
+        {
+          "momento": "Mediodía",
+          "titulo": "Ciudad de las Ciencias",
+          "icono": "sol",
+          "paradas": 2
+        }
+      ],
+      "tramos": [
+        [
+          {
+            "modo": "pie",
+            "min": 15,
+            "a": "cafe-turia",
+            "nota": "Cruza el Puente de la Trinidad y baja al Jardín del Turia hacia la Alameda."
+          },
+          {
+            "modo": "pie",
+            "min": 5,
+            "nota": "Sigue por el cauce, junto a los puentes."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 18,
+            "nota": "Por el Jardín del Turia, siempre recto hacia el Parque Gulliver."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 15,
+            "nota": "Sal del jardín y sigue hacia el barrio de Monteolivete."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 10,
+            "a": "contrapunto",
+            "nota": "Camino a la Ciudad de las Ciencias: es la hora de comer."
+          },
+          {
+            "modo": "pie",
+            "min": 3,
+            "nota": "Cruza la explanada hasta el museo."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 8,
+            "nota": "Atraviesa el Puente de l'Assut de l'Or hasta el Oceanogràfic."
+          }
+        ]
+      ]
     },
     {
       "id": "mar",
@@ -465,7 +968,13 @@
       "intro": "El antiguo río en bici hasta la Malvarrosa.",
       "duracion": "1 día",
       "color": "naranja",
-      "paradas": ["parque-cabecera", "puente-flores", "parque-gulliver", "la-marina", "malvarrosa"]
+      "paradas": [
+        "parque-cabecera",
+        "puente-flores",
+        "parque-gulliver",
+        "la-marina",
+        "malvarrosa"
+      ]
     },
     {
       "id": "noche",
@@ -475,7 +984,13 @@
       "intro": "Ruzafa y el Carmen cuando se apaga el sol.",
       "duracion": "Una noche",
       "color": "negra",
-      "paradas": ["mercado-ruzafa", "calle-sueca", "plaza-tossal", "barrio-carmen", "cafe-horas"]
+      "paradas": [
+        "mercado-ruzafa",
+        "calle-sueca",
+        "plaza-tossal",
+        "barrio-carmen",
+        "cafe-horas"
+      ]
     }
   ],
   "pausas": {
@@ -483,7 +998,8 @@
       "tipo": "Desayuno",
       "nombre": "Federal Café",
       "direccion": "Calle Embajador Vich, 15",
-      "lat": 39.4712, "lng": -0.3767,
+      "lat": 39.4712,
+      "lng": -0.3767,
       "maps": "Federal Café, Carrer de l'Ambaixador Vich 15, València",
       "texto": "Café de especialidad y desayunos de estilo australiano a cien metros de la plaza, lleno de gente de aquí antes de ir a trabajar.",
       "enlace": null
@@ -495,7 +1011,11 @@
       "lat": 39.4733,
       "lng": -0.3796,
       "maps": "Tapeando, Mercado Central, València",
-      "fotos": ["img/lugares/tapeando-1.webp", "img/lugares/tapeando-2.webp", "img/lugares/tapeando-3.webp"],
+      "fotos": [
+        "img/lugares/tapeando-1.webp",
+        "img/lugares/tapeando-2.webp",
+        "img/lugares/tapeando-3.webp"
+      ],
       "texto": "Bar de tapas y pintxos al lado del Mercado Central, para comer sin alejarte de la ruta. Pide las croquetas: buenísimas.",
       "enlace": null
     },
@@ -503,11 +1023,38 @@
       "tipo": "Comida",
       "nombre": "La Pepica",
       "direccion": "Passeig de Neptú, 6 · playa de Las Arenas",
-      "lat": 39.4658, "lng": -0.3238,
+      "lat": 39.4658,
+      "lng": -0.3238,
       "maps": "La Pepica, Passeig de Neptú 6, València",
       "texto": "La arrocería de la playa de toda la vida, donde comía Hemingway. Pide paella valenciana: aquí se come a mediodía, nunca de cena.",
       "horario": "Comidas de 13:00 a 16:00 (sábado y domingo desde las 12:30).",
-      "enlace": { "texto": "Reservar mesa", "url": "https://lapepica.com/" }
+      "enlace": {
+        "texto": "Reservar mesa",
+        "url": "https://lapepica.com/"
+      }
+    },
+    "cafe-turia": {
+      "tipo": "Desayuno",
+      "nombre": "Kiosko Bar Río Turia",
+      "direccion": "Jardín del Turia, a la altura de la Alameda",
+      "lat": 39.4723738,
+      "lng": -0.3658577,
+      "maps": "Kiosko Bar Río Turia, València",
+      "texto": "Un quiosco-bar en pleno cauce del antiguo río, entre árboles y paseantes. Ideal para un café y una tostada antes de seguir por el jardín."
+    },
+    "contrapunto": {
+      "tipo": "Comida",
+      "nombre": "Contrapunto Les Arts",
+      "direccion": "Palau de les Arts · Av. Profesor López Piñero, 1",
+      "lat": 39.4586,
+      "lng": -0.3553,
+      "maps": "Contrapunto Les Arts, Av. Profesor López Piñero 1, València",
+      "texto": "Restaurante en la planta baja del Palau de les Arts, dentro de la Ciudad de las Artes y las Ciencias: comes sin salir del recinto, rodeado de los edificios de Calatrava.",
+      "horario": "Cerrado lunes y martes. De miércoles a sábado de 12:00 a 24:00; domingo de 12:00 a 18:00.",
+      "enlace": {
+        "texto": "Reservar mesa",
+        "url": "https://restaurantecontrapuntolesarts.com/reservas/"
+      }
     }
   }
 }
