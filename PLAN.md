@@ -261,6 +261,97 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
   - Solo `scale` + `rotate`, sin desplazar la pieza: así sus bordes no se alejan del cursor y no vuelve el parpadeo que tenía la primera versión. Sin efecto con `prefers-reduced-motion`; en táctil se mantiene el zoom lento «respirar».
 - **Pendiente:** `libro.html`, `consejos.html`, `privacidad.html`, README, publicación.
 
+### 2026-12-20 — Sesión 3: header más grande
+
+- **Petición del alumno:** «la nav bar, hagámosla más grande».
+- **Generado con IA** (`css/variables.css`, `css/layout.css`): la píldora pasa de 56 a 64 px en móvil y a 76 px desde 1024 px (`--alto-pildora`, `--alto-header` 88/100 px, así el contenido y el `scroll-padding` se ajustan solos); ancho máximo de 1100 a 1280 px; en escritorio, logo a 1,45rem, enlaces a 17 px con más separación y botón «Empieza a explorar» de 54 px. Los estilos van con `.header` delante para no cambiar el logo del menú lateral ni del footer.
+- **Verificado** a 1440 px (portada y `ruta.html`) y a 375 px.
+- **Petición del alumno:** la nota «¡Muéveme!» más grande → de 1,6rem a 2,4rem (después, a petición del alumno, un poco más pequeña: 2rem), un poco más fuera de la esquina de la tarjeta (`.portada__pista` en `css/components.css`).
+- **Petición del alumno:** botón «Ordenar mis fotos / Volver al caos» más grande → sin `boton--compacto`; 60 px de alto, texto `--t-l` en negrita y más relleno (`.caos-bloque .caos__boton`).
+- **Petición del alumno:** la nota «¡Muéveme!» tiene que volver a verse después de mover la tarjeta. Antes desaparecía para siempre la primera vez (`.ya-movida`); ahora solo se esconde mientras se arrastra (`.esta-cogida`) y al soltar vuelve a entrar (500 ms) y sigue balanceándose.
+  - **Problema encontrado por el alumno:** seguía sin verse. Causa: si la tarjeta se llevaba al borde derecho, la nota (que sobresale de la esquina) quedaba fuera de la portada (`overflow: hidden`) y se cortaba. Arreglo en `limites()` (`js/main.js`): los límites del arrastre cuentan también lo que sobresale la nota a la derecha y arriba.
+  - Los CSS y JS se enlazan con `?v=N` en `index.html` y `ruta.html` para que el navegador no use versiones viejas de la caché (cambiar el número en cada entrega).
+
+### 2026-12-20 — Sesión 3 (cont.): itinerario fijo para «Valencia en un día»
+
+- **Decisión del alumno** (tras comentarlo con la IA): **itinerario fijo**, no reordenable. Quien elige «Valencia en un día» quiere que alguien de aquí haya pensado el día por él; el orden depende de horarios y distancias.
+- **Recorrido propuesto por el alumno:** quedada en la Plaza del Ayuntamiento y visita gratuita al Ayuntamiento → desayuno en Federal Café → Mercado Central → Plaza de la Reina → Catedral → Plaza de la Virgen → Torres de Serranos → bus a la playa y paella en La Pepica (con enlace para reservar) → paseo marítimo por la Malvarrosa → bus a la Ciudad de las Artes para el atardecer. 8 paradas y 2 pausas.
+- **Horarios en directo:** la IA buscó APIs de EMT y Metrovalencia. No hay ninguna API oficial de llegadas en tiempo real: solo hay páginas web por parada, el GTFS estático y librerías no oficiales. Un sitio estático tampoco podría llamarlas por CORS. **Solución:** cada tramo indica medio y duración, y el botón «Cómo llegar ahora» abre Google Maps con el trayecto en transporte público y sus horarios en directo. El directo dentro de la página queda para la fase con backend.
+- **Datos verificados por la IA** (web oficial del Ayuntamiento, VisitValencia, web de La Pepica): visita al Ayuntamiento gratuita de lunes a viernes laborables de 9:00 a 14:00 por la calle Arzobispo Mayoral (**los fines de semana no se puede**); Federal Café en la calle Embajador Vich, 15; La Pepica en el Passeig de Neptú, 6, con comidas de 13:00 a 16:00 (12:30 los fines de semana). No se ha confirmado una página de reservas propia: el enlace lleva a lapepica.com. Las líneas de bus no se escriben en la web: las da Google Maps en directo.
+- **Generado con IA:**
+  - `data/rutas.json`: nueva parada `plaza-reina`; Plaza del Ayuntamiento con la visita; ruta `imprescindibles` con `"fija": true`, 8 paradas y `tramos` (pasos a pie o en bus entre cada parada, con nota y una pausa opcional `"a"`); nuevo bloque `pausas` (Federal Café, La Pepica) reutilizable por otras rutas.
+  - `js/ruta.js`: en una ruta fija no se guarda ni se cambia el orden (sin asas ni arrastre), el título pasa a «Tu itinerario» y entre parada y parada se pinta el tramo: icono del medio, minutos, nota y enlace a Google Maps («Ver el camino» a pie si son 5 min o más; «Cómo llegar ahora» en bus). Las pausas son tarjetas punteadas sin número (no cuentan como parada ni van al libro) y tienen una marca en el mapa.
+  - `css/ruta.css`: estilos de `.tramo`, `.pausa` y `.pin-pausa`.
+  - Tarjeta de la portada: «Del Ayuntamiento al mar, con desayuno y paella incluidos» · 8 paradas.
+- Las otras 5 rutas siguen reordenables hasta que tengan su itinerario.
+- **Verificado** a 1440 px y 375 px: 8 paradas, 7 tramos, 6 enlaces a Maps correctos, sin errores en consola; «Sabores» sigue con arrastre.
+
+### 2026-12-20 — Sesión 3 (cont.): mapa ilustrado decorado
+
+- **Intento con Gemini (descartado):** con un prompt detallado (estilo de nuestras ilustraciones, posiciones en % calculadas con las coordenadas, sin texto) Gemini generó una maqueta 3D inclinada, demasiado densa, con el Turia convertido en canales de agua y la geografía equivocada. El alumno la rechazó. Mismo límite que con la mapa 3D: la IA no respeta la geografía real de una ciudad.
+- **Decisión del alumno:** mantener el mapa SVG generado con código (exacto y adaptable a cada ruta y pantalla) y decorarlo.
+- **Generado con IA** (`js/ruta.js`, `css/ruta.css`):
+  - Las paradas con ilustración llevan su **monumento como pegatina** redonda (66 px en escritorio, 50 px en móvil) con el número en la esquina; las demás mantienen el pin naranja. La separación entre pines tiene en cuenta el tamaño de cada uno, y también las marcas de pausa, para que nada se tape.
+  - **Árboles** redondos a los dos lados del Jardín del Turia, **playa** de arena bajo la costa, **palmeras** en el paseo marítimo y **olas** en el mar.
+- **Verificado** en `imprescindibles`, `ciutat-vella` y `mar` a 1440 px y 375 px, sin errores en consola.
+
+### 2026-12-20 — Sesión 3 (cont.): mapa ilustrado de «Valencia en un día» con ChatGPT
+
+- **Cambio de idea del alumno:** el SVG decorado no era lo que buscaba. Quería un mapa ilustrado tipo cómic, como el que hizo para su viaje al Algarve (isla flotante, personajes, sol sonriente), aunque no sea geográficamente exacto.
+- **Herramienta:** ChatGPT (generación de imagen), con un prompt escrito por Claude que describe el estilo (con la captura del Algarve como referencia), el formato 3:2, la ausencia total de texto y números, y la posición en % de cada parada y de las pausas, en el orden del itinerario.
+- **Iteraciones** (prompts de edición, también de Claude): 1) primera versión bonita pero demasiado llena, sin un recorrido legible y con el Turia irreconocible; 2) un solo sendero discontinuo en orden, el Turia como parque verde con carril bici, la mitad de casas y árboles, márgenes alrededor y una Catedral reconocible; 3) el sendero discontinuo empieza en la fuente del Ayuntamiento.
+- **Generado con IA:**
+  - `img/mapas/imprescindibles.webp` (1536 × 1024, 220 KB, convertido desde el PNG original con `cwebp -q 82`).
+  - `data/rutas.json`: la ruta tiene `"mapa"` con la imagen, su tamaño y la posición en % de cada pin y de cada pausa, medida a mano sobre la ilustración.
+  - `js/ruta.js` (`pintarMapaImagen`): si la ruta tiene `mapa`, se usa la ilustración en lugar del SVG y los pines numerados (los mismos botones que abren la ficha) se colocan en % encima. Las demás rutas siguen con el SVG.
+  - `css/ruta.css`: en el móvil la ilustración mantiene 620 px de ancho y se desliza de lado dentro del marco. Corrección: la rejilla de la página necesitaba `minmax(0, 1fr)` para que el mapa no ensanchara toda la página.
+- **Verificado** a 1440 px y 375 px: pines sobre su monumento, el pin 7 abre la ficha de la Malvarrosa y la página no se desborda en el móvil.
+- **Ajustes del alumno sobre el mapa ilustrado:**
+  - «Más grande»: en escritorio la ilustración pasa a ir encima del itinerario y a todo el ancho, con pines de 44 px; el itinerario queda debajo, centrado (760 px).
+  - «Ahora es demasiado grande»: ancho máximo de 900 px, centrado.
+  - «Me gustaba el itinerario a la derecha»: **diseño final** en escritorio: mapa a la izquierda (fijo al hacer scroll) e itinerario a la derecha, con columnas 1,65 : 1 en lugar de 1,25 : 1 → mapa de 722 × 481 px (antes 566 × 377) e itinerario de 441 px.
+  - **Versión vertical para el móvil** (ChatGPT, 1122 × 1402, mismo estilo y mismo recorrido de arriba abajo): `img/mapas/imprescindibles-movil.webp` con sus propias posiciones de pines en `mapa.movil` (`data/rutas.json`). Si el marco del mapa mide menos de 600 px se usa la vertical, que cabe entera sin deslizar; si una ruta no tiene versión vertical, la horizontal se desliza de lado.
+  - Verificado a 1440 px (895 × 597 px) y 375 px (326 × 407 px, sin desbordar la página).
+- **Itinerario por zonas** (el alumno: «hay demasiado blanco, es largo y al hacer scroll pierdes el mapa»):
+  - Las rutas pueden tener `zonas` en `data/rutas.json` (momento, título, icono y cuántas paradas incluye). «Valencia en un día»: Mañana · Centro histórico (paradas 1–6), Mediodía · El mar (7) y Atardecer · Ciudad de las Artes (8).
+  - Pestañas accesibles (`role="tablist"`, flechas del teclado) y un panel por zona, con «Siguiente: …» al final. En el móvil también se cambia de zona deslizando el dedo de lado.
+  - En el mapa, los pines y pausas de las otras zonas se atenúan; tocar un pin cambia a su zona.
+  - Tramos y pausas compactos (`<details>`): una línea («A pie · 7 min», «Desayuno · Federal Café») que se despliega con la nota, la dirección y el botón de reservar.
+  - Escritorio: el itinerario es un panel fijo con scroll propio a la altura de la pantalla, y «¿Terminaste?» va en una línea. Mapa e itinerario se ven siempre juntos.
+  - Móvil: las pestañas quedan pegadas bajo el header; por debajo de 480 px solo muestran el icono y el momento.
+  - Las rutas sin `zonas` siguen como antes (lista única).
+- **Ajuste del alumno («la mañana sigue siendo larga, demasiado blanco; quitar la leyenda del mapa»):**
+  - Se quita la leyenda «Mapa ilustrado, no a escala…» de todas las rutas (HTML y JS).
+  - La mañana se divide en dos zonas: **Temprano** · Ayuntamiento y Mercado (1–2, con el desayuno) y **Mañana** · Catedral y Serranos (3–6). Cuatro pestañas en total, con el icono encima de la palabra; el subtítulo de la zona pasa al panel («Catedral y Serranos · paradas 3–6 de 8»).
+  - Dentro de las zonas todo más compacto: miniaturas de 44 px, tarjetas con menos relleno, tramos de 30 px con iconos de 24 px, sin hueco entre filas.
+  - Resultado en escritorio (1440 × 900): cada zona cabe entera en el panel, sin scroll.
+- **Mapa a ras del «¿Terminaste?»** (escritorio, rutas con zonas e ilustración):
+  - Mapa e itinerario tienen la misma altura, la de la pantalla (entre 600 y 860 px); el itinerario es una columna de 360–410 px y el mapa ocupa el resto (≈ 750 px de ancho).
+  - El dibujo llena el marco: `encajarDibujo()` (`js/ruta.js`) prueba la versión horizontal y la vertical, amplía como mucho un 12 % sobre «verlo entero» sin dejar ningún pin fuera, y elige la que más llena. En 1440 × 900 gana la vertical; en pantallas más bajas (1280 × 760), la horizontal.
+  - El hueco que pueda quedar lo cubre una copia desenfocada del mismo dibujo, así no se ven bandas planas.
+  - El mapa se recalcula al cambiar el ancho o el alto de la ventana. En el móvil no cambia nada.
+- **Corrección del alumno («vuelve a ponerla horizontal, solo había que bajarla un poco»):**
+  - En escritorio, siempre la versión horizontal. El marco del mapa pasa a 4:3 (758 × 569 px a 1440 px, antes 722 × 481) con el dibujo ampliado como mucho un 13 % y sin perder pines.
+  - Ahora es el mapa el que marca la altura: el itinerario se estira hasta su borde (`contain: size`) y «¿Terminaste?» queda a ras de él. El panel de la zona hace scroll si hace falta; en escritorio se oculta el texto de ayuda.
+- **Ficha con portada de fotos** (el alumno: «en lugar del amarillo de la ficha, las imágenes»; en un primer intento se pusieron por error en las tarjetas de la lista, que vuelven a ser como antes):
+  - Nuevo campo `fotos` en cada lugar (`data/rutas.json`). La cabecera de la ficha (antes color de la ruta + número) muestra hasta 3 fotos que se funden cada 3 s con un leve zoom; el número queda en una esquina. Si el usuario guardó una foto del sitio, va la primera.
+  - Un solo `setInterval`, que solo actúa con la ficha abierta y la pestaña visible; con «reducir movimiento» se queda la primera foto. Sin fotos, la ficha sigue con la ilustración.
+  - **Fotos de la ruta «Valencia en un día»** (descargadas con permiso del alumno): 16 fotos nuevas de Unsplash (licencia gratuita), en `img/lugares/<lugar>-N.webp` (800 px, webp q76, 1,1 MB en total), además de las que ya había en `img/portada` y `img/libro`. Cada foto se revisó para comprobar que es el sitio correcto. Se descartó una etiquetada como «Torres de Serranos» que en realidad son las Torres de Quart, por eso Serranos se queda con 2.
+    - Autores: Joe Brier (Ayuntamiento); Marco De Luca y Eleni Afiontzi (Mercado Central); Silvie Geers, Ben Morris y Tamara Malaniy (Plaza de la Reina); Northleg Official, Shuishi Pan y Lynn Van den Broeck (Catedral); William Carletti, Olga Iacovlenco y E Vos (Plaza de la Virgen); Flavio Waser (Torres de Serranos); Maria Rojas (Ciudad de las Artes); Alain Rouiller (Malvarrosa, 2).
+
+### 2026-12-21 — Sesión 4: ruta 02 «Sabores de Valencia»
+
+- **Problema detectado por la IA:** la ruta antigua (Mercado Central, horchatería, Mercado de Colón, Casa Montaña, El Palmar) decía «Medio día» pero incluía El Palmar, a 20 km, y el orden no seguía las horas de comer.
+- **Decisión del alumno:** la ruta la estructura él, con sitios de confianza, uno por comida del día. Las cuatro paradas son los propios sitios (no pausas):
+  1. **Desayuno** · Horchatería de Santa Catalina (horchata con fartons).
+  2. **Comida** · Tasca Ángel, tasca histórica junto a la Lonja (champiñones, sardinas y gambas al ajillo).
+  3. **Merienda** · Gelateria La Romana (pedir probar los sabores; crepes y brioche con helado). Tiene dos locales: en el mapa va el de Joaquín Costa (Gran Vía), cerca de la cena; en la ficha se aconseja ir al más cercano.
+  4. **Cena** · Maestro Bar, zona Cánovas (dejarse aconsejar con el vino; katsu y tarta de chocolate).
+- **Generado con IA:** direcciones comprobadas en la web (Tasca Ángel, C/ Purísima 1; La Romana, C/ Joaquín Costa 6 y C/ Sant Vicent Màrtir 8; Maestro Bar, C/ Maestro Gozalbo 29), textos de las fichas a partir de las notas del alumno, itinerario fijo con 4 zonas (Desayuno / Comida / Merienda / Cena) y tramos a pie (5, 25 y 6 min) con enlace a Google Maps. Tres iconos nuevos para las pestañas: cubiertos, cucurucho y copa de vino.
+- **Actualizado también:** tarjeta de la ruta en la portada («4 paradas · 1 día», nuevo texto) y la cinta (Tasca Ángel en lugar del Mercado Central).
+- **Mapa ilustrado:** prompt de ChatGPT (horizontal y vertical) escrito por Claude en `prompts/mapa-sabores.md`; cada parada es un edificio con su comida y el recorrido va de la luz de la mañana a la noche. Generado por el alumno con ChatGPT (1536 × 1024): `img/mapas/sabores.webp` (224 KB, `cwebp -q 82`), con los pines medidos sobre la ilustración en `mapa.pines` (`data/rutas.json`). Verificado a 1440 px (cada pin sobre su sitio en las 4 zonas) y a 375 px (el mapa se desliza de lado, sin desbordar la página). Falta la versión vertical para el móvil (prompt 2).
+- **Fotos de las fichas** (3 por sitio): la IA avisó de que en Unsplash no hay fotos de locales tan pequeños y de que las de Google Maps tienen derechos. **Decisión del alumno:** usar fotos de Google Maps, guardadas por él a mano. Claude las revisó (las 12 corresponden al sitio correcto), las convirtió a webp (máx. 800 px de ancho, q76, 0,7 MB en total) en `img/lugares/<lugar>-N.webp` y las añadió al campo `fotos`. Uso solo académico; en el README se indicará la fuente, y en un producto real habría que sustituirlas.
+
 <!-- Plantilla para cada nueva sesión:
 ### AAAA-MM-DD — Sesión N: título
 - **Prompt principal:** "..."

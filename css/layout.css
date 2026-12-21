@@ -37,10 +37,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--e-4);
-  width: min(100% - 2 * var(--e-3), 1100px);
+  width: min(100% - 2 * var(--e-3), 1280px);
   height: var(--alto-pildora);
   margin-inline: auto;
-  padding: 0 var(--e-2) 0 var(--e-4);
+  padding: 0 var(--e-2) 0 var(--e-5);
   border-radius: var(--r-pastilla);
   background: rgb(255 255 255 / 0.9);
   backdrop-filter: blur(14px);
@@ -62,6 +62,40 @@
 /* Especificidad mayor que .boton (components.css se carga después) */
 .header .header__cta {
   display: none;
+}
+
+.header .logo {
+  font-size: 1.2rem;
+}
+
+@media (min-width: 1024px) {
+  .header__interior {
+    padding: 0 var(--e-3) 0 var(--e-6);
+  }
+
+  .header .logo {
+    font-size: 1.45rem;
+    gap: var(--e-3);
+  }
+
+  .header .logo__punto {
+    width: 14px;
+    height: 14px;
+  }
+
+  .header .nav__lista {
+    gap: var(--e-7);
+  }
+
+  .header .nav__lista a {
+    font-size: 1.0625rem;
+  }
+
+  .header .header__cta {
+    min-height: 54px;
+    padding: 0 var(--e-6);
+    font-size: var(--t-m);
+  }
 }
 
 @media (min-width: 1024px) {

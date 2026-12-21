@@ -204,10 +204,14 @@ function iniciarTarjetaPortada() {
     const arriba = r.top + r.height / 2 - y - tarjeta.offsetHeight / 2;
     const margen = 16;
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alto-header")) || 80;
+    // La nota «¡Muéveme!» sobresale arriba a la derecha: que tampoco se corte
+    const pista = tarjeta.querySelector(".portada__pista");
+    const sobraDerecha = pista ? Math.max(0, pista.offsetLeft + pista.offsetWidth - tarjeta.offsetWidth) + 8 : 0;
+    const sobraArriba = pista ? Math.max(0, -pista.offsetTop) + 8 : 0;
     return {
       minX: p.left + margen - izquierda,
-      maxX: p.right - margen - tarjeta.offsetWidth - izquierda,
-      minY: p.top + header + margen - arriba,
+      maxX: p.right - margen - sobraDerecha - tarjeta.offsetWidth - izquierda,
+      minY: p.top + header + margen + sobraArriba - arriba,
       maxY: p.bottom - margen - tarjeta.offsetHeight - arriba,
     };
   }

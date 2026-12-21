@@ -11,14 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@600;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/ruta.css">
+  <link rel="stylesheet" href="css/variables.css?v=31">
+  <link rel="stylesheet" href="css/base.css?v=31">
+  <link rel="stylesheet" href="css/layout.css?v=31">
+  <link rel="stylesheet" href="css/components.css?v=31">
+  <link rel="stylesheet" href="css/ruta.css?v=31">
 
-  <script src="js/main.js" defer></script>
-  <script src="js/ruta.js" type="module"></script>
+  <script src="js/main.js?v=31" defer></script>
+  <script src="js/ruta.js?v=31" type="module"></script>
 </head>
 <body class="pagina-ruta">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -115,17 +115,18 @@
         <figure class="mapa-ruta">
           <!-- El mapa ilustrado se dibuja con JavaScript (SVG) a partir de las coordenadas de data/rutas.json -->
           <div class="mapa-ruta__lienzo" data-mapa role="group" aria-label="Mapa ilustrado de la ruta. Cada número abre la ficha de la parada."></div>
-          <figcaption class="mapa-ruta__pie">Mapa ilustrado, no a escala exacta. Los números siguen tu orden de visita.</figcaption>
         </figure>
 
         <section class="escaleta" aria-labelledby="escaleta-titulo">
           <div class="escaleta__cabecera">
-            <h2 class="escaleta__titulo" id="escaleta-titulo">Tus paradas</h2>
+            <h2 class="escaleta__titulo" id="escaleta-titulo" data-escaleta-titulo>Tus paradas</h2>
             <button class="enlace-boton" type="button" data-restablecer hidden>Orden original</button>
           </div>
-          <p class="escaleta__ayuda">Mantén pulsada una parada y arrástrala para cambiar el orden. Tócala para leer la guía y guardar tu foto y tu nota.</p>
+          <p class="escaleta__ayuda" data-escaleta-ayuda>Mantén pulsada una parada y arrástrala para cambiar el orden. Tócala para leer la guía y guardar tu foto y tu nota.</p>
           <p class="sr-only" id="ayuda-mover">Usa las flechas arriba y abajo del teclado para cambiar la posición.</p>
 
+          <!-- Itinerario por zonas (rutas con "zonas"): pestañas + un panel por zona -->
+          <div class="zonas" data-zonas hidden></div>
           <ol class="escaleta__lista" data-paradas></ol>
           <p class="sr-only" aria-live="polite" data-anuncio></p>
 

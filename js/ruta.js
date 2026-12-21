@@ -25,7 +25,7 @@ const urlsFoto = new Map(); // miniaturas de las fotos del usuario (object URLs)
 /* 1. Datos ---------------------------------------------------------------- */
 async function iniciar() {
   try {
-    const respuesta = await fetch("data/rutas.json");
+    const respuesta = await fetch("data/rutas.json", { cache: "no-cache" });
     datos = await respuesta.json();
   } catch {
     $("[data-ruta-titulo]").textContent = "No se ha podido cargar la ruta";
@@ -43,25 +43,51 @@ async function iniciar() {
   await cargarMiniaturas();
 
   pintarCabecera();
+  pintarModo();
   pintarOtras();
   pintarLista();
   pintarMapa();
   pintarContadores();
   iniciarFicha();
+  if (ruta.zonas) iniciarZonas();
+  iniciarPortadas();
 
   // Redibuja el mapa al cambiar el ancho (girar el móvil, redimensionar)
-  let anchoPrevio = $("[data-mapa]").clientWidth;
+  // (y la altura, cuando el mapa rellena la altura de la pantalla)
+  const lienzoMapa = $("[data-mapa]");
+  let previo = [lienzoMapa.clientWidth, lienzoMapa.clientHeight];
   new ResizeObserver(() => {
-    const ancho = $("[data-mapa]").clientWidth;
-    if (Math.abs(ancho - anchoPrevio) > 2) {
-      anchoPrevio = ancho;
+    const ahora = [lienzoMapa.clientWidth, lienzoMapa.clientHeight];
+    const llena = $(".ruta-cuerpo__rejilla").classList.contains("ruta-cuerpo__rejilla--llena");
+    if (Math.abs(ahora[0] - previo[0]) > 2 || (llena && Math.abs(ahora[1] - previo[1]) > 2)) {
+      previo = ahora;
       pintarMapa();
     }
-  }).observe($("[data-mapa]"));
+  }).observe(lienzoMapa);
+  // Al cruzar los 1024 px cambia el modo (relleno o natural)
+  matchMedia("(min-width: 1024px)").addEventListener("change", () => pintarMapa());
+}
+
+/* Portada de la ficha: cada 3 s pasa a la foto siguiente (fundido).
+   Con «reducir movimiento» se queda la primera; con la ficha cerrada o la
+   pestaña en segundo plano, no hace nada. */
+function iniciarPortadas() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => {
+    if (document.hidden || !$("[data-ficha]")?.open) return;
+    document.querySelectorAll(".ficha__portada").forEach((caja) => {
+      const fotos = caja.querySelectorAll(".ficha__foto");
+      if (fotos.length < 2) return;
+      const actual = [...fotos].findIndex((f) => f.classList.contains("es-visible"));
+      fotos[actual]?.classList.remove("es-visible");
+      fotos[(actual + 1) % fotos.length].classList.add("es-visible");
+    });
+  }, 3000);
 }
 
 /** El orden guardado solo vale si contiene exactamente las paradas de la ruta. */
 function ordenGuardado() {
+  if (ruta.fija) return [...ruta.paradas]; // itinerario fijo: no se reordena
   const guardado = estado.ordenes[ruta.id];
   const valido = Array.isArray(guardado)
     && guardado.length === ruta.paradas.length
@@ -93,6 +119,15 @@ function pintarCabecera() {
   document.querySelectorAll("[data-enlace-libro]").forEach((a) => {
     a.href = `libro.html?ruta=${ruta.id}`;
   });
+}
+
+/** Itinerario fijo: otro título y otra ayuda, sin asas para arrastrar. */
+function pintarModo() {
+  if (!ruta.fija) return;
+  $(".escaleta").classList.add("escaleta--fija");
+  $("[data-escaleta-titulo]").textContent = "Tu itinerario";
+  $("[data-escaleta-ayuda]").textContent =
+    "Síguelo en este orden: entre parada y parada te decimos cómo llegar. Toca una parada para leer la guía y guardar tu foto y tu nota.";
 }
 
 function pintarContadores() {
@@ -127,12 +162,18 @@ function miniatura(id) {
   return `<span class="parada__inicial" aria-hidden="true">${lugar(id).nombre.charAt(0)}</span>`;
 }
 
-function pintarLista() {
-  const lista = $("[data-paradas]");
-  lista.innerHTML = orden.map((id, i) => {
-    const l = lugar(id);
-    const hecha = visitada(id);
-    return `
+/** Fotos de portada de una parada: primero la del usuario, luego las del lugar (máx. 3). */
+function fotosPortada(id) {
+  const fotos = [...(lugar(id).fotos ?? [])];
+  if (urlsFoto.has(id)) fotos.unshift(urlsFoto.get(id));
+  return fotos.slice(0, 3);
+}
+
+/** Una parada de la lista (tarjeta con número, miniatura y marcas). */
+function filaParada(id, i) {
+  const l = lugar(id);
+  const hecha = visitada(id);
+  return `
       <li class="parada${hecha ? " parada--visitada" : ""}" data-id="${id}">
         <span class="parada__numero" aria-hidden="true">${i + 1}</span>
         <button class="parada__abrir" type="button" data-abrir="${i}">
@@ -147,13 +188,247 @@ function pintarLista() {
             </span>
           </span>
         </button>
-        <button class="parada__asa" type="button" data-asa aria-label="Mover ${l.nombre}" aria-describedby="ayuda-mover">
+        ${ruta.fija ? "" : `<button class="parada__asa" type="button" data-asa aria-label="Mover ${l.nombre}" aria-describedby="ayuda-mover">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>
-        </button>
+        </button>`}
       </li>`;
-  }).join("");
+}
 
+function pintarLista() {
+  if (ruta.zonas) return pintarZonas();
+  const lista = $("[data-paradas]");
+  lista.innerHTML = orden.map((id, i) =>
+    filaParada(id, i) + (ruta.fija && i < orden.length - 1 ? pintarTramo(i) : "")).join("");
   $("[data-restablecer]").hidden = orden.join() === ruta.paradas.join();
+}
+
+/* Itinerario por zonas ------------------------------------------------------
+   Las paradas se agrupan por momentos del día (Mañana, Mediodía…). Una
+   pestaña por zona; cada panel lleva sus paradas y, antes de cada una, el
+   tramo para llegar desde la anterior. En el mapa se resaltan sus pines. */
+let zonaActiva = 0;
+
+const ICONOS_ZONA = {
+  temprano: '<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2 2 0 0 1 0 4H16M8 3v3M12 3v3"/>',
+  manana: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  mediodia: '<path d="M2.5 9.5c2.4-2 4.7-2 7 0s4.7 2 7 0 4.4-2 5 0M2.5 15c2.4-2 4.7-2 7 0s4.7 2 7 0 4.4-2 5 0"/>',
+  atardecer: '<path d="M6.5 15.5a5.5 5.5 0 0 1 11 0M2.5 15.5h19M5 19.5h14M12 4.5v2.5M5.6 8l1.6 1.6M18.4 8l-1.6 1.6"/>',
+  // Ruta gastronómica: comida (cubiertos), merienda (cucurucho), cena (copa de vino)
+  comida: '<path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>',
+  merienda: '<path d="M7.5 11h9L12 21.5zM7.5 11a4.5 4.5 0 0 1 9 0"/>',
+  cena: '<path d="M7.5 3h9c0 5-1.5 8.5-4.5 8.5S7.5 8 7.5 3zM12 11.5V21M8.5 21h7M8 7h8"/>',
+};
+
+/** Índice de la zona a la que pertenece la parada i. */
+function zonaDe(i) {
+  let fin = 0;
+  for (let z = 0; z < ruta.zonas.length; z++) {
+    fin += ruta.zonas[z].paradas;
+    if (i < fin) return z;
+  }
+  return ruta.zonas.length - 1;
+}
+
+/** Zona de una pausa: la de la parada a la que lleva su tramo. */
+function zonaDePausa(id) {
+  const i = (ruta.tramos ?? []).findIndex((pasos) => pasos.some((paso) => paso.a === id));
+  return i < 0 ? 0 : zonaDe(i + 1);
+}
+
+function pintarZonas() {
+  const caja = $("[data-zonas]");
+  caja.hidden = false;
+  $(".escaleta").classList.add("escaleta--zonas");
+  $("[data-escaleta-ayuda]").textContent = "Elige un momento del día. Toca una parada para leer la guía y guardar tu foto y tu nota.";
+  $("[data-paradas]").hidden = true;
+  $("[data-restablecer]").hidden = true;
+
+  let inicio = 0;
+  const pestanas = [];
+  const paneles = [];
+  ruta.zonas.forEach((zona, z) => {
+    const indices = orden.slice(inicio, inicio + zona.paradas).map((_, k) => inicio + k);
+    inicio += zona.paradas;
+    const activa = z === zonaActiva;
+    const desde = indices[0] + 1;
+    const hasta = indices.at(-1) + 1;
+    pestanas.push(`
+      <button class="zonas__pestana" type="button" role="tab" id="pestana-${z}" data-zona="${z}"
+        aria-selected="${activa}" aria-controls="panel-${z}" tabindex="${activa ? 0 : -1}">
+        <span class="zonas__icono">${svgIcono(ICONOS_ZONA[zona.icono] ?? ICONOS_ZONA.manana)}</span>
+        <span class="zonas__texto">
+          <span class="zonas__momento">${zona.momento}</span>
+          <span class="zonas__titulo">${zona.titulo}</span>
+        </span>
+      </button>`);
+    paneles.push(`
+      <div class="zonas__panel" role="tabpanel" id="panel-${z}" aria-labelledby="pestana-${z}" tabindex="0" ${activa ? "" : "hidden"}>
+        <p class="zonas__resumen"><strong>${zona.titulo}</strong> · ${desde === hasta ? `parada ${desde}` : `paradas ${desde}–${hasta}`} de ${orden.length}</p>
+        <ol class="escaleta__lista">
+          ${indices.map((i) => (i > 0 ? pintarTramo(i - 1) : "") + filaParada(orden[i], i)).join("")}
+        </ol>
+        ${z < ruta.zonas.length - 1 ? `<button class="zonas__siguiente" type="button" data-zona="${z + 1}">Siguiente: ${ruta.zonas[z + 1].momento} · ${ruta.zonas[z + 1].titulo} <span aria-hidden="true">→</span></button>` : ""}
+      </div>`);
+  });
+
+  caja.innerHTML = `
+    <div class="zonas__pestanas" role="tablist" aria-label="Momentos del día">${pestanas.join("")}</div>
+    ${paneles.join("")}`;
+}
+
+/** Cambia de zona: pestaña, panel y pines del mapa. */
+function cambiarZona(z, { foco = false } = {}) {
+  if (!ruta.zonas || z < 0 || z >= ruta.zonas.length) return;
+  zonaActiva = z;
+  document.querySelectorAll(".zonas__pestana").forEach((b) => {
+    const activa = Number(b.dataset.zona) === z;
+    b.setAttribute("aria-selected", activa);
+    b.tabIndex = activa ? 0 : -1;
+    if (activa && foco) b.focus();
+  });
+  document.querySelectorAll(".zonas__panel").forEach((panel, k) => {
+    panel.hidden = k !== z;
+    if (k === z) panel.scrollTop = 0;
+  });
+  marcarZonaEnMapa();
+}
+
+/** En el mapa, atenúa los pines y pausas que no son de la zona activa. */
+function marcarZonaEnMapa() {
+  if (!ruta.zonas) return;
+  document.querySelectorAll("[data-mapa] .pin").forEach((pin) => {
+    pin.classList.toggle("pin--fuera", zonaDe(Number(pin.dataset.abrir)) !== zonaActiva);
+  });
+  document.querySelectorAll("[data-mapa] .pin-pausa").forEach((marca) => {
+    marca.classList.toggle("pin--fuera", zonaDePausa(marca.dataset.pausa) !== zonaActiva);
+  });
+}
+
+function iniciarZonas() {
+  const caja = $("[data-zonas]");
+  caja.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("[data-zona]");
+    if (boton) {
+      const siguiente = boton.classList.contains("zonas__siguiente");
+      cambiarZona(Number(boton.dataset.zona), { foco: siguiente });
+      // En el móvil, vuelve al principio de la zona nueva
+      if (siguiente && !matchMedia("(min-width: 1024px)").matches) caja.scrollIntoView({ block: "start", behavior: "smooth" });
+      return;
+    }
+    const abrir = evento.target.closest("[data-abrir]");
+    if (abrir) abrirFicha(Number(abrir.dataset.abrir));
+  });
+
+  // Teclado en las pestañas: flechas izquierda/derecha
+  caja.addEventListener("keydown", (evento) => {
+    if (!evento.target.closest(".zonas__pestana")) return;
+    const paso = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
+    if (!paso) return;
+    evento.preventDefault();
+    cambiarZona((zonaActiva + paso + ruta.zonas.length) % ruta.zonas.length, { foco: true });
+  });
+
+  // Deslizar el dedo de lado sobre el panel cambia de zona
+  let toque = null;
+  caja.addEventListener("touchstart", (evento) => {
+    const t = evento.touches[0];
+    toque = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  caja.addEventListener("touchend", (evento) => {
+    if (!toque) return;
+    const t = evento.changedTouches[0];
+    const dx = t.clientX - toque.x;
+    const dy = t.clientY - toque.y;
+    toque = null;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 40) cambiarZona(zonaActiva + (dx < 0 ? 1 : -1));
+  });
+}
+
+/* Tramos entre paradas (solo itinerario fijo) -------------------------------
+   Cada tramo es una lista de pasos (a pie, bus…). Un paso puede terminar en
+   una pausa (desayuno, comida) antes de seguir hacia la parada siguiente.
+   «Cómo llegar ahora» abre Google Maps con el trayecto y, en transporte
+   público, los horarios en directo. */
+const MODOS = {
+  pie: {
+    nombre: "A pie",
+    maps: "walking",
+    icono: '<circle cx="13" cy="4.5" r="2"/><path d="M9.5 21l2.2-6.5 2.8 2.7V21M7 12.5l2.6-3.8 3.8.9 1.8 3.4 2.8 1M11.7 14.5l-1.6-5.4"/>',
+  },
+  bus: {
+    nombre: "Bus EMT",
+    maps: "transit",
+    icono: '<rect x="4.5" y="3" width="15" height="15" rx="3"/><path d="M4.5 11h15M8 18v3M16 18v3"/><circle cx="8.5" cy="14.5" r="0.6"/><circle cx="15.5" cy="14.5" r="0.6"/>',
+  },
+};
+const ICONOS_PAUSA = {
+  Desayuno: '<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2 2 0 0 1 0 4H16M8 3v3M12 3v3"/>',
+  Comida: '<path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>',
+};
+const svgIcono = (trazo) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${trazo}</svg>`;
+
+/** Texto que Google Maps entiende para un lugar o una pausa. */
+const destinoMaps = (sitio) => sitio.maps ?? `${sitio.nombre}, València`;
+
+function enlaceMaps(desde, hasta, modo) {
+  const url = new URL("https://www.google.com/maps/dir/");
+  url.searchParams.set("api", "1");
+  url.searchParams.set("origin", destinoMaps(desde));
+  url.searchParams.set("destination", destinoMaps(hasta));
+  url.searchParams.set("travelmode", MODOS[modo].maps);
+  return url.href;
+}
+
+function pintarTramo(i) {
+  const pasos = ruta.tramos?.[i] ?? [];
+  let desde = lugar(orden[i]);
+  const hasta = lugar(orden[i + 1]);
+  const html = pasos.map((paso) => {
+    const modo = MODOS[paso.modo] ?? MODOS.pie;
+    const pausa = paso.a ? datos.pausas[paso.a] : null;
+    const destino = pausa ?? hasta;
+    // A pie y muy cerca no hace falta mapa
+    const conEnlace = paso.modo !== "pie" || paso.min >= 5;
+    const enlace = conEnlace
+      ? `<a class="tramo__ir" href="${enlaceMaps(desde, destino, paso.modo)}" target="_blank" rel="noopener">
+          ${paso.modo === "pie" ? "Camino" : "Cómo llegar"}<span class="sr-only"> hasta ${destino.nombre} (se abre Google Maps)</span>
+          <span aria-hidden="true">↗</span></a>`
+      : "";
+    desde = destino;
+    // Una sola línea; la nota se despliega al tocarla
+    const nota = [paso.nota, paso.modo === "bus" ? "Línea y próximo bus, en directo en Google Maps." : ""]
+      .filter(Boolean).join(" ");
+    const cabeza = `<span class="tramo__icono">${svgIcono(modo.icono)}</span>
+        <span class="tramo__resumen"><strong>${modo.nombre} · ${paso.min} min</strong></span>`;
+    return `
+      <div class="tramo__paso tramo__paso--${paso.modo}">
+        ${nota
+          ? `<details class="tramo__detalle"><summary>${cabeza}<span class="tramo__mas" aria-hidden="true"></span></summary><p class="tramo__nota">${nota}</p></details>`
+          : `<div class="tramo__detalle">${cabeza}</div>`}
+        ${enlace}
+      </div>
+      ${pausa ? pintarPausa(pausa) : ""}`;
+  }).join("");
+  return `<li class="tramo" aria-label="Cómo llegar a ${hasta.nombre}">${html}</li>`;
+}
+
+/** Pausa compacta: una línea (tipo · nombre) que se despliega con el detalle. */
+function pintarPausa(p) {
+  return `
+    <details class="pausa pausa--${p.tipo.toLowerCase()}">
+      <summary class="pausa__linea">
+        <span class="pausa__icono">${svgIcono(ICONOS_PAUSA[p.tipo] ?? ICONOS_PAUSA.Comida)}</span>
+        <span class="pausa__titulo"><span class="pausa__tipo">${p.tipo}</span> <span class="pausa__nombre">${p.nombre}</span></span>
+        <span class="tramo__mas" aria-hidden="true"></span>
+      </summary>
+      <div class="pausa__cuerpo">
+        <p class="pausa__direccion">${p.direccion}</p>
+        <p class="pausa__texto">${p.texto}</p>
+        ${p.horario ? `<p class="pausa__horario">${p.horario}</p>` : ""}
+        ${p.enlace ? `<a class="boton boton--principal boton--compacto pausa__enlace" href="${p.enlace.url}" target="_blank" rel="noopener">${p.enlace.texto}<span class="sr-only"> en ${p.nombre} (web del restaurante)</span> <span aria-hidden="true">↗</span></a>` : ""}
+      </div>
+    </details>`;
 }
 
 /** Lleva una parada a otra posición, guarda y repinta lista y mapa. */
@@ -188,7 +463,7 @@ let arrastre = null;    // arrastre en curso
 let ignorarClic = false;
 
 lista.addEventListener("pointerdown", (evento) => {
-  if (evento.button !== 0 || arrastre) return;
+  if (ruta?.fija || evento.button !== 0 || arrastre) return;
   const fila = evento.target.closest(".parada");
   if (!fila) return;
   pulsacion = { fila, x: evento.clientX, y: evento.clientY, tipo: evento.pointerType };
@@ -388,6 +663,11 @@ const BARRIOS = [
 const SVG = "http://www.w3.org/2000/svg";
 
 function pintarMapa() {
+  if (ruta.mapa) {
+    pintarMapaImagen();
+    marcarZonaEnMapa();
+    return;
+  }
   const lienzo = $("[data-mapa]");
   const ancho = lienzo.clientWidth;
   if (!ancho) return;
@@ -413,6 +693,8 @@ function pintarMapa() {
   const pxPorMetro = escala / 111320;
 
   // --- Puntos de las paradas (las lejanas se pegan al borde) ---
+  // Las paradas con ilustración llevan su monumento como «pegatina» (más grande)
+  const dibujo = ancho < 600 ? 50 : 66;
   const puntos = orden.map((id) => {
     const l = lugar(id);
     let [x, y] = proyectar([l.lat, l.lng]);
@@ -420,9 +702,16 @@ function pintarMapa() {
       x = Math.min(Math.max(x, margen), ancho - margen);
       y = Math.min(Math.max(y, margen), alto - margen);
     }
-    return { id, x, y, px: x, py: y };
+    const img = imagenLugar(id)?.replace(".webp", "-pin.webp") ?? null;
+    return { id, x, y, px: x, py: y, img, r: img ? dibujo / 2 + 2 : 20 };
   });
-  separarPines(puntos, ancho < 600 ? 40 : 46, ancho, alto, margen * 0.6);
+  // Pausas (desayuno, comida): se separan junto a los pines para no taparlos
+  const pausas = (ruta.tramos ?? []).flat().filter((paso) => paso.a).map((paso) => {
+    const p = datos.pausas[paso.a];
+    const [x, y] = proyectar([p.lat, p.lng]);
+    return { pausa: p, x, y, px: x, py: y, r: 15 };
+  });
+  separarPines([...puntos, ...pausas], ancho, alto, margen * 0.6);
 
   // --- Dibujo SVG ---
   const svg = document.createElementNS(SVG, "svg");
@@ -450,8 +739,11 @@ function pintarMapa() {
   // Mar: la costa se cierra por el este, fuera del lienzo
   const costa = COSTA.map(proyectar);
   const mar = [...costa, [ancho + 400, costa.at(-1)[1]], [ancho + 400, costa[0][1]]];
+  // Playa: un trazo ancho de arena bajo la costa; el mar tapa la mitad
+  anadir("path", { d: linea(costa), class: "mapa__playa", "stroke-width": Math.max(14, 160 * pxPorMetro) });
   anadir("path", { d: `${linea(mar)} Z`, class: "mapa__mar" });
   anadir("path", { d: linea(costa), class: "mapa__costa" });
+  decorarCosta(costa, anadir, svg, ancho, alto);
 
   // Ciutat Vella: zona algo más oscura con borde discontinuo
   anadir("path", { d: `${linea(CIUTAT_VELLA.map(proyectar))} Z`, class: "mapa__centro" });
@@ -461,6 +753,7 @@ function pintarMapa() {
   const anchoTuria = Math.max(16, 150 * pxPorMetro);
   anadir("path", { d: turia, class: "mapa__turia-borde", "stroke-width": anchoTuria + 5 });
   anadir("path", { d: turia, class: "mapa__turia", "stroke-width": anchoTuria });
+  plantarArboles(TURIA.map(proyectar), anchoTuria, anadir, svg, ancho, alto);
 
   // Rótulos de fondo, solo si caen dentro del mapa
   const rotulo = (texto, coordenada, clase) => {
@@ -506,28 +799,220 @@ function pintarMapa() {
     const l = lugar(p.id);
     const pin = document.createElement("button");
     pin.type = "button";
-    pin.className = `pin${visitada(p.id) ? " pin--visitado" : ""}`;
+    pin.className = `pin${p.img ? " pin--dibujo" : ""}${visitada(p.id) ? " pin--visitado" : ""}`;
+    pin.style.setProperty("--dibujo", `${dibujo}px`);
     pin.style.left = `${p.x}px`;
     pin.style.top = `${p.y}px`;
     pin.dataset.abrir = i;
     pin.setAttribute("aria-label", `Parada ${i + 1}: ${l.nombre}${visitada(p.id) ? ", visitada" : ""}`);
-    pin.innerHTML = `<span class="pin__numero" aria-hidden="true">${i + 1}</span>
+    pin.innerHTML = `${p.img ? `<span class="pin__dibujo" aria-hidden="true"><img src="${p.img}" alt="" width="${dibujo}" height="${dibujo}"></span>` : ""}
+      <span class="pin__numero" aria-hidden="true">${i + 1}</span>
       <span class="pin__nombre${p.x > ancho * 0.6 ? " pin__nombre--izquierda" : ""}" aria-hidden="true">${l.nombre}</span>
       ${l.lejos ? `<span class="pin__lejos" aria-hidden="true">a ${l.lejos}</span>` : ""}`;
     lienzo.appendChild(pin);
   });
+
+  // Pausas del itinerario (desayuno, comida): marca pequeña, sin número
+  pausas.forEach(({ pausa: p, x, y }) => {
+    const marca = document.createElement("span");
+    marca.className = "pin-pausa";
+    marca.style.left = `${x}px`;
+    marca.style.top = `${y}px`;
+    marca.title = `${p.tipo}: ${p.nombre}`;
+    marca.dataset.pausa = Object.keys(datos.pausas).find((k) => datos.pausas[k] === p);
+    marca.innerHTML = svgIcono(ICONOS_PAUSA[p.tipo] ?? ICONOS_PAUSA.Comida);
+    lienzo.appendChild(marca);
+  });
+  marcarZonaEnMapa();
+}
+
+/* Mapa ilustrado a mano (imagen) ------------------------------------------
+   Si la ruta tiene "mapa", se usa su ilustración y los pines se colocan en
+   porcentaje sobre la imagen (posiciones medidas a mano en data/rutas.json).
+   En el móvil la imagen es más ancha que la pantalla y se desliza de lado. */
+/**
+ * Escritorio con zonas: el marco tiene la altura del itinerario y el dibujo
+ * lo llena lo más posible. Para cada versión (horizontal y vertical) se
+ * amplía como mucho un 12 % sobre «verlo entero», recortando solo un poco de
+ * los bordes, y nunca deja un pin fuera. Gana la que llena más el marco; el
+ * hueco que quede lo cubre una copia desenfocada del mismo dibujo.
+ */
+function encajarDibujo(w, h) {
+  const versiones = [ruta.mapa]; // en escritorio, siempre la horizontal
+  const margen = 30; // px libres alrededor de cada pin
+  let mejor = null;
+  versiones.forEach((v) => {
+    const entero = Math.min(w / v.ancho, h / v.alto);
+    const lleno = Math.max(w / v.ancho, h / v.alto);
+    const puntos = [...Object.values(v.pines), ...Object.values(v.pausas ?? {})];
+    // De más zoom a menos, la primera escala que deja todos los pines dentro
+    for (let escala = Math.min(lleno, entero * 1.13); escala >= entero - 1e-6; escala -= entero * 0.02) {
+      const dw = v.ancho * escala;
+      const dh = v.alto * escala;
+      const x0 = (w - dw) / 2;
+      const y0 = (h - dh) / 2;
+      const caben = puntos.every(([x, y]) => {
+        const px = x0 + (x / 100) * dw;
+        const py = y0 + (y / 100) * dh;
+        return px >= margen && px <= w - margen && py >= margen && py <= h - margen;
+      });
+      if (!caben) continue;
+      const llenado = (Math.min(dw, w) * Math.min(dh, h)) / (w * h);
+      if (!mejor || llenado > mejor.llenado) mejor = { v, dw, dh, x0, y0, llenado };
+      break;
+    }
+  });
+  if (mejor) return mejor;
+  const v = ruta.mapa;
+  const escala = Math.min(w / v.ancho, h / v.alto);
+  const dw = v.ancho * escala;
+  const dh = v.alto * escala;
+  return { v, dw, dh, x0: (w - dw) / 2, y0: (h - dh) / 2 };
+}
+
+function pintarMapaImagen() {
+  const lienzo = $("[data-mapa]");
+  const rejilla = $(".ruta-cuerpo__rejilla");
+  // La ilustración va grande, a la izquierda del itinerario
+  rejilla.classList.add("ruta-cuerpo__rejilla--mapa-grande");
+  const llena = Boolean(ruta.zonas) && matchMedia("(min-width: 1024px)").matches;
+  rejilla.classList.toggle("ruta-cuerpo__rejilla--llena", llena);
+  lienzo.classList.add("mapa-ruta__lienzo--imagen");
+  lienzo.style.height = "";
+
+  let version;
+  let encaje = null;
+  if (llena) {
+    encaje = encajarDibujo(lienzo.clientWidth, lienzo.clientHeight);
+    version = encaje.v;
+  } else {
+    // En pantallas estrechas, la versión vertical (si existe) cabe entera sin deslizar
+    const vertical = Boolean(ruta.mapa.movil) && lienzo.clientWidth < 600;
+    version = vertical ? ruta.mapa.movil : ruta.mapa;
+  }
+  lienzo.classList.toggle("mapa-ruta__lienzo--vertical", !llena && version === ruta.mapa.movil);
+  const { img, ancho, alto, pines, pausas = {} } = version;
+
+  const marco = document.createElement("div");
+  marco.className = "mapa-imagen";
+  marco.style.aspectRatio = `${ancho} / ${alto}`;
+  if (encaje) {
+    Object.assign(marco.style, {
+      width: `${encaje.dw}px`,
+      height: `${encaje.dh}px`,
+      left: `${encaje.x0}px`,
+      top: `${encaje.y0}px`,
+    });
+  }
+  marco.innerHTML = `<img class="mapa-imagen__dibujo" src="${img}" alt="" width="${ancho}" height="${alto}">`;
+
+  orden.forEach((id, i) => {
+    const [x, y] = pines[id] ?? [50, 50];
+    const l = lugar(id);
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = `pin${visitada(id) ? " pin--visitado" : ""}`;
+    pin.style.left = `${x}%`;
+    pin.style.top = `${y}%`;
+    pin.dataset.abrir = i;
+    pin.setAttribute("aria-label", `Parada ${i + 1}: ${l.nombre}${visitada(id) ? ", visitada" : ""}`);
+    pin.innerHTML = `<span class="pin__numero" aria-hidden="true">${i + 1}</span>
+      <span class="pin__nombre${x > 60 ? " pin__nombre--izquierda" : ""}" aria-hidden="true">${l.nombre}</span>`;
+    marco.appendChild(pin);
+  });
+
+  Object.entries(pausas).forEach(([id, [x, y]]) => {
+    const p = datos.pausas[id];
+    const marca = document.createElement("span");
+    marca.className = "pin-pausa";
+    marca.style.left = `${x}%`;
+    marca.style.top = `${y}%`;
+    marca.title = `${p.tipo}: ${p.nombre}`;
+    marca.dataset.pausa = id;
+    marca.innerHTML = svgIcono(ICONOS_PAUSA[p.tipo] ?? ICONOS_PAUSA.Comida);
+    marco.appendChild(marca);
+  });
+
+  // Relleno del hueco: el mismo dibujo, ampliado y desenfocado, detrás
+  if (encaje) {
+    const fondo = document.createElement("img");
+    fondo.className = "mapa-imagen__fondo";
+    fondo.src = img;
+    fondo.alt = "";
+    lienzo.replaceChildren(fondo, marco);
+  } else {
+    lienzo.replaceChildren(marco);
+  }
 }
 
 lienzoClic();
 function lienzoClic() {
   $("[data-mapa]").addEventListener("click", (evento) => {
     const pin = evento.target.closest("[data-abrir]");
-    if (pin) abrirFicha(Number(pin.dataset.abrir));
+    if (!pin) return;
+    if (ruta.zonas) cambiarZona(zonaDe(Number(pin.dataset.abrir)));
+    abrirFicha(Number(pin.dataset.abrir));
+  });
+}
+
+/* Decoración del mapa ---------------------------------------------------- */
+/** Recorre una polilínea y devuelve puntos cada `paso` px con su dirección. */
+function muestrear(pts, paso) {
+  const salida = [];
+  let resto = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const [x1, y1] = pts[i - 1];
+    const [x2, y2] = pts[i];
+    const largo = Math.hypot(x2 - x1, y2 - y1);
+    if (!largo) continue;
+    const ux = (x2 - x1) / largo;
+    const uy = (y2 - y1) / largo;
+    for (let t = paso - resto; t <= largo; t += paso) {
+      salida.push({ x: x1 + ux * t, y: y1 + uy * t, ux, uy });
+    }
+    resto = (resto + largo) % paso;
+  }
+  return salida;
+}
+
+const dentro = (p, ancho, alto, m = 10) => p.x > -m && p.x < ancho + m && p.y > -m && p.y < alto + m;
+
+/** Arbolitos redondos a los dos lados del Jardín del Turia. */
+function plantarArboles(pts, anchoTuria, anadir, svg, ancho, alto) {
+  const grupo = anadir("g", { class: "mapa__arboles" }, svg);
+  const r = Math.max(3, Math.min(anchoTuria * 0.17, 5.5));
+  muestrear(pts, r * 3.8).forEach((p, i) => {
+    if (!dentro(p, ancho, alto)) return;
+    const lado = i % 2 ? 1 : -1;
+    const desvio = anchoTuria * 0.27 * lado;
+    const cx = p.x - p.uy * desvio;
+    const cy = p.y + p.ux * desvio;
+    anadir("circle", { cx, cy: cy + r * 0.35, r, class: "mapa__arbol-sombra" }, grupo);
+    anadir("circle", { cx, cy, r, class: i % 3 ? "mapa__arbol" : "mapa__arbol mapa__arbol--claro" }, grupo);
+  });
+}
+
+/** Palmeras en el paseo marítimo y olas en el mar. */
+function decorarCosta(costa, anadir, svg, ancho, alto) {
+  const grupo = anadir("g", { class: "mapa__costa-deco" }, svg);
+  muestrear(costa, 46).forEach((p, i) => {
+    if (!dentro(p, ancho, alto, -12)) return;
+    // Palmera: un poco hacia tierra (oeste de la costa)
+    const x = p.x - 16;
+    const y = p.y;
+    const palmera = anadir("g", { class: "mapa__palmera", transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, grupo);
+    anadir("path", { d: "M0 8 Q1 2 0 -4" }, palmera);
+    anadir("path", { d: "M0 -4 Q-6 -7 -9 -3 M0 -4 Q6 -7 9 -3 M0 -4 Q-3 -10 -7 -10 M0 -4 Q3 -10 7 -10" }, palmera);
+    // Ola: hacia el mar, alternando la distancia
+    const ox = p.x + 26 + (i % 2) * 18;
+    if (ox < ancho - 10) {
+      anadir("path", { d: `M${ox - 8} ${y + 10} q4 -4 8 0 t8 0`, class: "mapa__ola" }, grupo);
+    }
   });
 }
 
 /** Aleja los pines que se tocan (relajación simple) y los mantiene dentro. */
-function separarPines(puntos, distancia, ancho, alto, borde) {
+function separarPines(puntos, ancho, alto, borde) {
   for (let vuelta = 0; vuelta < 80; vuelta++) {
     let movido = false;
     for (let i = 0; i < puntos.length; i++) {
@@ -537,6 +1022,7 @@ function separarPines(puntos, distancia, ancho, alto, borde) {
         let vx = b.x - a.x;
         let vy = b.y - a.y;
         let d = Math.hypot(vx, vy);
+        const distancia = a.r + b.r + (a.img || b.img ? 12 : 4);
         if (d >= distancia) continue;
         if (d < 0.01) { vx = 1; vy = 0.5; d = Math.hypot(vx, vy); }
         const empuje = (distancia - d) / 2;
@@ -546,8 +1032,9 @@ function separarPines(puntos, distancia, ancho, alto, borde) {
       }
     }
     puntos.forEach((p) => {
-      p.x = Math.min(Math.max(p.x, borde), ancho - borde);
-      p.y = Math.min(Math.max(p.y, borde), alto - borde);
+      const b = Math.max(borde, p.r + 14);
+      p.x = Math.min(Math.max(p.x, b), ancho - b);
+      p.y = Math.min(Math.max(p.y, b), alto - b);
     });
     if (!movido) break;
   }
@@ -615,6 +1102,7 @@ function iniciarFicha() {
     }
     document.body.classList.remove("sin-scroll");
     const id = orden[actual];
+    if (ruta.zonas) zonaActiva = zonaDe(actual);
     pintarLista();
     pintarMapa();
     $(`.parada[data-id="${id}"] .parada__abrir`)?.focus();
@@ -647,10 +1135,18 @@ function mostrarParada(indice) {
   $("[data-ficha-consejo]").textContent = l.consejo;
 
   const img = imagenLugar(id);
-  $("[data-ficha-imagen]").dataset.color = ruta.color;
-  $("[data-ficha-imagen]").innerHTML = img
-    ? `<img src="${img}" alt="Ilustración de ${l.nombre}" width="640" height="640">`
-    : `<span class="ficha__inicial" aria-hidden="true">${indice + 1}</span>`;
+  const fotos = fotosPortada(id);
+  const caja = $("[data-ficha-imagen]");
+  caja.dataset.color = ruta.color;
+  caja.classList.toggle("ficha__portada", fotos.length > 0);
+  // Con fotos: portada que cambia cada 3 s y el número en una esquina
+  caja.innerHTML = fotos.length
+    ? `${fotos.map((src, k) =>
+        `<img class="ficha__foto${k === 0 ? " es-visible" : ""}" src="${src}" alt="${k === 0 ? `Foto de ${l.nombre}` : ""}" decoding="async">`).join("")}
+       <span class="ficha__inicial ficha__inicial--esquina" aria-hidden="true">${indice + 1}</span>`
+    : img
+      ? `<img src="${img}" alt="Ilustración de ${l.nombre}" width="640" height="640">`
+      : `<span class="ficha__inicial" aria-hidden="true">${indice + 1}</span>`;
 
   $("[data-nota]").value = estado.notas[id] ?? "";
   $("[data-nota-estado]").textContent = "";

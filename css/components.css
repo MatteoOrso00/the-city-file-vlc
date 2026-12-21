@@ -437,11 +437,11 @@
   /* Nota a mano «¡Muéveme!» fuera de la tarjeta, con flecha */
   .portada__tarjeta .portada__pista {
     position: absolute;
-    top: -6px;
-    right: -18px;
+    top: -14px;
+    right: -28px;
     padding: 0.1em 0.5em;
     font-family: var(--fuente-mano);
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 700;
     line-height: 1;
     color: var(--blanco);
@@ -454,10 +454,15 @@
     transition: opacity var(--medio), scale var(--medio) var(--ease);
   }
 
-  .portada__tarjeta.ya-movida .portada__pista {
+  /* Mientras se arrastra, la nota se esconde; al soltar vuelve a aparecer */
+  .portada__tarjeta.esta-cogida .portada__pista {
     opacity: 0;
     scale: 0.6;
     animation: none;
+  }
+
+  .portada__tarjeta.ya-movida:not(.esta-cogida) .portada__pista {
+    animation: entrar 500ms var(--ease) 250ms both, saludar 2.6s ease-in-out 1.5s infinite;
   }
 
 
@@ -726,6 +731,14 @@
 
 .caos.esta-ordenado .caos__nombre-feo { opacity: 0; }
 .caos.esta-ordenado .caos__nombre-bueno { opacity: 1; }
+
+/* Botón Ordenar / Volver al caos: grande, es la interacción de la sección */
+.caos-bloque .caos__boton {
+  min-height: 60px;
+  padding: 0 var(--e-7);
+  font-size: var(--t-l);
+  font-weight: 700;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .caos *,

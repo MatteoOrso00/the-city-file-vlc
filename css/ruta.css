@@ -168,6 +168,7 @@
 
 .ruta-cuerpo__rejilla {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* que el mapa deslizable no ensanche la página */
   gap: var(--e-6);
 }
 
@@ -213,7 +214,6 @@
 .mapa__punto { fill: rgb(23 23 23 / 0.12); }
 
 /* Mar y Turia: tonos suaves derivados para no competir con el naranja */
-.mapa__mar   { fill: #cfe6e4; }
 .mapa__costa { fill: none; stroke: var(--negro); stroke-width: 2.5; stroke-linejoin: round; }
 
 .mapa__turia-borde,
@@ -225,6 +225,16 @@
 
 .mapa__turia-borde { stroke: var(--negro); }
 .mapa__turia       { stroke: #cfe3b0; }
+
+/* Decoración: árboles del Turia, playa, palmeras y olas */
+.mapa__arbol        { fill: #8fbf5a; stroke: #2f4a17; stroke-width: 1.1; }
+.mapa__arbol--claro { fill: #a9d070; }
+.mapa__arbol-sombra { fill: rgb(23 23 23 / 0.18); }
+.mapa__playa  { fill: none; stroke: #f6dfa6; stroke-linejoin: round; stroke-linecap: round; }
+.mapa__palmera path { fill: none; stroke: #4e6a2c; stroke-width: 2; stroke-linecap: round; }
+.mapa__palmera path:first-child { stroke: #8a5a2b; stroke-width: 2.2; }
+.mapa__ola    { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; opacity: 0.9; }
+.mapa__mar    { fill: #bfe3e0; }
 
 .mapa__rotulo {
   font-family: var(--fuente-mano);
@@ -356,6 +366,57 @@
 .pin:focus-visible .pin__numero {
   outline: 3px solid var(--naranja);
   outline-offset: 3px;
+}
+
+/* Pin con monumento: la ilustración es la «pegatina» y el número va en la esquina */
+.pin--dibujo {
+  width: var(--dibujo, 66px);
+  height: var(--dibujo, 66px);
+}
+
+.pin__dibujo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2.5px solid var(--negro);
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: 0 4px 0 0 var(--negro);
+  overflow: hidden;
+  transition: transform var(--rapido) var(--ease);
+}
+
+.pin__dibujo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.15;
+}
+
+.pin--dibujo .pin__numero {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 28px;
+  height: 28px;
+  border-width: 2px;
+  font-size: 13px;
+  box-shadow: 0 2px 0 0 var(--negro);
+}
+
+.pin--dibujo.pin--visitado .pin__dibujo {
+  border-color: var(--negro);
+  outline: 3px solid var(--amarillo);
+}
+
+.pin--dibujo:hover .pin__dibujo,
+.pin--dibujo:focus-visible .pin__dibujo {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.pin--dibujo:hover .pin__numero,
+.pin--dibujo:focus-visible .pin__numero {
+  transform: none;
 }
 
 /* --- Escaleta (lista de paradas) --- */
@@ -975,4 +1036,671 @@
 .mapa__rotulo--barrio {
   font-size: 18px;
   fill: rgb(23 23 23 / 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Itinerario fijo: tramos entre paradas y pausas (desayuno, comida)
+   Compactos: una línea por paso; la nota y el detalle se despliegan.
+   -------------------------------------------------------------------------- */
+.tramo {
+  display: grid;
+  gap: 2px;
+  margin-left: calc(36px + var(--e-3));
+}
+
+.tramo__paso {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 36px;
+}
+
+.tramo__detalle {
+  flex: 1;
+  min-width: 0;
+}
+
+.tramo__detalle > summary,
+div.tramo__detalle {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  list-style: none;
+  font-size: var(--t-s);
+}
+
+.tramo__detalle > summary {
+  cursor: pointer;
+  border-radius: var(--r-s);
+}
+
+.tramo__detalle > summary::-webkit-details-marker,
+.pausa > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tramo__detalle > summary:focus-visible,
+.pausa > summary:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.tramo__icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--negro);
+  border-radius: 50%;
+  background: var(--blanco);
+}
+
+.tramo__icono svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tramo__paso--bus .tramo__icono {
+  background: var(--amarillo);
+}
+
+.tramo__resumen strong {
+  font-weight: 700;
+}
+
+/* Flechita que indica que se puede desplegar */
+.tramo__mas {
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  border-right: 2px solid var(--texto-suave);
+  border-bottom: 2px solid var(--texto-suave);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--rapido) var(--ease);
+}
+
+details[open] > summary .tramo__mas {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.tramo__nota {
+  margin: var(--e-1) 0 var(--e-2) calc(28px + var(--e-2));
+  font-size: var(--t-xs);
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+.tramo__ir {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 var(--e-3);
+  border: 2px solid var(--negro);
+  border-radius: var(--r-pastilla);
+  background: var(--blanco);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--rapido), transform var(--rapido) var(--ease);
+}
+
+.tramo__ir:hover {
+  background: var(--amarillo);
+  transform: translateY(-1px);
+}
+
+.tramo__ir:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+/* Pausa: una línea con icono que se despliega (no lleva número) */
+.pausa {
+  margin: 2px 0;
+  border: 2px dashed rgb(23 23 23 / 0.3);
+  border-radius: var(--r-m);
+  background: var(--crema);
+}
+
+.pausa--comida {
+  background: #fff1e0;
+}
+
+.pausa__linea {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-2) var(--e-3);
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--r-m);
+}
+
+.pausa__icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--naranja);
+}
+
+.pausa__icono svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pausa__titulo {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-s);
+}
+
+.pausa__tipo {
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--naranja-texto);
+}
+
+.pausa__nombre {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+}
+
+.pausa__cuerpo {
+  display: grid;
+  gap: var(--e-1);
+  padding: 0 var(--e-3) var(--e-3) calc(30px + var(--e-2) + var(--e-3));
+}
+
+.pausa__direccion,
+.pausa__horario {
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
+}
+
+.pausa__texto {
+  font-size: var(--t-s);
+  line-height: 1.45;
+}
+
+.pausa__enlace {
+  justify-self: start;
+  margin-top: var(--e-1);
+}
+
+/* --------------------------------------------------------------------------
+   Zonas: pestañas por momento del día y un panel por zona
+   -------------------------------------------------------------------------- */
+.zonas__pestanas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--e-1);
+  padding: var(--e-1);
+  border: 2px solid var(--negro);
+  border-radius: var(--r-m);
+  background: var(--blanco);
+}
+
+.zonas__pestana {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--e-2) 4px;
+  border: 0;
+  border-radius: calc(var(--r-m) - 4px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--rapido);
+}
+
+.zonas__pestana:hover {
+  background: var(--crema);
+}
+
+.zonas__pestana[aria-selected="true"] {
+  background: var(--amarillo);
+}
+
+.zonas__pestana:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.zonas__icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--negro);
+  border-radius: 50%;
+  background: var(--blanco);
+}
+
+.zonas__icono svg {
+  width: 17px;
+  height: 17px;
+}
+
+.zonas__texto {
+  display: grid;
+  min-width: 0;
+}
+
+.zonas__momento {
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-s);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* El subtítulo de la zona se lee dentro del panel, no en la pestaña */
+.zonas__titulo {
+  display: none;
+}
+
+.zonas__panel {
+  padding-top: var(--e-3);
+}
+
+.zonas__panel:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+  border-radius: var(--r-s);
+}
+
+.zonas__resumen {
+  margin-bottom: var(--e-2);
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
+}
+
+.zonas__resumen strong {
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-s);
+  font-weight: 800;
+  color: var(--negro);
+}
+
+/* Dentro de las zonas todo más apretado: menos blanco, más paradas a la vista */
+.zonas__panel .escaleta__lista {
+  gap: 2px;
+}
+
+.zonas__panel .parada {
+  gap: var(--e-2);
+}
+
+.zonas__panel .parada__abrir {
+  gap: var(--e-2);
+  padding: 6px var(--e-2) 6px 6px;
+}
+
+.zonas__panel .parada__imagen {
+  width: 44px;
+  height: 44px;
+}
+
+.zonas__panel .parada__inicial {
+  font-size: var(--t-l);
+}
+
+.zonas__panel .parada__nombre {
+  font-size: var(--t-s);
+}
+
+.zonas__panel .tramo {
+  gap: 0;
+  margin-left: calc(36px + var(--e-2));
+}
+
+.zonas__panel .tramo__paso {
+  min-height: 30px;
+}
+
+.zonas__panel .tramo__icono {
+  width: 24px;
+  height: 24px;
+  border-width: 1.5px;
+}
+
+.zonas__panel .tramo__icono svg {
+  width: 14px;
+  height: 14px;
+}
+
+.zonas__panel .tramo__detalle > summary,
+.zonas__panel div.tramo__detalle {
+  font-size: var(--t-xs);
+}
+
+.zonas__panel .tramo__ir {
+  min-height: 26px;
+  padding: 0 var(--e-2);
+  font-size: 12px;
+}
+
+.zonas__panel .pausa__linea {
+  padding: 4px var(--e-2);
+}
+
+.zonas__panel .pausa__icono {
+  width: 26px;
+  height: 26px;
+}
+
+.zonas__siguiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  width: 100%;
+  min-height: 40px;
+  margin-top: var(--e-3);
+  border: 2px dashed var(--negro);
+  border-radius: var(--r-m);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zonas__siguiente:hover {
+  background: var(--amarillo);
+}
+
+/* Móvil y tablet: las pestañas se quedan pegadas bajo el header */
+@media (max-width: 1023px) {
+  .zonas__pestanas {
+    position: sticky;
+    top: calc(var(--alto-header) - var(--e-2));
+    z-index: 5;
+    box-shadow: 0 6px 16px rgb(var(--sombra-color) / 0.12);
+  }
+}
+
+/* Escritorio: el itinerario es un panel con scroll propio, a la altura del
+   mapa; la página ya no se alarga y el mapa no se pierde. */
+@media (min-width: 1024px) {
+  .escaleta--zonas {
+    position: sticky;
+    top: calc(var(--alto-header) + var(--e-4));
+  }
+
+  .escaleta--zonas .zonas__panel {
+    max-height: calc(100svh - var(--alto-header) - 320px);
+    min-height: 260px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: var(--e-2);
+    scrollbar-width: thin;
+  }
+
+  /* «¿Terminaste?» en una sola línea compacta */
+  .escaleta--zonas .escaleta__final {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-3);
+    margin-top: var(--e-3);
+    padding: var(--e-3) var(--e-4);
+    border-radius: var(--r-m);
+    font-size: var(--t-xs);
+  }
+
+  .escaleta--zonas .escaleta__final .boton {
+    min-height: 40px;
+    padding: 0 var(--e-4);
+    font-size: var(--t-s);
+  }
+}
+
+/* Pines y pausas fuera de la zona elegida: atenuados en el mapa */
+.pin.pin--fuera,
+.pin-pausa.pin--fuera {
+  opacity: 0.35;
+  filter: grayscale(0.6);
+  transition: opacity var(--rapido), filter var(--rapido);
+}
+
+.pin.pin--fuera:hover,
+.pin.pin--fuera:focus-visible {
+  opacity: 1;
+  filter: none;
+}
+
+/* Marca de pausa en el mapa */
+.pin-pausa {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--negro);
+  border-radius: 50%;
+  background: var(--amarillo);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.pin-pausa svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   Mapa ilustrado (imagen): pines en % encima del dibujo
+   En pantallas estrechas el dibujo mantiene un ancho mínimo y se desliza.
+   -------------------------------------------------------------------------- */
+.mapa-ruta__lienzo--imagen {
+  min-height: 0;
+  background: #ffb21e;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.mapa-imagen {
+  position: relative;
+  width: 100%;
+  min-width: 620px;
+}
+
+.mapa-imagen__dibujo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.mapa-imagen .pin {
+  z-index: 2;
+}
+
+.mapa-imagen .pin-pausa {
+  z-index: 1;
+}
+
+/* Ruta con ilustración: mapa a la izquierda con más espacio, itinerario a la derecha */
+@media (min-width: 1024px) {
+  .ruta-cuerpo__rejilla--mapa-grande {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: var(--e-6);
+  }
+
+  /* Pines un poco más grandes sobre el dibujo grande */
+  .mapa-imagen .pin,
+  .mapa-imagen .pin__numero {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mapa-imagen .pin__numero {
+    font-size: 18px;
+    border-width: 3px;
+  }
+
+  .mapa-imagen .pin-pausa {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* En el móvil, algo más ancha para que los monumentos se vean bien */
+@media (max-width: 1023px) {
+  .mapa-imagen {
+    min-width: 700px;
+  }
+}
+
+/* Versión vertical del mapa (móvil): cabe entera, sin deslizar */
+.mapa-ruta__lienzo--vertical {
+  overflow: hidden;
+}
+
+.mapa-ruta__lienzo--vertical .mapa-imagen {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Escritorio, ruta con zonas e ilustración: mapa e itinerario a la misma
+   altura (la de la pantalla), los dos fijos al hacer scroll. El mapa llega
+   a ras del «¿Terminaste?» y el dibujo rellena el marco (ruta.js elige la
+   versión horizontal o vertical y recorta solo los bordes decorativos).
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .ruta-cuerpo__rejilla--llena {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 410px);
+    align-items: stretch;
+  }
+
+  /* El mapa marca la altura de la fila (4:3, algo más alto que el dibujo);
+     el itinerario se estira hasta ahí y su panel hace scroll. */
+  .ruta-cuerpo__rejilla--llena .mapa-ruta__lienzo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .ruta-cuerpo__rejilla--llena .escaleta--zonas {
+    display: flex;
+    flex-direction: column;
+    contain: size;
+    /* + 8px: la sombra dura del marco del mapa */
+    margin-bottom: -8px;
+  }
+
+  .ruta-cuerpo__rejilla--llena .escaleta__ayuda {
+    display: none;
+  }
+
+  .ruta-cuerpo__rejilla--llena .escaleta__cabecera {
+    margin-bottom: var(--e-3);
+  }
+
+  .ruta-cuerpo__rejilla--llena .escaleta--zonas .zonas {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .ruta-cuerpo__rejilla--llena .escaleta--zonas .zonas__panel {
+    flex: 1;
+    max-height: none;
+    min-height: 0;
+  }
+
+  .ruta-cuerpo__rejilla--llena .mapa-imagen {
+    position: absolute;
+    min-width: 0;
+  }
+
+  .mapa-imagen__fondo {
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: cover;
+    filter: blur(22px) saturate(1.1);
+    pointer-events: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ficha con portada: hasta 3 fotos del sitio que se van fundiendo cada 3 s
+   (en lugar del fondo de color con el número)
+   -------------------------------------------------------------------------- */
+.ficha__portada {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  background: var(--negro);
+}
+
+.ficha__portada .ficha__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.06;
+  transition: opacity 900ms var(--ease), scale 3.8s linear;
+}
+
+.ficha__portada .ficha__foto.es-visible {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Sombra abajo para que el corte con el cuerpo de la ficha sea suave */
+.ficha__portada::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.35));
+  pointer-events: none;
+}
+
+.ficha__inicial--esquina {
+  position: absolute;
+  bottom: var(--e-4);
+  left: var(--e-5);
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  font-size: 30px;
+  box-shadow: 0 4px 0 -1px var(--negro);
+}
+
+@media (min-width: 768px) {
+  .ficha__portada {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha__portada .ficha__foto {
+    transition: none;
+    scale: 1;
+  }
 }

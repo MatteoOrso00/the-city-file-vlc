@@ -59,13 +59,21 @@
   /* --- Layout --- */
   --ancho-max: 1200px;
   --margen: clamp(1.25rem, 0.8rem + 2.5vw, 3rem);
-  --alto-pildora: 56px;
-  --alto-header: 80px;   /* píldora + margen superior: espacio que reserva el contenido */
+  --alto-pildora: 64px;
+  --alto-header: 88px;   /* píldora + margen superior: espacio que reserva el contenido */
 
   /* --- Movimiento --- */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --rapido: 180ms;
   --medio: 420ms;
+}
+
+/* Escritorio: header más grande y presente */
+@media (min-width: 1024px) {
+  :root {
+    --alto-pildora: 76px;
+    --alto-header: 100px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
