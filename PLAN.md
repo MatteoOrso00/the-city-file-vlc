@@ -424,3 +424,7 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 
 ## Privacidad
 - `privacidad.html` + `css/privacidad.css`: qué se guarda en el navegador, cómo borrarlo y servicios externos (Google Fonts, Google Maps, webs de reservas, alojamiento). Comprobado contra `js/recuerdos.js`, `js/ruta.js` y `js/libro.js`. `?v=75`.
+
+## Corrección de la portada en móvil
+- Problema encontrado por el alumno: al mover la tarjeta de la portada y estrechar la ventana, el texto quedaba girado y fuera de la pantalla. La animación se reiniciaba en tamaño móvil. Arreglo en `iniciarTarjetaPortada` (`js/main.js`) y `css/components.css`. `?v=77`.
+- Segundo fallo encontrado al revisarlo: las fotos giradas del bloque «caos» ensanchaban la página 25 px en el móvil → `overflow-x: clip` en el bloque amarillo.

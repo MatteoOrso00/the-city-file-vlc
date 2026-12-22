@@ -188,6 +188,10 @@ function iniciarTarjetaPortada() {
     if (!grande.matches) {
       cancelAnimationFrame(bucle);
       bucle = null;
+      cogida = null;            // si se estaba arrastrando, el gesto termina aquí
+      volviendo = false;
+      reposo = 0;
+      tarjeta.classList.remove("esta-cogida");
       x = y = vx = vy = giro = inclX = inclY = metaX = metaY = 0;
       escala = 1;
       tarjeta.style.transform = "";
@@ -217,10 +221,15 @@ function iniciarTarjetaPortada() {
   }
 
   function arrancar() {
-    if (!bucle) bucle = requestAnimationFrame(paso);
+    // En móvil la tarjeta no se mueve: nunca se arranca la animación
+    if (!bucle && grande.matches) bucle = requestAnimationFrame(paso);
   }
 
   function paso() {
+    if (!grande.matches) {
+      actualizarEstado();
+      return;
+    }
     const l = limites();
 
     if (cogida) {

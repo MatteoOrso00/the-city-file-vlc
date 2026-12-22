@@ -472,6 +472,14 @@
 
 }
 
+/* En móvil el texto siempre está en su sitio, aunque se haya movido la tarjeta
+   antes de estrechar la ventana (el estilo en línea lo pone main.js) */
+@media (max-width: 767.98px) {
+  .portada__tarjeta {
+    transform: none !important;
+  }
+}
+
 .portada__titulo {
   max-width: 12ch;
   margin-block: var(--e-4) var(--e-5);
@@ -1363,6 +1371,12 @@
     margin: var(--e-3);
     border-radius: 40px;
   }
+}
+
+/* Las fotos del «caos» van giradas y pueden sobresalir: que no ensanchen la página */
+.bloque--amarillo {
+  overflow-x: hidden;           /* navegadores sin «clip» */
+  overflow-x: clip;
 }
 
 /* Sobre amarillo, el texto del problema va en negro para contrastar */
