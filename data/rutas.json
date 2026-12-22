@@ -343,9 +343,14 @@
       "lng": -0.4037,
       "img": "jardin-turia",
       "texto": "El inicio del Jardín del Turia: un lago con barcas, colinas y pinos junto al Bioparc.",
-      "consejo": "Alquila aquí una bici y sigue el antiguo cauce hasta el mar.",
+      "consejo": "Da una vuelta al lago antes de desayunar: por la mañana temprano está casi vacío.",
       "tiempo": "30 min",
-      "entrada": "Gratis"
+      "entrada": "Gratis",
+      "fotos": [
+        "img/lugares/parque-cabecera-1.webp",
+        "img/lugares/parque-cabecera-2.webp",
+        "img/lugares/parque-cabecera-3.webp"
+      ]
     },
     "puente-flores": {
       "nombre": "Puente de las Flores",
@@ -356,7 +361,12 @@
       "texto": "Un puente sobre el antiguo río cubierto de macetas con flores que cambian según la estación.",
       "consejo": "Párate en medio: hay una foto con las flores en primer plano y el jardín al fondo.",
       "tiempo": "10 min",
-      "entrada": "Gratis"
+      "entrada": "Gratis",
+      "fotos": [
+        "img/lugares/puente-flores-1.webp",
+        "img/lugares/puente-flores-2.webp",
+        "img/lugares/puente-flores-3.webp"
+      ]
     },
     "parque-gulliver": {
       "nombre": "Parque Gulliver",
@@ -381,8 +391,12 @@
       "lng": -0.326,
       "img": null,
       "texto": "El antiguo puerto renovado para la Copa América, con paseos frente a los barcos y el edificio Veles e Vents.",
-      "consejo": "Haz una pausa con un café frente a los veleros antes de ir a la playa.",
-      "tiempo": "45 min"
+      "consejo": "Deja la bici bien atada y pasea por los muelles frente a los veleros.",
+      "tiempo": "45 min",
+      "fotos": [
+        "img/lugares/la-marina-1.webp",
+        "img/lugares/la-marina-2.webp"
+      ]
     },
     "malvarrosa": {
       "nombre": "Playa de la Malvarrosa",
@@ -473,6 +487,27 @@
         "img/lugares/museo-fallero-1.webp",
         "img/lugares/museo-fallero-2.webp",
         "img/lugares/museo-fallero-3.webp"
+      ]
+    },
+    "valencia-bikes": {
+      "nombre": "Valencia Bikes",
+      "barrio": "Jardín del Turia",
+      "lat": 39.4786,
+      "lng": -0.3915,
+      "img": null,
+      "texto": "Alquiler de bicis junto al antiguo cauce del Turia: bicis de paseo y eléctricas, con candado incluido.",
+      "consejo": "Resérvala online la víspera. La bici se devuelve aquí: si acabas en la playa, mejor el alquiler de 24 h.",
+      "tiempo": "15 min",
+      "entrada": "desde 10 €",
+      "maps": "Valencia Bikes, Paseo de la Pechina 32, València",
+      "enlace": {
+        "texto": "Reservar bici",
+        "url": "https://www.valenciabikes.com/"
+      },
+      "fotos": [
+        "img/lugares/valencia-bikes-1.webp",
+        "img/lugares/valencia-bikes-2.webp",
+        "img/lugares/valencia-bikes-3.webp"
       ]
     }
   },
@@ -1023,16 +1058,146 @@
       "numero": "05",
       "categoria": "Playas",
       "titulo": "Del Turia al mar",
-      "intro": "El antiguo río en bici hasta la Malvarrosa.",
+      "intro": "En bici por todo el Jardín del Turia, del Parque de Cabecera al puerto, comida en el Cabanyal y aperitivo frente a la Malvarrosa.",
       "duracion": "1 día",
       "color": "naranja",
       "paradas": [
+        "valencia-bikes",
         "parque-cabecera",
         "puente-flores",
         "parque-gulliver",
         "la-marina",
         "malvarrosa"
-      ]
+      ],
+      "fija": true,
+      "zonas": [
+        {
+          "momento": "Temprano",
+          "titulo": "Bici y Cabecera",
+          "icono": "temprano",
+          "paradas": 2
+        },
+        {
+          "momento": "Mañana",
+          "titulo": "Turia río abajo",
+          "icono": "manana",
+          "paradas": 2
+        },
+        {
+          "momento": "Mediodía",
+          "titulo": "Puerto y Cabanyal",
+          "icono": "mediodia",
+          "paradas": 1
+        },
+        {
+          "momento": "Atardecer",
+          "titulo": "Playa de la Malvarrosa",
+          "icono": "atardecer",
+          "paradas": 1
+        }
+      ],
+      "tramos": [
+        [
+          {
+            "modo": "bici",
+            "min": 10,
+            "nota": "Baja al cauce y pedalea río arriba por el carril bici hasta el Bioparc."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 3,
+            "a": "deleita",
+            "nota": "Deja la bici atada y desayuna antes de empezar a bajar."
+          },
+          {
+            "modo": "bici",
+            "min": 25,
+            "nota": "Ahora todo el Jardín del Turia río abajo, siempre por el carril bici asfaltado."
+          }
+        ],
+        [
+          {
+            "modo": "bici",
+            "min": 8,
+            "nota": "Sigue por el cauce hasta el Gulliver gigante."
+          }
+        ],
+        [
+          {
+            "modo": "bici",
+            "min": 20,
+            "nota": "Pasa junto a la Ciudad de las Ciencias y sigue el carril bici de la Avenida de Francia hasta el puerto."
+          }
+        ],
+        [
+          {
+            "modo": "bici",
+            "min": 8,
+            "a": "mercabanal",
+            "nota": "Del puerto al Cabanyal: es la hora de comer."
+          },
+          {
+            "modo": "bici",
+            "min": 8,
+            "nota": "Sube por el paseo marítimo hasta la Malvarrosa."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 3,
+            "a": "el-trompo",
+            "nota": "Para cerrar el día, aperitivo frente al mar."
+          }
+        ]
+      ],
+      "mapa": {
+        "img": "img/mapas/turia-mar.webp",
+        "ancho": 1536,
+        "alto": 1024,
+        "pines": {
+          "valencia-bikes": [
+            28.5,
+            27
+          ],
+          "parque-cabecera": [
+            18,
+            49
+          ],
+          "puente-flores": [
+            43,
+            41
+          ],
+          "parque-gulliver": [
+            47,
+            59
+          ],
+          "la-marina": [
+            78.5,
+            69
+          ],
+          "malvarrosa": [
+            85,
+            42
+          ]
+        },
+        "pausas": {
+          "deleita": [
+            17,
+            22
+          ],
+          "mercabanal": [
+            72,
+            53
+          ],
+          "el-trompo": [
+            79,
+            22
+          ]
+        }
+      }
     },
     {
       "id": "noche",
@@ -1113,6 +1278,46 @@
         "texto": "Reservar mesa",
         "url": "https://restaurantecontrapuntolesarts.com/reservas/"
       }
+    },
+    "deleita": {
+      "tipo": "Desayuno",
+      "nombre": "Deleita Cafetería",
+      "direccion": "Junto al Parque de Cabecera",
+      "lat": 39.4768,
+      "lng": -0.408,
+      "maps": "Deleita Cafetería, València",
+      "texto": "Desayuno al lado del lago antes de empezar a bajar por el Turia.",
+      "enlace": null
+    },
+    "mercabanal": {
+      "tipo": "Comida",
+      "nombre": "Mercabanyal",
+      "direccion": "Cabanyal, cerca de la playa",
+      "lat": 39.4721,
+      "lng": -0.3257,
+      "maps": "Mercabanyal, València",
+      "texto": "Comida en el Cabanyal, el antiguo barrio de pescadores, a un paso del mar.",
+      "enlace": null,
+      "fotos": [
+        "img/lugares/mercabanyal-1.webp",
+        "img/lugares/mercabanyal-2.webp",
+        "img/lugares/mercabanyal-3.webp"
+      ]
+    },
+    "el-trompo": {
+      "tipo": "Aperitivo",
+      "nombre": "El Trompo",
+      "direccion": "Paseo marítimo de la Malvarrosa",
+      "lat": 39.4783,
+      "lng": -0.3243,
+      "maps": "El Trompo Restaurante Paella House, València",
+      "texto": "Aperitivo frente al mar para cerrar el día.",
+      "enlace": null,
+      "fotos": [
+        "img/lugares/el-trompo-1.webp",
+        "img/lugares/el-trompo-2.webp",
+        "img/lugares/el-trompo-3.webp"
+      ]
     }
   }
 }

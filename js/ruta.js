@@ -268,6 +268,7 @@ function pintarZonas() {
         <p class="zonas__resumen"><strong>${zona.titulo}</strong> · ${desde === hasta ? `parada ${desde}` : `paradas ${desde}–${hasta}`} de ${orden.length}</p>
         <ol class="escaleta__lista">
           ${indices.map((i) => (i > 0 ? pintarTramo(i - 1) : "") + filaParada(orden[i], i)).join("")}
+          ${z === ruta.zonas.length - 1 && ruta.tramos?.[orden.length - 1] ? pintarTramo(orden.length - 1) : ""}
         </ol>
         ${z < ruta.zonas.length - 1 ? `<button class="zonas__siguiente" type="button" data-zona="${z + 1}">Siguiente: ${ruta.zonas[z + 1].momento} · ${ruta.zonas[z + 1].titulo} <span aria-hidden="true">→</span></button>` : ""}
       </div>`);
@@ -357,6 +358,11 @@ const MODOS = {
     maps: "walking",
     icono: '<circle cx="13" cy="4.5" r="2"/><path d="M9.5 21l2.2-6.5 2.8 2.7V21M7 12.5l2.6-3.8 3.8.9 1.8 3.4 2.8 1M11.7 14.5l-1.6-5.4"/>',
   },
+  bici: {
+    nombre: "En bici",
+    maps: "bicycling",
+    icono: '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6.5l3 7.5M9 9l3.5 7.5 3-7.5M8 6h3"/>',
+  },
   bus: {
     nombre: "Bus EMT",
     maps: "transit",
@@ -366,6 +372,8 @@ const MODOS = {
 const ICONOS_PAUSA = {
   Desayuno: '<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2 2 0 0 1 0 4H16M8 3v3M12 3v3"/>',
   Comida: '<path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>',
+  // Copa de vermut
+  Aperitivo: '<path d="M5 4h14l-7 8zM12 12v8M8 20.5h8M15.5 6.5l3-3.5"/>',
 };
 const svgIcono = (trazo) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${trazo}</svg>`;
@@ -385,11 +393,12 @@ function enlaceMaps(desde, hasta, modo) {
 function pintarTramo(i) {
   const pasos = ruta.tramos?.[i] ?? [];
   let desde = lugar(orden[i]);
-  const hasta = lugar(orden[i + 1]);
+  // Tras la última parada puede venir un tramo final (p. ej. el aperitivo)
+  const hasta = orden[i + 1] ? lugar(orden[i + 1]) : null;
   const html = pasos.map((paso) => {
     const modo = MODOS[paso.modo] ?? MODOS.pie;
     const pausa = paso.a ? datos.pausas[paso.a] : null;
-    const destino = pausa ?? hasta;
+    const destino = pausa ?? hasta ?? desde;
     // A pie y muy cerca no hace falta mapa
     const conEnlace = paso.modo !== "pie" || paso.min >= 5;
     const enlace = conEnlace
@@ -412,7 +421,8 @@ function pintarTramo(i) {
       </div>
       ${pausa ? pintarPausa(pausa) : ""}`;
   }).join("");
-  return `<li class="tramo" aria-label="Cómo llegar a ${hasta.nombre}">${html}</li>`;
+  const etiqueta = hasta ? `Cómo llegar a ${hasta.nombre}` : "Para terminar el día";
+  return `<li class="tramo" aria-label="${etiqueta}">${html}</li>`;
 }
 
 /** Pausa compacta: una línea (tipo · nombre) que se despliega con el detalle. */

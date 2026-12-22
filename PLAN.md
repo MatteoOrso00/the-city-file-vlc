@@ -388,3 +388,14 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - Fotos Parque Gulliver (parque-gulliver-1..3) enviadas por Matteo; sirven también para la ruta 5. `?v=47`.
 - Fotos Museo Fallero 2 y 3 (sala de ninots, ninot de flores) enviadas por Matteo. `?v=48`.
 - Mapa ilustrado ruta 4 (`img/mapas/arte-ciencia.webp`, ChatGPT) con pines medidos. Falta la versión vertical (móvil). `?v=49`.
+
+## Sesión 6 (2026-12-22) — Ruta 5 «Del Turia al mar» en bici
+- Itinerario (dictado por Matteo): Valencia Bikes (Paseo de la Pechina 32, alquiler) → Parque de Cabecera → (desayuno en Deleita Cafetería) → Puente de las Flores → Parque Gulliver → La Marina → (comida en Mercabanal, Cabanyal) → Playa de la Malvarrosa → (aperitivo en El Trompo). Zonas: Temprano / Mañana / Mediodía / Atardecer. Malvarrosa sale de la ruta (se cruza en bici).
+- Nuevos en `data/rutas.json`: lugares `valencia-bikes` (desde 10 €, «Reservar bici») ; pausas `deleita`, `mercabanal`, `el-trompo`.
+- `js/ruta.js`: modo `bici` en los tramos (Google Maps `bicycling`), icono de pausa `Aperitivo` y tramo final tras la última parada (`tramos[n-1]`), para el aperitivo. `?v=50`.
+- Pendiente: confirmar direcciones de Deleita, Mercabanal y El Trompo (no salen en la web) y la web de reservas de Valencia Bikes; fotos; mapa ilustrado.
+- Matteo confirma: alquiler de 24 h en Valencia Bikes (la bici se devuelve en Paseo de la Pechina al día siguiente). Pausas con datos de Google Maps enviados por Matteo: Deleita Cafetería, Mercabanyal (nombre corregido), El Trompo Restaurante Paella House (está en el paseo de la Malvarrosa, no en la Patacona: pendiente decidir la última parada).
+- Matteo decide terminar en la Playa de la Malvarrosa (El Trompo está allí); se quita `playa-patacona`. `?v=51`.
+- Fotos ruta 5 enviadas por Matteo (Google Maps / web): valencia-bikes, parque-cabecera, puente-flores, mercabanyal, el-trompo (3 cada una, `img/lugares/`). Faltan La Marina y Deleita. Comprobar derechos antes de publicar. `?v=52`.
+- Mapa ilustrado ruta 5 (`img/mapas/turia-mar.webp`, ChatGPT) con pines medidos. Falta la versión vertical (móvil). `?v=53`.
+- Fotos La Marina (2; se descarta una tercera porque era un render). Falta solo Deleita. `?v=55`.
