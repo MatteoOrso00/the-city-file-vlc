@@ -399,3 +399,14 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - Fotos ruta 5 enviadas por Matteo (Google Maps / web): valencia-bikes, parque-cabecera, puente-flores, mercabanyal, el-trompo (3 cada una, `img/lugares/`). Faltan La Marina y Deleita. Comprobar derechos antes de publicar. `?v=52`.
 - Mapa ilustrado ruta 5 (`img/mapas/turia-mar.webp`, ChatGPT) con pines medidos. Falta la versión vertical (móvil). `?v=53`.
 - Fotos La Marina (2; se descarta una tercera porque era un render). Falta solo Deleita. `?v=55`.
+- Ruta 6 «Valencia de noche» rehecha según Matteo: Horchatería Daniel (Mercado de Colón) → Plaza del Ayuntamiento → Atenea Sky Bar → Vermúdez → Apotheke → Mya (fin de semana), con Marina Beach Club como alternativa. Zonas: Tarde / Atardecer / Cena / Noche. Nuevos en `js/ruta.js`: modo `taxi`, icono de zona `noche`, pausa `Alternativa`. Portada: cinta y tarjeta actualizadas. Enlaces de reserva comprobados (también valenciabikes.com). Faltan fotos, mapa y confirmar ubicación exacta de los pines. `?v=56`.
+- Apotheke: botón «Reservar» (apothekevlc.com, enviado por Matteo). Atenea Sky: entrada 8 € (dato de Matteo). `?v=57`.
+- Fotos ruta 6 (18, enviadas por Matteo; comprobar derechos). `?v=58`.
+- Consejo por ruta (`rutas[].consejos`) para lugares compartidos: Malvarrosa (ruta 5) y Plaza del Ayuntamiento (ruta 6). `?v=59`.
+- Fotos que faltaban (Federal, La Pepica, Kiosko Turia, Contrapunto, Lonja, Plaza Redonda, Torres de Serranos), enviadas por Matteo. Pendientes: Deleita. `?v=60`.
+- Mapa ilustrado ruta 6 (`img/mapas/noche.webp`, ChatGPT) con pines medidos. Falta la vertical. Deleita queda sin fotos (no hay). `?v=61`.
+- Mapa vertical ruta 6 (`img/mapas/noche-movil.webp`). `?v=62`.
+- Mapa vertical ruta 2 (`img/mapas/sabores-movil.webp`). `?v=63`.
+- Mapa vertical ruta 3 (`img/mapas/ciutat-vella-movil.webp`). `?v=64`.
+- Mapa vertical ruta 4 (`img/mapas/arte-ciencia-movil.webp`). `?v=65`.
+- Mapa vertical ruta 5 (`img/mapas/turia-mar-movil.webp`): las 6 rutas tienen mapa horizontal y vertical. `?v=66`.

@@ -43,7 +43,9 @@
       "lng": -0.3786,
       "img": "lonja",
       "fotos": [
-        "img/lugares/lonja-1.webp"
+        "img/lugares/lonja-1.webp",
+        "img/lugares/lonja-2.webp",
+        "img/lugares/lonja-3.webp"
       ],
       "texto": "Joya del gótico civil y Patrimonio de la Humanidad. Su Sala de Contratación parece un bosque de palmeras de piedra.",
       "consejo": "Busca las gárgolas de la fachada: algunas son sorprendentemente atrevidas. Los domingos y festivos la entrada es gratis.",
@@ -215,7 +217,8 @@
       "img": "torres-serranos",
       "fotos": [
         "img/portada/torres-de-serranos-800.webp",
-        "img/lugares/torres-serranos-2.webp"
+        "img/lugares/torres-serranos-2.webp",
+        "img/lugares/torres-serranos-3.webp"
       ],
       "texto": "La gran puerta gótica de la muralla medieval, de finales del siglo XIV. Por aquí se entraba a la ciudad desde el norte.",
       "consejo": "Sube a lo alto: desde arriba se ve el Jardín del Turia y todo el centro. Los domingos y festivos la entrada es gratis.",
@@ -244,7 +247,9 @@
       "lng": -0.3765,
       "img": null,
       "fotos": [
-        "img/lugares/plaza-redonda-1.webp"
+        "img/lugares/plaza-redonda-1.webp",
+        "img/lugares/plaza-redonda-2.webp",
+        "img/lugares/plaza-redonda-3.webp"
       ],
       "texto": "Una plaza perfectamente circular del siglo XIX, escondida entre calles, con pequeñas tiendas de toda la vida.",
       "consejo": "Buen sitio para comprar abanicos, puntillas y recuerdos sin precios de turista.",
@@ -509,6 +514,103 @@
         "img/lugares/valencia-bikes-2.webp",
         "img/lugares/valencia-bikes-3.webp"
       ]
+    },
+    "horchateria-daniel": {
+      "nombre": "Horchatería Daniel",
+      "barrio": "Eixample",
+      "lat": 39.4686,
+      "lng": -0.3678,
+      "img": "mercado-colon",
+      "texto": "Horchata de Alboraya desde 1949, ahora bajo la estructura modernista del Mercado de Colón.",
+      "consejo": "Pide un café o una horchata con fartons en la terraza, dentro del mercado.",
+      "tiempo": "45 min",
+      "maps": "Horchatería Daniel, Mercado de Colón, València",
+      "fotos": [
+        "img/lugares/horchateria-daniel-1.webp",
+        "img/lugares/horchateria-daniel-2.webp",
+        "img/lugares/horchateria-daniel-3.webp"
+      ]
+    },
+    "atenea-sky": {
+      "nombre": "Atenea Sky Bar",
+      "barrio": "Centro",
+      "lat": 39.4701,
+      "lng": -0.3757,
+      "img": null,
+      "texto": "Azotea sobre la Plaza del Ayuntamiento: el aperitivo antes de cenar, con la ciudad a tus pies.",
+      "consejo": "Subir cuesta 8 €. Reserva y ve al atardecer. La entrada está por detrás, en la calle Moratín, 12.",
+      "tiempo": "1 h",
+      "maps": "Atenea Sky, Carrer de Moratín 12, València",
+      "enlace": {
+        "texto": "Reservar",
+        "url": "https://ateneasky.com/reserva/"
+      },
+      "entrada": "8 €",
+      "fotos": [
+        "img/lugares/atenea-sky-1.webp",
+        "img/lugares/atenea-sky-2.webp",
+        "img/lugares/atenea-sky-3.webp"
+      ]
+    },
+    "vermudez": {
+      "nombre": "Vermúdez",
+      "barrio": "Ruzafa",
+      "lat": 39.4645,
+      "lng": -0.3718,
+      "img": null,
+      "texto": "Cena en la Gran Vía de las Germanías, 21: tapas y platos para compartir.",
+      "consejo": "Pide las croquetas y la tarta de queso.",
+      "tiempo": "1 h 30 min",
+      "maps": "Vermúdez, Gran Via de les Germanies 21, València",
+      "enlace": {
+        "texto": "Reservar mesa",
+        "url": "https://vermudez.es/reservar-mesa/"
+      },
+      "fotos": [
+        "img/lugares/vermudez-1.webp",
+        "img/lugares/vermudez-2.webp",
+        "img/lugares/vermudez-3.webp"
+      ]
+    },
+    "apotheke": {
+      "nombre": "Apotheke",
+      "barrio": "Eixample",
+      "lat": 39.4655,
+      "lng": -0.368,
+      "img": null,
+      "texto": "Coctelería escondida de estilo años veinte, en la calle Císcar, 18.",
+      "consejo": "No se ve desde fuera: busca el número 18 y reserva antes de ir.",
+      "tiempo": "1 h",
+      "maps": "Apotheke, Carrer de Ciscar 18, València",
+      "enlace": {
+        "texto": "Reservar",
+        "url": "https://apothekevlc.com/book"
+      },
+      "fotos": [
+        "img/lugares/apotheke-1.webp",
+        "img/lugares/apotheke-2.webp",
+        "img/lugares/apotheke-3.webp"
+      ]
+    },
+    "mya": {
+      "nombre": "Mya",
+      "barrio": "Ciudad de las Artes",
+      "lat": 39.4548,
+      "lng": -0.3505,
+      "img": null,
+      "texto": "Discoteca junto a la Ciudad de las Artes y las Ciencias. El plan para alargar la noche el fin de semana.",
+      "consejo": "Solo si es fin de semana y hay sesión: compra la entrada o apúntate a la lista antes de ir. Mayores de 18, lleva el documento.",
+      "tiempo": "Hasta que aguantes",
+      "maps": "Mya, Ciudad de las Artes y las Ciencias, València",
+      "enlace": {
+        "texto": "Entradas y listas",
+        "url": "https://xceed.me/es/valencia/venue/mya"
+      },
+      "fotos": [
+        "img/lugares/mya-1.webp",
+        "img/lugares/mya-2.webp",
+        "img/lugares/mya-3.webp"
+      ]
     }
   },
   "rutas": [
@@ -755,6 +857,29 @@
             80,
             62
           ]
+        },
+        "movil": {
+          "img": "img/mapas/sabores-movil.webp",
+          "ancho": 1072,
+          "alto": 1467,
+          "pines": {
+            "horchateria-santa-catalina": [
+              52,
+              18
+            ],
+            "tasca-angel": [
+              23,
+              29
+            ],
+            "la-romana": [
+              59,
+              59
+            ],
+            "maestro-bar": [
+              73,
+              77
+            ]
+          }
         }
       },
       "zonas": [
@@ -859,6 +984,43 @@
             42,
             84
           ]
+        },
+        "movil": {
+          "img": "img/mapas/ciutat-vella-movil.webp",
+          "ancho": 1122,
+          "alto": 1402,
+          "pines": {
+            "torres-serranos": [
+              63,
+              12
+            ],
+            "barrio-carmen": [
+              30,
+              31
+            ],
+            "plaza-virgen": [
+              65,
+              37
+            ],
+            "plaza-redonda": [
+              69,
+              57
+            ],
+            "lonja": [
+              25,
+              56
+            ],
+            "torres-quart": [
+              27,
+              80
+            ]
+          },
+          "pausas": {
+            "tapeando": [
+              56,
+              75
+            ]
+          }
         }
       },
       "zonas": [
@@ -1050,6 +1212,47 @@
             40,
             78
           ]
+        },
+        "movil": {
+          "img": "img/mapas/arte-ciencia-movil.webp",
+          "ancho": 1122,
+          "alto": 1402,
+          "pines": {
+            "bellas-artes": [
+              24,
+              13
+            ],
+            "palau-musica": [
+              54,
+              28
+            ],
+            "parque-gulliver": [
+              41,
+              46
+            ],
+            "museo-fallero": [
+              76,
+              45
+            ],
+            "museu-ciencies": [
+              68,
+              62
+            ],
+            "oceanografic": [
+              34,
+              80
+            ]
+          },
+          "pausas": {
+            "cafe-turia": [
+              42,
+              22
+            ],
+            "contrapunto": [
+              32,
+              66
+            ]
+          }
         }
       }
     },
@@ -1196,7 +1399,55 @@
             79,
             22
           ]
+        },
+        "movil": {
+          "img": "img/mapas/turia-mar-movil.webp",
+          "ancho": 1122,
+          "alto": 1402,
+          "pines": {
+            "valencia-bikes": [
+              48,
+              19
+            ],
+            "parque-cabecera": [
+              23,
+              27
+            ],
+            "puente-flores": [
+              32,
+              40
+            ],
+            "parque-gulliver": [
+              37,
+              54
+            ],
+            "la-marina": [
+              70,
+              73
+            ],
+            "malvarrosa": [
+              79,
+              45
+            ]
+          },
+          "pausas": {
+            "deleita": [
+              24,
+              16
+            ],
+            "mercabanal": [
+              71,
+              59
+            ],
+            "el-trompo": [
+              76,
+              24
+            ]
+          }
         }
+      },
+      "consejos": {
+        "malvarrosa": "Deja la bici atada, da un paseo por la arena y termina con un aperitivo frente al mar."
       }
     },
     {
@@ -1204,16 +1455,166 @@
       "numero": "06",
       "categoria": "Vida nocturna",
       "titulo": "Valencia de noche",
-      "intro": "Ruzafa y el Carmen cuando se apaga el sol.",
+      "intro": "Horchata en el Mercado de Colón, aperitivo en una azotea, cena en la Gran Vía y cócteles escondidos. Y si es fin de semana, a bailar.",
       "duracion": "Una noche",
       "color": "negra",
       "paradas": [
-        "mercado-ruzafa",
-        "calle-sueca",
-        "plaza-tossal",
-        "barrio-carmen",
-        "cafe-horas"
-      ]
+        "horchateria-daniel",
+        "plaza-ayuntamiento",
+        "atenea-sky",
+        "vermudez",
+        "apotheke",
+        "mya"
+      ],
+      "fija": true,
+      "zonas": [
+        {
+          "momento": "Tarde",
+          "titulo": "Colón y Ayuntamiento",
+          "icono": "merienda",
+          "paradas": 2
+        },
+        {
+          "momento": "Atardecer",
+          "titulo": "Aperitivo en la azotea",
+          "icono": "atardecer",
+          "paradas": 1
+        },
+        {
+          "momento": "Cena",
+          "titulo": "Vermúdez",
+          "icono": "comida",
+          "paradas": 1
+        },
+        {
+          "momento": "Noche",
+          "titulo": "Cócteles y baile",
+          "icono": "noche",
+          "paradas": 2
+        }
+      ],
+      "tramos": [
+        [
+          {
+            "modo": "pie",
+            "min": 12,
+            "nota": "Por la calle Colón y hacia la Plaza del Ayuntamiento."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 3,
+            "nota": "Rodea el edificio: se sube por la calle Moratín."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 12,
+            "nota": "Baja hacia la Gran Vía de las Germanías."
+          }
+        ],
+        [
+          {
+            "modo": "pie",
+            "min": 10,
+            "nota": "Cruza hacia la calle Císcar."
+          }
+        ],
+        [
+          {
+            "modo": "taxi",
+            "min": 10,
+            "nota": "Solo fin de semana. En taxi hasta Mya."
+          }
+        ],
+        [
+          {
+            "modo": "taxi",
+            "min": 10,
+            "a": "marina-beach",
+            "nota": "Otra opción para terminar la noche."
+          }
+        ]
+      ],
+      "consejos": {
+        "plaza-ayuntamiento": "A esta hora, con los edificios iluminados, es el momento de la foto antes de subir a la azotea."
+      },
+      "mapa": {
+        "img": "img/mapas/noche.webp",
+        "ancho": 1536,
+        "alto": 1024,
+        "pines": {
+          "horchateria-daniel": [
+            17,
+            27
+          ],
+          "plaza-ayuntamiento": [
+            37.5,
+            21
+          ],
+          "atenea-sky": [
+            44,
+            52
+          ],
+          "vermudez": [
+            24,
+            68
+          ],
+          "apotheke": [
+            57,
+            70
+          ],
+          "mya": [
+            74,
+            50
+          ]
+        },
+        "pausas": {
+          "marina-beach": [
+            78.5,
+            24
+          ]
+        },
+        "movil": {
+          "img": "img/mapas/noche-movil.webp",
+          "ancho": 1122,
+          "alto": 1402,
+          "pines": {
+            "horchateria-daniel": [
+              23,
+              23
+            ],
+            "plaza-ayuntamiento": [
+              53,
+              18
+            ],
+            "atenea-sky": [
+              33,
+              47
+            ],
+            "vermudez": [
+              24,
+              66
+            ],
+            "apotheke": [
+              52,
+              76
+            ],
+            "mya": [
+              70,
+              52
+            ]
+          },
+          "pausas": {
+            "marina-beach": [
+              76,
+              28
+            ]
+          }
+        }
+      }
     }
   ],
   "pausas": {
@@ -1225,7 +1626,12 @@
       "lng": -0.3767,
       "maps": "Federal Café, Carrer de l'Ambaixador Vich 15, València",
       "texto": "Café de especialidad y desayunos de estilo australiano a cien metros de la plaza, lleno de gente de aquí antes de ir a trabajar.",
-      "enlace": null
+      "enlace": null,
+      "fotos": [
+        "img/lugares/federal-cafe-1.webp",
+        "img/lugares/federal-cafe-2.webp",
+        "img/lugares/federal-cafe-3.webp"
+      ]
     },
     "tapeando": {
       "tipo": "Comida",
@@ -1254,7 +1660,12 @@
       "enlace": {
         "texto": "Reservar mesa",
         "url": "https://lapepica.com/"
-      }
+      },
+      "fotos": [
+        "img/lugares/la-pepica-1.webp",
+        "img/lugares/la-pepica-2.webp",
+        "img/lugares/la-pepica-3.webp"
+      ]
     },
     "cafe-turia": {
       "tipo": "Desayuno",
@@ -1263,7 +1674,11 @@
       "lat": 39.4723738,
       "lng": -0.3658577,
       "maps": "Kiosko Bar Río Turia, València",
-      "texto": "Un quiosco-bar en pleno cauce del antiguo río, entre árboles y paseantes. Ideal para un café y una tostada antes de seguir por el jardín."
+      "texto": "Un quiosco-bar en pleno cauce del antiguo río, entre árboles y paseantes. Ideal para un café y una tostada antes de seguir por el jardín.",
+      "fotos": [
+        "img/lugares/cafe-turia-1.webp",
+        "img/lugares/cafe-turia-2.webp"
+      ]
     },
     "contrapunto": {
       "tipo": "Comida",
@@ -1277,7 +1692,12 @@
       "enlace": {
         "texto": "Reservar mesa",
         "url": "https://restaurantecontrapuntolesarts.com/reservas/"
-      }
+      },
+      "fotos": [
+        "img/lugares/contrapunto-1.webp",
+        "img/lugares/contrapunto-2.webp",
+        "img/lugares/contrapunto-3.webp"
+      ]
     },
     "deleita": {
       "tipo": "Desayuno",
@@ -1317,6 +1737,24 @@
         "img/lugares/el-trompo-1.webp",
         "img/lugares/el-trompo-2.webp",
         "img/lugares/el-trompo-3.webp"
+      ]
+    },
+    "marina-beach": {
+      "tipo": "Alternativa",
+      "nombre": "Marina Beach Club",
+      "direccion": "La Marina de València",
+      "lat": 39.4608,
+      "lng": -0.3232,
+      "maps": "Marina Beach Club, València",
+      "texto": "Si prefieres terminar junto al mar en lugar de Mya, el club de playa de la Marina.",
+      "enlace": {
+        "texto": "Reservar",
+        "url": "https://marinabeachclub.com/"
+      },
+      "fotos": [
+        "img/lugares/marina-beach-1.webp",
+        "img/lugares/marina-beach-2.webp",
+        "img/lugares/marina-beach-3.webp"
       ]
     }
   }

@@ -213,6 +213,7 @@ const ICONOS_ZONA = {
   manana: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   mediodia: '<path d="M2.5 9.5c2.4-2 4.7-2 7 0s4.7 2 7 0 4.4-2 5 0M2.5 15c2.4-2 4.7-2 7 0s4.7 2 7 0 4.4-2 5 0"/>',
   atardecer: '<path d="M6.5 15.5a5.5 5.5 0 0 1 11 0M2.5 15.5h19M5 19.5h14M12 4.5v2.5M5.6 8l1.6 1.6M18.4 8l-1.6 1.6"/>',
+  noche: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
   // Sol alto, para el mediodía de las rutas sin mar
   sol: '<circle cx="12" cy="10" r="4.2"/><path d="M12 2.5v1.8M4.5 10H2.7M21.3 10h-1.8M6.7 4.7l1.2 1.2M17.3 4.7l-1.2 1.2M3 20h18M7 17h10"/>',
   // Ruta gastronómica: comida (cubiertos), merienda (cucurucho), cena (copa de vino)
@@ -363,6 +364,11 @@ const MODOS = {
     maps: "bicycling",
     icono: '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6.5l3 7.5M9 9l3.5 7.5 3-7.5M8 6h3"/>',
   },
+  taxi: {
+    nombre: "En taxi",
+    maps: "driving",
+    icono: '<path d="M3 16v-4l2.5-5h13l2.5 5v4zM3 12h18M9.5 7l.5-3h4l.5 3M6 16v3M18 16v3"/>',
+  },
   bus: {
     nombre: "Bus EMT",
     maps: "transit",
@@ -372,6 +378,7 @@ const MODOS = {
 const ICONOS_PAUSA = {
   Desayuno: '<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2 2 0 0 1 0 4H16M8 3v3M12 3v3"/>',
   Comida: '<path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>',
+  Alternativa: '<path d="M4 7h11l5 5-5 5H4M9 9.5L12 12l-3 2.5"/>',
   // Copa de vermut
   Aperitivo: '<path d="M5 4h14l-7 8zM12 12v8M8 20.5h8M15.5 6.5l3-3.5"/>',
 };
@@ -1148,7 +1155,8 @@ function mostrarParada(indice) {
   etiquetaEntrada.hidden = !l.entrada;
   etiquetaEntrada.textContent = l.entrada ? `Entrada: ${l.entrada}` : "";
   $("[data-ficha-texto]").textContent = l.texto;
-  $("[data-ficha-consejo]").textContent = l.consejo;
+  // Una ruta puede cambiar el consejo de un lugar que comparte con otra
+  $("[data-ficha-consejo]").textContent = ruta.consejos?.[id] ?? l.consejo;
   const enlaceFicha = $("[data-ficha-enlace]");
   enlaceFicha.hidden = !l.enlace;
   if (l.enlace) {
