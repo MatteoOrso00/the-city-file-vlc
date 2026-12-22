@@ -25,3 +25,4 @@ npm-debug.log*
 
 # Configurazione locale di Claude Code
 .claude/settings.local.json
+.vercel

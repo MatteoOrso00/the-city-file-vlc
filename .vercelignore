@@ -1,0 +1,13 @@
+# Solo se publica el sitio: fuera la documentación y los materiales de trabajo
+.claude
+.gitattributes
+.gitignore
+*.md
+agents
+herramientas
+prompts
+prototipos
+skills
+teselas
+data/monumentos.geojson
+img/mapas/*.png

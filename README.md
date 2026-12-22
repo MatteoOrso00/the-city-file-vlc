@@ -3,7 +3,7 @@
 Guía web de Valencia pensada para el móvil: eliges una de seis rutas, guardas una foto y una nota en cada parada y te llevas tu propio libro en PDF. Proyecto hecho con herramientas de inteligencia artificial.
 
 - **Diseño Figma (PEC 3):** _pendiente de añadir enlace_
-- **Web publicada:** _pendiente_
+- **Web publicada:** <https://the-city-file-vlc.vercel.app>
 
 ## Páginas
 
