@@ -6,6 +6,7 @@
    4. Año del footer
    5. Animación «del caos al archivo»
    6. Tarjeta de portada que se puede coger y lanzar
+   7. Al recargar la portada, volver arriba
    ========================================================================== */
 
 document.documentElement.classList.add("js");
@@ -353,6 +354,25 @@ function iniciarTarjetaPortada() {
   });
 }
 
+/* 7. Recargar la portada: siempre desde arriba ----------------------------
+   Tras pulsar «Rutas» la dirección termina en #rutas y, al recargar, el
+   navegador volvía a esa sección. Solo actúa al recargar: los enlaces del menú
+   y el botón Atrás funcionan como siempre. */
+function iniciarRecarga() {
+  if (!document.querySelector(".portada")) return;
+  if (performance.getEntriesByType("navigation")[0]?.type !== "reload") return;
+
+  const arriba = () => scrollTo({ top: 0, behavior: "instant" });
+  history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  arriba();
+  addEventListener("load", arriba, { once: true });
+  // Se reactiva al salir (no antes: el navegador recuperaría la posición),
+  // para que el botón Atrás devuelva al punto donde estabas
+  addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
+}
+
+iniciarRecarga();
 iniciarMenu();
 iniciarApariciones();
 iniciarBarraFija();

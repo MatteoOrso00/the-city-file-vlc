@@ -435,3 +435,6 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 ## Publicación en Vercel (2026-12-22)
 - Web publicada por decisión del alumno en <https://the-city-file-vlc.vercel.app> con `vercel deploy --prod`. `.vercelignore` deja fuera documentación, prompts, prototipos y PNG originales. Comprobado: las 5 páginas y los 195 archivos (CSS, JS, datos e imágenes) responden bien.
 - Pendiente: derechos de las fotos de Google Maps y otras webs; responsable y contacto en `privacidad.html`.
+
+## Recarga de la portada
+- Petición del alumno: al recargar, la portada empieza arriba y no en las rutas (`#rutas` quedaba en la dirección). `iniciarRecarga` en `js/main.js`. `?v=79`.
