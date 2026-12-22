@@ -76,6 +76,12 @@ export async function leerFoto(lugarId) {
   return registro?.blob ?? null;
 }
 
+/** Fecha en la que se guardó la foto (o null). */
+export async function fechaFoto(lugarId) {
+  const registro = await transaccion("readonly", (almacen) => almacen.get(claveFoto(lugarId)));
+  return registro?.fecha ? new Date(registro.fecha) : null;
+}
+
 export function borrarFoto(lugarId) {
   return transaccion("readwrite", (almacen) => almacen.delete(claveFoto(lugarId)));
 }

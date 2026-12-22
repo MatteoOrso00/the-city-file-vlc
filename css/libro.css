@@ -1,0 +1,595 @@
+/* ==========================================================================
+   The City FILE.VLC — Mi libro (libro.html)
+   Cada .hoja es una página A4. Las medidas internas van en cqi (% del ancho
+   de la hoja), así se ve igual en el móvil, en el ordenador y en el PDF.
+   ========================================================================== */
+
+.libro-intro {
+  padding: calc(var(--alto-header) + var(--e-4)) 0 var(--e-3);
+}
+
+.libro-final {
+  padding-bottom: var(--e-9);
+}
+
+/* Cabecera compacta: el libro tiene que verse entero sin desplazarse */
+.libro-intro .eyebrow {
+  display: none;
+}
+
+.libro-intro__titulo {
+  font-size: var(--t-xl);
+}
+
+.libro-intro__texto {
+  color: var(--texto-suave);
+}
+
+/* display explícito en varios bloques: hidden debe seguir ocultándolos */
+.pagina-libro [hidden] {
+  display: none;
+}
+
+.libro-ajustes {
+  display: grid;
+  gap: var(--e-4);
+  align-items: end;
+  margin-top: var(--e-6);
+}
+
+.libro-ajustes__campo {
+  display: grid;
+  gap: var(--e-1);
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+.libro-ajustes__campo input {
+  width: 100%;
+  padding: var(--e-3) var(--e-4);
+  border: 2px solid var(--negro);
+  border-radius: var(--r-m);
+  background: var(--blanco);
+  font: inherit;
+  font-size: var(--t-m);        /* 16 px: iOS no hace zoom al escribir */
+}
+
+.libro-ajustes__ayuda {
+  grid-column: 1 / -1;
+  color: var(--texto-suave);
+  font-size: var(--t-s);
+}
+
+.libro-filtro {
+  margin-top: var(--e-3);
+  font-weight: 600;
+}
+
+.libro-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  margin-top: var(--e-5);
+  padding: var(--e-4);
+  border: 2px dashed var(--negro);
+  border-radius: var(--r-m);
+}
+
+.libro-vacio {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-4);
+  padding-block: var(--e-7) var(--e-9);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .libro-ajustes {
+    grid-template-columns: 1fr 1fr auto;
+  }
+}
+
+/* --- Visor: hojear en pantalla ------------------------------------------ */
+
+@media screen {
+  .visor {
+    padding: 0 var(--margen) var(--e-6);
+  }
+
+  .visor__escena {
+    container-type: inline-size;
+    padding-block: var(--e-4) var(--e-6);
+    overflow: hidden;
+    perspective: 2200px;
+  }
+
+  /* --por-folio: 1 en móvil, 2 (doble página) en pantallas anchas.
+     La hoja cabe siempre a lo ancho y a lo alto de la ventana. */
+  .hojas {
+    --por-folio: 1;
+    --w: min(100cqi - 32px, 470px, (100svh - 320px) * 0.707);
+    position: relative;
+    width: calc(var(--w) * var(--por-folio));
+    height: calc(var(--w) * 1.4142);
+    margin-inline: auto;
+    transform-style: preserve-3d;
+    transition: translate 700ms var(--ease);
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  /* Tapa dura que asoma por detrás de las páginas */
+  .hojas::before {
+    content: "";
+    position: absolute;
+    inset: -10px -12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d95a00, #a84300);
+    box-shadow: 0 22px 36px rgb(23 23 23 / 0.3);
+    transform: translateZ(-3px);
+    transition: inset 700ms var(--ease);
+  }
+
+  .hojas--doble.hojas--cerrado::before {
+    left: calc(50% - 4px);
+  }
+
+  .hojas--doble.hojas--fin::before {
+    right: calc(50% - 4px);
+  }
+
+  /* Cantos: las páginas que quedan debajo */
+  .hojas .hoja:not(.hoja--dorso) {
+    box-shadow: 2px 1px 0 #f4ead9, 3px 2px 0 #c9b99e, 5px 3px 0 #f4ead9, 6px 4px 0 #c9b99e;
+  }
+
+  .hojas .hoja--dorso {
+    box-shadow: -2px 1px 0 #f4ead9, -3px 2px 0 #c9b99e, -5px 3px 0 #f4ead9, -6px 4px 0 #c9b99e;
+  }
+
+  .hojas--doble {
+    --por-folio: 2;
+    --w: min(50cqi - 16px, 470px, max(300px, (100svh - 320px) * 0.707));
+  }
+
+  /* Libro cerrado: la portada (o la contraportada) queda centrada */
+  .hojas--doble.hojas--cerrado {
+    translate: -25% 0;
+  }
+
+  .hojas--doble.hojas--fin {
+    translate: 25% 0;
+  }
+
+  .folio {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: var(--w);
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 700ms var(--ease);
+  }
+
+  .folio--pasado {
+    transform: rotateY(-180deg);
+  }
+
+  .hojas .hoja {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .hojas .hoja--dorso {
+    transform: rotateY(180deg);
+  }
+
+  /* Sombra del lomo */
+  .hojas--doble .hoja::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6cqi;
+    background: linear-gradient(to right, rgb(23 23 23 / 0.12), transparent);
+    pointer-events: none;
+  }
+
+  .hojas--doble .hoja--dorso::after {
+    left: auto;
+    right: 0;
+    scale: -1 1;
+  }
+
+  .hojas .hoja--oculta {
+    visibility: hidden;
+  }
+
+  .visor__controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--e-4);
+  }
+
+  .visor__btn {
+    font-size: var(--t-l);
+  }
+
+  .visor__btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .visor__posicion {
+    min-width: 11ch;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .visor__ayuda {
+    margin-top: var(--e-2);
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: var(--t-s);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .hojas,
+  .folio {
+    transition: none;
+  }
+}
+
+/* --- Hojas --------------------------------------------------------------- */
+
+.hoja {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  background: var(--blanco);
+  box-shadow: var(--sombra-2);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* El contenido va posicionado en la hoja para que no la estire */
+.hoja > * {
+  position: absolute;
+  left: 8cqi;
+  right: 8cqi;
+  margin: 0;
+}
+
+.hoja--portada {
+  background: var(--naranja);
+}
+
+.hoja__marca {
+  top: 8cqi;
+  font-family: var(--fuente-titulos);
+  font-weight: 900;
+  font-size: 4cqi;
+}
+
+.hoja > .hoja__titulo-portada {
+  top: 17cqi;
+  font-size: 11cqi;
+  overflow-wrap: anywhere;
+}
+
+.hoja__autor {
+  top: 43cqi;
+  font-size: 4.5cqi;
+  font-weight: 600;
+}
+
+.hoja > .hoja__foto-portada {
+  top: 54cqi;
+  left: 8cqi;
+  width: 84cqi;
+  height: 72cqi;
+  object-fit: cover;
+  border: 2.5cqi solid var(--blanco);
+  rotate: -2deg;
+}
+
+.hoja__datos {
+  bottom: 6cqi;
+  font-size: 3.6cqi;
+  font-weight: 600;
+}
+
+.hoja__ruta {
+  top: 8cqi;
+  color: var(--naranja-texto);
+  font-size: 2.8cqi;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hoja > .hoja__lugar {
+  top: 14cqi;
+  font-size: 7cqi;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hoja > .hoja__lugar--largo {
+  font-size: 5cqi;
+}
+
+.hoja__barrio {
+  top: 23cqi;
+  color: var(--texto-suave);
+  font-size: 3.2cqi;
+}
+
+.hoja__foto {
+  top: 31cqi;
+  padding: 2.5cqi 2.5cqi 6cqi;
+  background: var(--blanco);
+  box-shadow: 0 1cqi 3cqi rgb(23 23 23 / 0.18);
+  rotate: -1.2deg;
+}
+
+.hoja__foto img {
+  width: 100%;
+  height: 62cqi;
+  object-fit: cover;
+}
+
+.hoja__foto figcaption {
+  position: absolute;
+  left: 3cqi;          /* a la derecha va la pegatina */
+  bottom: 1.2cqi;
+  color: var(--texto-suave);
+  font-size: 2.4cqi;
+}
+
+.hoja__nota {
+  top: 108cqi;
+  height: 21cqi;
+  font-size: 5.6cqi;
+  line-height: 7cqi;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  background: repeating-linear-gradient(transparent 0 6.7cqi, rgb(59 58 143 / 0.22) 6.7cqi 7cqi);
+}
+
+/* Nota larga: la foto se encoge para que quepa entera */
+.hoja--mucha-nota .hoja__foto img {
+  height: 40cqi;
+}
+
+.hoja--mucha-nota > .hoja__nota {
+  top: 84cqi;
+  height: 45cqi;
+  font-size: 3.6cqi;
+  line-height: 4.5cqi;
+  background: repeating-linear-gradient(transparent 0 4.2cqi, rgb(59 58 143 / 0.22) 4.2cqi 4.5cqi);
+}
+
+.hoja > .hoja__sello {
+  left: auto;
+  bottom: 5cqi;
+  padding: 1cqi 2.5cqi;
+  border: 0.6cqi solid var(--naranja);
+  border-radius: 1.5cqi;
+  color: var(--naranja-texto);
+  font-size: 3cqi;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+
+.hoja__pagina {
+  bottom: 5cqi;
+  right: auto;
+  color: var(--texto-suave);
+  font-size: 3cqi;
+}
+
+.hoja--final {
+  background: var(--amarillo);
+}
+
+.hoja__indice {
+  top: 27cqi;
+  padding-left: 5cqi;
+  list-style: decimal;
+  font-size: 3.8cqi;
+  line-height: 1.55;
+}
+
+.hoja--final > .hoja__barrio {
+  top: auto;
+  bottom: 20cqi;
+}
+
+.hoja__despedida {
+  bottom: 8cqi;
+  font-size: 7cqi;
+  text-align: center;
+}
+
+/* --- Detalles de dibujo (pantalla y PDF) --------------------------------- */
+
+/* Papel: tono cálido y un poco de grano */
+.hoja--lugar,
+.hoja--relleno {
+  background:
+    radial-gradient(rgb(120 90 50 / 0.07) 0.18cqi, transparent 0.2cqi) 0 0 / 1.3cqi 1.3cqi,
+    #fffdf7;
+}
+
+/* Doble filete, como en los libros encuadernados */
+.hoja::before {
+  content: "";
+  position: absolute;
+  inset: 3.5cqi;
+  border: 0.35cqi solid rgb(184 74 0 / 0.35);
+  outline: 0.2cqi solid rgb(184 74 0 / 0.25);
+  outline-offset: 0.8cqi;
+  pointer-events: none;
+}
+
+.hoja--portada {
+  background:
+    linear-gradient(to right, rgb(23 23 23 / 0.28) 0 2.4cqi, rgb(255 255 255 / 0.25) 2.4cqi 3cqi, transparent 3cqi),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.05) 0 0.4cqi, transparent 0.4cqi 1.6cqi),
+    var(--naranja);
+}
+
+.hoja--portada::before,
+.hoja--final::before {
+  border: 0.6cqi solid rgb(23 23 23 / 0.7);
+  outline-color: rgb(23 23 23 / 0.35);
+}
+
+.hoja > .hoja__matasellos {
+  top: 43cqi;
+  left: auto;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  width: 22cqi;
+  height: 22cqi;
+  border: 0.6cqi dashed var(--negro);
+  border-radius: 50%;
+  outline: 1.4cqi solid var(--amarillo);
+  background: var(--amarillo);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 2.3cqi;
+  font-weight: 700;
+  line-height: 1.2;
+  rotate: 12deg;
+}
+
+.hoja__matasellos strong {
+  font-family: var(--fuente-titulos);
+  font-size: 6cqi;
+  font-weight: 900;
+}
+
+/* Raya bajo el nombre del lugar */
+.hoja > .hoja__barrio {
+  padding-bottom: 1.5cqi;
+  border-bottom: 0.3cqi dashed rgb(23 23 23 / 0.25);
+}
+
+.hoja--final > .hoja__barrio {
+  border: 0;
+}
+
+/* Cinta adhesiva sobre la foto */
+.hoja__foto::before {
+  content: "";
+  position: absolute;
+  top: -2.5cqi;
+  left: 50%;
+  width: 24cqi;
+  height: 5.5cqi;
+  background: rgb(255 213 79 / 0.75);
+  translate: -50% 0;
+  rotate: -3deg;
+}
+
+.hoja > .hoja__pegatina {
+  left: auto;
+  width: 25cqi;
+  height: auto;
+  filter: drop-shadow(0 1cqi 1.2cqi rgb(23 23 23 / 0.25));
+}
+
+.hoja > .hoja__pegatina--lugar {
+  top: 87cqi;
+  right: 2cqi;
+  rotate: 7deg;
+}
+
+.hoja--mucha-nota > .hoja__pegatina--lugar {
+  top: 65cqi;
+  width: 21cqi;
+}
+
+.hoja > .hoja__pegatina--final-1 {
+  top: 96cqi;
+  right: auto;
+  left: 8cqi;
+  rotate: -8deg;
+}
+
+.hoja > .hoja__pegatina--final-2 {
+  top: 102cqi;
+  right: auto;
+  left: 37cqi;
+}
+
+.hoja > .hoja__pegatina--final-3 {
+  top: 96cqi;
+  right: 8cqi;
+  rotate: 8deg;
+}
+
+/* --- PDF ----------------------------------------------------------------- */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .header,
+  .menu-lateral,
+  .saltar,
+  .footer,
+  .libro-intro,
+  .libro-final,
+  .libro-vacio,
+  .visor__controles,
+  .visor__ayuda,
+  .hoja--relleno {
+    display: none !important;
+  }
+
+  body {
+    min-height: 0;
+    background: none;
+  }
+
+  .hojas {
+    display: block;
+  }
+
+  .folio {
+    display: contents;
+  }
+
+  .hoja {
+    width: 210mm;
+    height: 296.8mm;       /* un pelo menos que A4: evita hojas en blanco */
+    aspect-ratio: auto;
+    box-shadow: none;
+    break-inside: avoid;
+    break-after: page;
+  }
+
+  .hoja:last-child {
+    break-after: auto;
+  }
+}

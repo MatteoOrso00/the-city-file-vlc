@@ -410,3 +410,11 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - Mapa vertical ruta 3 (`img/mapas/ciutat-vella-movil.webp`). `?v=64`.
 - Mapa vertical ruta 4 (`img/mapas/arte-ciencia-movil.webp`). `?v=65`.
 - Mapa vertical ruta 5 (`img/mapas/turia-mar-movil.webp`): las 6 rutas tienen mapa horizontal y vertical. `?v=66`.
+- Se quitan del repositorio los scripts Python (`herramientas/`, `scripts/`): el proyecto usa solo HTML, CSS y JavaScript. Siguen en el historial de git.
+
+## Sesión 6 (cont.) — `libro.html`
+- Libro en hojas A4 (portada, una hoja por lugar visitado, hoja final) con fotos y notas guardadas en el navegador; `js/libro.js`, `css/libro.css`, `fechaFoto` en `js/recuerdos.js`.
+- PDF con `window.print()` y `@page`, sin librerías. Título y autor personalizables; `?ruta=id` limita el libro a una ruta; aviso para incluir lugares con foto o nota sin marcar.
+- Sin foto propia se usa una de la guía, etiquetada «Foto de la guía». Probado con datos de prueba (luego borrados). PDF real probado por Matteo: correcto.
+- Libro hojeable en pantalla (feedback de Matteo): doble página en escritorio y una en móvil, giro 3D en CSS, botones, teclado, toque y deslizamiento. El PDF no cambia. `?v=70`.
+- Libro más dibujado (feedback de Matteo): tapa dura y cantos, filetes, papel con grano, cinta adhesiva, renglones, pegatinas de los monumentos y matasellos. `?v=72`.

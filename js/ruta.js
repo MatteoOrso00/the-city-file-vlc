@@ -10,7 +10,7 @@
 import {
   leerEstado, guardarEstado, guardarFoto, leerFoto, borrarFoto,
   lugaresConFoto, reducirImagen,
-} from "./recuerdos.js";
+} from "./recuerdos.js?v=67";
 
 const $ = (selector, raiz = document) => raiz.querySelector(selector);
 
