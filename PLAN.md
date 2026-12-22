@@ -441,3 +441,4 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 
 ## Tamaños en móvil
 - Petición del alumno: en el teléfono todo se veía grande, sobre todo la ficha de cada lugar. Por debajo de 768 px, las medidas en rem bajan al 90 %, con menos espacio entre secciones; ficha más baja (foto de 160 px en vez de 260), paradas y tarjetas de ruta más compactas. Solo en pantalla: ni el escritorio ni el PDF cambian. `?v=81`.
+- Vercel bloqueó una publicación porque el autor del commit no tenía un email reconocido: se configura el email de Git en este proyecto.
