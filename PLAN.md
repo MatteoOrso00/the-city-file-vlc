@@ -418,3 +418,6 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 - Sin foto propia se usa una de la guía, etiquetada «Foto de la guía». Probado con datos de prueba (luego borrados). PDF real probado por Matteo: correcto.
 - Libro hojeable en pantalla (feedback de Matteo): doble página en escritorio y una en móvil, giro 3D en CSS, botones, teclado, toque y deslizamiento. El PDF no cambia. `?v=70`.
 - Libro más dibujado (feedback de Matteo): tapa dura y cantos, filetes, papel con grano, cinta adhesiva, renglones, pegatinas de los monumentos y matasellos. `?v=72`.
+
+## Consejos locales
+- `consejos.html` + `css/consejos.css`: consejos de las rutas en cinco temas (Gratis, Comer y beber, Reserva antes, La mejor foto, Moverse), cada uno con foto y enlace a su ruta. Textos tomados de `data/rutas.json` y ajustados. `?v=74`.

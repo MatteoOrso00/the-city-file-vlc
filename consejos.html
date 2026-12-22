@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consejos locales — The City FILE.VLC</title>
+  <meta name="description" content="Trucos para vivir Valencia como alguien de aquí: planes gratis, qué pedir, qué reservar y dónde hacer la mejor foto.">
+  <meta name="theme-color" content="#fff7ed">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@600;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css?v=74">
+  <link rel="stylesheet" href="css/base.css?v=74">
+  <link rel="stylesheet" href="css/layout.css?v=74">
+  <link rel="stylesheet" href="css/components.css?v=74">
+  <link rel="stylesheet" href="css/consejos.css?v=74">
+
+  <script src="js/main.js?v=74" defer></script>
+</head>
+<body class="pagina-consejos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header__interior">
+      <a class="logo" href="index.html" aria-label="The City FILE.VLC, inicio">
+        <span class="logo__punto" aria-hidden="true"></span>
+        <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+      </a>
+
+      <nav class="header__nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a href="index.html#rutas">Rutas</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="libro.html">Mi libro</a></li>
+          <li><a href="consejos.html" aria-current="page">Consejos locales</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--principal boton--compacto header__cta" href="libro.html" data-enlace-libro>Ver mi libro</a>
+        <button class="boton-icono header__menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral" data-menu-abrir>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú lateral desplegable (móvil y tablet) -->
+  <div class="menu-lateral" id="menu-lateral" data-menu inert>
+    <div class="menu-lateral__fondo" data-menu-cerrar></div>
+    <nav class="menu-lateral__panel" aria-label="Menú">
+      <div class="menu-lateral__cabecera">
+        <a class="logo" href="index.html">
+          <span class="logo__punto" aria-hidden="true"></span>
+          <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+        </a>
+        <button class="boton-icono" type="button" aria-label="Cerrar menú" data-menu-cerrar>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="menu-lateral__enlaces">
+        <li><a href="index.html#rutas"><span>01</span>Rutas</a></li>
+        <li><a href="index.html#como-funciona"><span>02</span>Cómo funciona</a></li>
+        <li><a href="libro.html"><span>03</span>Mi libro</a></li>
+        <li><a href="consejos.html"><span>04</span>Consejos locales</a></li>
+      </ul>
+      <div class="menu-lateral__pie">
+        <a class="boton boton--principal" href="libro.html" data-enlace-libro>Ver mi libro <span class="boton__flecha" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenido">
+    <section class="consejos-intro" aria-labelledby="consejos-titulo">
+      <div class="contenedor">
+        <p class="eyebrow">Consejos locales</p>
+        <h1 class="consejos-intro__titulo" id="consejos-titulo">Como alguien de aquí</h1>
+        <p class="consejos-intro__texto">Pequeños trucos sacados de nuestras rutas. Precios y horarios pueden cambiar: confírmalos antes de ir.</p>
+        <nav class="temas" aria-label="Temas">
+          <ul class="temas__lista">
+            <li><a class="temas__enlace" href="#gratis">Gratis</a></li>
+            <li><a class="temas__enlace" href="#comer">Comer y beber</a></li>
+            <li><a class="temas__enlace" href="#reserva">Reserva antes</a></li>
+            <li><a class="temas__enlace" href="#fotos">La mejor foto</a></li>
+            <li><a class="temas__enlace" href="#moverse">Moverse</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="tema tema--gratis" id="gratis" aria-labelledby="gratis-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="eyebrow">Gratis</p>
+          <h2 class="seccion__titulo" id="gratis-titulo">Sin pagar entrada</h2>
+          <p class="seccion__intro">Planes que no cuestan nada, siempre o algunos días.</p>
+        </div>
+        <ul class="consejos">
+          <li class="consejo">
+            <img class="consejo__foto" src="img/portada/torres-de-serranos-800.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Torres de Serranos, gratis en domingo</h3>
+            <p class="consejo__texto">Sube a lo alto: desde arriba se ve el Jardín del Turia y todo el centro. Los domingos y festivos la entrada es gratis.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=imprescindibles">Ruta: Valencia en un día <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/torres-quart-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Las cicatrices de Quart</h3>
+            <p class="consejo__texto">Fíjate en los huecos de la fachada: son impactos de las tropas napoleónicas. Los domingos y festivos la entrada es gratis.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=ciutat-vella">Ruta: Ciutat Vella a pie <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/lonja-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Las gárgolas de la Lonja</h3>
+            <p class="consejo__texto">Busca las gárgolas de la fachada: algunas son sorprendentemente atrevidas. Los domingos y festivos la entrada es gratis.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=ciutat-vella">Ruta: Ciutat Vella a pie <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/bellas-artes-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Sorolla sin pagar</h3>
+            <p class="consejo__texto">La entrada al Museo de Bellas Artes es gratuita. No te pierdas la sala de Sorolla.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=arte-ciencia">Ruta: Arte y futuro <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/portada/plaza-del-ayuntamiento-800.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Visita el Ayuntamiento</h3>
+            <p class="consejo__texto">Visita gratuita de lunes a viernes laborables, de 9:00 a 14:00 (última entrada 13:45), por la calle Arzobispo Mayoral. Lleva un documento de identidad.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=imprescindibles">Ruta: Valencia en un día <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/parque-gulliver-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Tírate por Gulliver</h3>
+            <p class="consejo__texto">El parque es gratis y no solo para niños: sube y tírate por el tobogán.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=arte-ciencia">Ruta: Arte y futuro <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tema tema--comer" id="comer" aria-labelledby="comer-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="eyebrow">Comer y beber</p>
+          <h2 class="seccion__titulo" id="comer-titulo">Qué pedir</h2>
+          <p class="seccion__intro">Lo que pediría alguien de aquí.</p>
+        </div>
+        <ul class="consejos">
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/horchateria-santa-catalina-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Horchata con fartons</h3>
+            <p class="consejo__texto">Pide horchata con fartons, los bollos alargados para mojar.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=sabores">Ruta: Sabores de Valencia <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/tasca-angel-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Tasca Ángel, a mediodía</h3>
+            <p class="consejo__texto">Pide champiñones, sardinas y gambas al ajillo. Solo abre a mediodía y se llena enseguida: llega pronto.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=sabores">Ruta: Sabores de Valencia <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/portada/mercado-central-800.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Un zumo en el Mercado Central</h3>
+            <p class="consejo__texto">Ve por la mañana (cierra a las 15:00 y los domingos) y pide un zumo de naranja recién exprimido.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=imprescindibles">Ruta: Valencia en un día <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/maestro-bar-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Déjate aconsejar</h3>
+            <p class="consejo__texto">Déjate aconsejar con el vino y no te vayas sin probar el katsu y la tarta de chocolate.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=sabores">Ruta: Sabores de Valencia <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/vermudez-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Cena en Vermúdez</h3>
+            <p class="consejo__texto">Pide las croquetas y la tarta de queso.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=noche">Ruta: Valencia de noche <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/horchateria-daniel-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Terraza en Colón</h3>
+            <p class="consejo__texto">Pide un café o una horchata con fartons en la terraza, dentro del Mercado de Colón.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=noche">Ruta: Valencia de noche <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tema tema--reserva" id="reserva" aria-labelledby="reserva-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="eyebrow">Reserva antes</p>
+          <h2 class="seccion__titulo" id="reserva-titulo">Para no quedarte fuera</h2>
+          <p class="seccion__intro">Cinco minutos en el móvil te ahorran la cola o la decepción.</p>
+        </div>
+        <ul class="consejos">
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/oceanografic-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Oceanogràfic</h3>
+            <p class="consejo__texto">Compra la entrada online antes de ir y mira los horarios del espectáculo de delfines para organizar la visita.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=arte-ciencia">Ruta: Arte y futuro <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/atenea-sky-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Atenea Sky Bar al atardecer</h3>
+            <p class="consejo__texto">Subir cuesta 8 €. Reserva y ve al atardecer. La entrada está por detrás, en la calle Moratín, 12.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=noche">Ruta: Valencia de noche <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/apotheke-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">La puerta escondida</h3>
+            <p class="consejo__texto">Apotheke no se ve desde fuera: busca el número 18 y reserva antes de ir.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=noche">Ruta: Valencia de noche <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/valencia-bikes-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">La bici, la víspera</h3>
+            <p class="consejo__texto">Resérvala online la víspera. Se devuelve en el mismo sitio: si acabas en la playa, mejor el alquiler de 24 h.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=mar">Ruta: Del Turia al mar <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/mya-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Si es fin de semana</h3>
+            <p class="consejo__texto">Solo si hay sesión: compra la entrada o apúntate a la lista antes de ir. Mayores de 18, lleva el documento.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=noche">Ruta: Valencia de noche <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tema tema--fotos" id="fotos" aria-labelledby="fotos-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="eyebrow">La mejor foto</p>
+          <h2 class="seccion__titulo" id="fotos-titulo">Dónde ponerte</h2>
+          <p class="seccion__intro">Sitios y momentos para la foto que abrirá tu libro.</p>
+        </div>
+        <ul class="consejos">
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/plaza-reina-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">La foto clásica</h3>
+            <p class="consejo__texto">Ponte al fondo de la Plaza de la Reina, mirando a la Catedral: la portada barroca y el Miguelete juntos.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=imprescindibles">Ruta: Valencia en un día <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/catedral-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Los tejados de Ciutat Vella</h3>
+            <p class="consejo__texto">Sube los 207 escalones del Miguelete: es la mejor vista de los tejados. La subida se paga aparte (unos 2 €).</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=imprescindibles">Ruta: Valencia en un día <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/puente-flores-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Flores en primer plano</h3>
+            <p class="consejo__texto">Párate en medio del Puente de las Flores: hay una foto con las flores delante y el jardín al fondo.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=mar">Ruta: Del Turia al mar <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/museu-ciencies-2.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Reflejos en el agua</h3>
+            <p class="consejo__texto">Antes de entrar, rodea el Museu de les Ciències: los reflejos son la mejor foto de la Ciudad de las Ciencias.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=arte-ciencia">Ruta: Arte y futuro <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/portada/palau-de-les-arts-800.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Llega al atardecer</h3>
+            <p class="consejo__texto">En la Ciudad de las Artes, los reflejos de los edificios en el agua son la foto del día.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=imprescindibles">Ruta: Valencia en un día <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tema tema--moverse" id="moverse" aria-labelledby="moverse-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="eyebrow">Moverse</p>
+          <h2 class="seccion__titulo" id="moverse-titulo">A pie y en bici</h2>
+          <p class="seccion__intro">Para llegar sin perder la mañana.</p>
+        </div>
+        <ul class="consejos">
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/valencia-bikes-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Al mar en bici</h3>
+            <p class="consejo__texto">El Jardín del Turia cruza la ciudad casi hasta el puerto. Alquila la bici 24 h si quieres acabar en la playa.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=mar">Ruta: Del Turia al mar <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/la-marina-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Candado siempre</h3>
+            <p class="consejo__texto">En La Marina, deja la bici bien atada y pasea por los muelles frente a los veleros.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=mar">Ruta: Del Turia al mar <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="consejo">
+            <img class="consejo__foto" src="img/lugares/barrio-carmen-1.webp" alt="" width="96" height="96" loading="lazy">
+            <h3 class="consejo__titulo">Sin mapa por el Carmen</h3>
+            <p class="consejo__texto">Guarda el móvil un rato y piérdete: cada esquina tiene un mural nuevo.</p>
+            <a class="consejo__ruta" href="ruta.html?ruta=ciutat-vella">Ruta: Ciutat Vella a pie <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div>
+          <a class="logo logo--claro" href="index.html">
+            <span class="logo__punto" aria-hidden="true"></span>
+            <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+          </a>
+          <p class="footer__lema">No solo visites Valencia. Vívela. Una guía local gratuita para descubrir, planificar y recordar.</p>
+        </div>
+        <nav aria-label="Explorar">
+          <p class="footer__titulo">Explorar</p>
+          <ul class="footer__lista">
+            <li><a href="index.html#rutas">Rutas</a></li>
+            <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+            <li><a href="libro.html">Mi libro</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Información">
+          <p class="footer__titulo">Información</p>
+          <ul class="footer__lista">
+            <li><a href="consejos.html">Consejos locales</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <p>© <span data-anio>2026</span> The City FILE.VLC · Hecho en Valencia</p>
+        <p>Tus fotos y notas se guardan solo en este navegador</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

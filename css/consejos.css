@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Consejos locales
+   ========================================================================== */
+
+.consejos-intro {
+  padding: calc(var(--alto-header) + var(--e-6)) 0 var(--e-7);
+}
+
+.consejos-intro__titulo {
+  font-size: var(--t-xxl);
+}
+
+.consejos-intro__texto {
+  max-width: 36rem;
+  margin-top: var(--e-3);
+  color: var(--texto-suave);
+}
+
+.temas__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-6);
+}
+
+.temas__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--e-4);
+  border-radius: var(--r-pastilla);
+  background: var(--blanco);
+  box-shadow: var(--sombra-1);
+  font-size: var(--t-s);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--rapido) var(--ease);
+}
+
+.temas__enlace:hover {
+  background: var(--amarillo);
+}
+
+.tema {
+  padding-block: var(--e-8);
+  scroll-margin-top: var(--e-4);
+}
+
+/* Fondos alternos para separar los temas */
+.tema--gratis,
+.tema--fotos {
+  background: var(--crema-oscura);
+}
+
+.tema--reserva {
+  background: var(--amarillo);
+}
+
+.tema--reserva .eyebrow {
+  color: var(--negro);
+}
+
+.tema--reserva .seccion__intro {
+  color: var(--negro);
+}
+
+.consejos {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.consejo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--e-4);
+  row-gap: var(--e-2);
+  padding: var(--e-5);
+  border-radius: var(--r-m);
+  background: var(--blanco);
+  box-shadow: var(--sombra-1);
+}
+
+.consejo__foto {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--r-s);
+  object-fit: cover;
+}
+
+.consejo__titulo {
+  grid-area: 1 / 1;
+  align-self: center;
+  font-size: var(--t-l);
+}
+
+.consejo__texto {
+  grid-area: 2 / 1;
+  color: var(--texto-suave);
+  font-size: var(--t-s);
+}
+
+.consejo__ruta {
+  text-decoration: none;
+  grid-area: 3 / 1 / 4 / 3;
+  justify-self: start;
+  padding-block: var(--e-2);
+  color: var(--naranja-texto);
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+.consejo__ruta:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .consejos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .consejos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .consejo__foto {
+    width: 96px;
+    height: 96px;
+  }
+}
