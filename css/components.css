@@ -783,6 +783,13 @@
   display: none;
 }
 
+/* Móvil: tarjetas más estrechas, se asoma la siguiente */
+@media screen and (max-width: 767.98px) {
+  .rutas {
+    grid-auto-columns: min(66%, 260px);
+  }
+}
+
 @media (min-width: 768px) {
   .rutas {
     grid-auto-flow: row;

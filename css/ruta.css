@@ -1728,3 +1728,62 @@ details[open] > summary .tramo__mas {
 .ficha__enlace[hidden] {
   display: none;
 }
+
+/* --------------------------------------------------------------------------
+   Móvil: ficha del lugar y tarjetas de parada más compactas
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767.98px) {
+  .ficha {
+    max-height: 82svh;
+  }
+
+  .ficha__portada,
+  .ficha__imagen {
+    height: 160px;
+  }
+
+  .ficha__cuerpo {
+    gap: var(--e-3);
+    padding-top: var(--e-4);
+  }
+
+  .ficha__consejo {
+    padding: var(--e-3);
+  }
+
+  .ficha__inicial {
+    width: 44px;
+    height: 44px;
+    border-width: 2.5px;
+    font-size: 20px;
+  }
+
+  .recuerdo {
+    gap: var(--e-2);
+    padding: var(--e-4);
+  }
+
+  .recuerdo__titulo {
+    font-size: 1.6rem;
+  }
+
+  .recuerdo__subir {
+    min-height: 64px;
+  }
+
+  .recuerdo__nota {
+    font-size: 1.3rem;
+  }
+
+  .zonas__panel .parada__imagen {
+    width: 38px;
+    height: 38px;
+  }
+
+  .parada__numero {
+    justify-self: center;        /* centrado en la línea de puntos */
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+}

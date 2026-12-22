@@ -438,3 +438,6 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 
 ## Recarga de la portada
 - Petición del alumno: al recargar, la portada empieza arriba y no en las rutas (`#rutas` quedaba en la dirección). `iniciarRecarga` en `js/main.js`. `?v=79`.
+
+## Tamaños en móvil
+- Petición del alumno: en el teléfono todo se veía grande, sobre todo la ficha de cada lugar. Por debajo de 768 px, las medidas en rem bajan al 90 %, con menos espacio entre secciones; ficha más baja (foto de 160 px en vez de 260), paradas y tarjetas de ruta más compactas. Solo en pantalla: ni el escritorio ni el PDF cambian. `?v=81`.

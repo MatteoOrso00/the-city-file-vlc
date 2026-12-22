@@ -68,6 +68,25 @@
   --medio: 420ms;
 }
 
+/* Móvil: todo un poco más pequeño. Las medidas en rem bajan juntas al 90 %;
+   los textos pequeños se compensan para que sigan siendo legibles.
+   Solo «screen»: el libro en PDF no cambia. */
+@media screen and (max-width: 767.98px) {
+  html {
+    font-size: 90%;
+  }
+
+  :root {
+    --t-xs: 0.8125rem;
+    --t-s: 0.9375rem;
+    --t-xxl: 2.125rem;
+    --t-gigante: 2.625rem;
+    --seccion: 3rem;
+    --alto-pildora: 56px;
+    --alto-header: 78px;
+  }
+}
+
 /* Escritorio: header más grande y presente */
 @media (min-width: 1024px) {
   :root {
