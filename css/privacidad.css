@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Privacidad: página de lectura, una sola columna
+   ========================================================================== */
+
+.privacidad {
+  padding-top: calc(var(--alto-header) + var(--e-6));
+  padding-bottom: var(--e-9);
+}
+
+/* Ancho de línea cómodo para leer */
+.privacidad > * {
+  max-width: 44rem;
+}
+
+.privacidad__titulo {
+  font-size: var(--t-xxl);
+}
+
+.privacidad__resumen {
+  margin-top: var(--e-5);
+  font-size: var(--t-l);
+}
+
+.privacidad__bloque {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-7);
+  padding-top: var(--e-6);
+  border-top: 1px solid var(--linea);
+}
+
+.privacidad__bloque h2 {
+  font-size: var(--t-xl);
+}
+
+.privacidad__lista {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.privacidad__lista li {
+  position: relative;
+  padding-left: var(--e-5);
+}
+
+.privacidad__lista li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--naranja);
+}
+
+.privacidad__aviso {
+  padding: var(--e-5);
+  border-radius: var(--r-m);
+  background: var(--amarillo);
+}
+
+.privacidad__fecha {
+  margin-top: var(--e-7);
+  color: var(--texto-suave);
+  font-size: var(--t-s);
+}

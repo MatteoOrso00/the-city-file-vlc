@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad — The City FILE.VLC</title>
+  <meta name="description" content="Qué guarda The City FILE.VLC, dónde se queda y cómo borrarlo. Tus fotos y notas no salen de tu navegador.">
+  <meta name="theme-color" content="#fff7ed">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@600;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css?v=75">
+  <link rel="stylesheet" href="css/base.css?v=75">
+  <link rel="stylesheet" href="css/layout.css?v=75">
+  <link rel="stylesheet" href="css/components.css?v=75">
+  <link rel="stylesheet" href="css/privacidad.css?v=75">
+
+  <script src="js/main.js?v=75" defer></script>
+</head>
+<body class="pagina-privacidad">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header__interior">
+      <a class="logo" href="index.html" aria-label="The City FILE.VLC, inicio">
+        <span class="logo__punto" aria-hidden="true"></span>
+        <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+      </a>
+
+      <nav class="header__nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a href="index.html#rutas">Rutas</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="libro.html">Mi libro</a></li>
+          <li><a href="consejos.html">Consejos locales</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acciones">
+        <a class="boton boton--principal boton--compacto header__cta" href="libro.html" data-enlace-libro>Ver mi libro</a>
+        <button class="boton-icono header__menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral" data-menu-abrir>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú lateral desplegable (móvil y tablet) -->
+  <div class="menu-lateral" id="menu-lateral" data-menu inert>
+    <div class="menu-lateral__fondo" data-menu-cerrar></div>
+    <nav class="menu-lateral__panel" aria-label="Menú">
+      <div class="menu-lateral__cabecera">
+        <a class="logo" href="index.html">
+          <span class="logo__punto" aria-hidden="true"></span>
+          <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+        </a>
+        <button class="boton-icono" type="button" aria-label="Cerrar menú" data-menu-cerrar>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="menu-lateral__enlaces">
+        <li><a href="index.html#rutas"><span>01</span>Rutas</a></li>
+        <li><a href="index.html#como-funciona"><span>02</span>Cómo funciona</a></li>
+        <li><a href="libro.html"><span>03</span>Mi libro</a></li>
+        <li><a href="consejos.html"><span>04</span>Consejos locales</a></li>
+      </ul>
+      <div class="menu-lateral__pie">
+        <a class="boton boton--principal" href="libro.html" data-enlace-libro>Ver mi libro <span class="boton__flecha" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenido">
+    <article class="privacidad contenedor">
+      <header class="privacidad__cabecera">
+        <p class="eyebrow">Privacidad</p>
+        <h1 class="privacidad__titulo">Tus recuerdos son tuyos</h1>
+        <p class="privacidad__resumen">Tus fotos y notas se guardan solo en este navegador. No hay cuentas, no usamos cookies propias ni herramientas de analítica, y no recibimos nada de lo que escribes o subes.</p>
+      </header>
+
+      <section class="privacidad__bloque" aria-labelledby="que-guarda">
+        <h2 id="que-guarda">Qué se guarda en tu dispositivo</h2>
+        <ul class="privacidad__lista">
+          <li><strong>Tus notas</strong> y las paradas que marcas como visitadas.</li>
+          <li><strong>Tus fotos</strong>, en una copia reducida que se crea en tu propio dispositivo. La original no se toca.</li>
+          <li><strong>El título y los nombres</strong> que pones en la portada de tu libro.</li>
+        </ul>
+        <p>Si usas un ordenador compartido, cualquiera que abra este mismo navegador podrá verlo.</p>
+      </section>
+
+      <section class="privacidad__bloque" aria-labelledby="borrar">
+        <h2 id="borrar">Cómo borrarlo</h2>
+        <ul class="privacidad__lista">
+          <li><strong>Una foto:</strong> abre la parada en su ruta y pulsa «Quitar foto».</li>
+          <li><strong>Una nota:</strong> abre la parada y borra el texto.</li>
+          <li><strong>Todo:</strong> elimina los datos de este sitio en los ajustes de tu navegador.</li>
+        </ul>
+        <p class="privacidad__aviso"><strong>No hay copia de seguridad.</strong> Si borras los datos del navegador o cambias de dispositivo, pierdes tus recuerdos. Guarda antes <a href="libro.html">tu libro en PDF</a>.</p>
+      </section>
+
+      <section class="privacidad__bloque" aria-labelledby="terceros">
+        <h2 id="terceros">Servicios de otros</h2>
+        <ul class="privacidad__lista">
+          <li><strong>Google Fonts:</strong> las tipografías se descargan de los servidores de Google, que reciben tu dirección IP al cargar la página.</li>
+          <li><strong>Google Maps y webs de reservas:</strong> solo se abren si pulsas su enlace. A partir de ahí se aplica la política de privacidad de cada web.</li>
+          <li><strong>Alojamiento:</strong> como en cualquier web, el servidor que la aloja puede registrar datos técnicos de la visita, como la dirección IP.</li>
+        </ul>
+      </section>
+
+      <p class="privacidad__fecha">Última actualización: <time datetime="2026-12-22">22 de diciembre de 2026</time></p>
+    </article>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div>
+          <a class="logo logo--claro" href="index.html">
+            <span class="logo__punto" aria-hidden="true"></span>
+            <span>The City <strong>FILE</strong><span class="logo__ext">.VLC</span></span>
+          </a>
+          <p class="footer__lema">No solo visites Valencia. Vívela. Una guía local gratuita para descubrir, planificar y recordar.</p>
+        </div>
+        <nav aria-label="Explorar">
+          <p class="footer__titulo">Explorar</p>
+          <ul class="footer__lista">
+            <li><a href="index.html#rutas">Rutas</a></li>
+            <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+            <li><a href="libro.html">Mi libro</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Información">
+          <p class="footer__titulo">Información</p>
+          <ul class="footer__lista">
+            <li><a href="consejos.html">Consejos locales</a></li>
+            <li><a href="privacidad.html" aria-current="page">Privacidad</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <p>© <span data-anio>2026</span> The City FILE.VLC · Hecho en Valencia</p>
+        <p>Tus fotos y notas se guardan solo en este navegador</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

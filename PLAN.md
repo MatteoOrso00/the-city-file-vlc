@@ -421,3 +421,6 @@ Crear una segunda versión completa y navegable de *The City Life VLC* con ayuda
 
 ## Consejos locales
 - `consejos.html` + `css/consejos.css`: consejos de las rutas en cinco temas (Gratis, Comer y beber, Reserva antes, La mejor foto, Moverse), cada uno con foto y enlace a su ruta. Textos tomados de `data/rutas.json` y ajustados. `?v=74`.
+
+## Privacidad
+- `privacidad.html` + `css/privacidad.css`: qué se guarda en el navegador, cómo borrarlo y servicios externos (Google Fonts, Google Maps, webs de reservas, alojamiento). Comprobado contra `js/recuerdos.js`, `js/ruta.js` y `js/libro.js`. `?v=75`.
